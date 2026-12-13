@@ -1,0 +1,18 @@
+{
+  "com.stremio.one": "stremio",
+  "tv.twitch.android.app": "twitch",
+  "com.google.android.youtube.tv": "youtube",
+  "com.spotify.tv.android": "spotify",
+  "org.videolan.vlc": "vlc",
+  "com.android.vending": "play_store",
+  "com.nvidia.tegrazone3": "geforce_now",
+  "com.amazon.amazonvideo.livingroom": "prime_video",
+  "com.limelight.noir": "artemis",
+  "org.smarttube.beta": "smarttube",
+  "org.smarttube.stable": "smarttube",
+  "com.github.andreyasadchy.xtra": "xtra",
+  "com.analiti.fastest.android": "analiti",
+  "com.tv.remote.button.mapper.remap": "button_mapper",
+  "com.esaba.downloader": "downloader",
+  "com.brouken.player": "just_player"
+}
