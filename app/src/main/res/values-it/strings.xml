@@ -33,12 +33,10 @@
     <string name="updates_installed">Versione installata %1$s</string>
 
     <!-- About -->
-    <string name="info_description">Il pacchetto, la licenza e i crediti.</string>
+    <string name="info_description">Il pacchetto, la licenza e il codice.</string>
     <string name="info_version">Versione %1$s</string>
     <string name="info_licence">Licenza</string>
     <string name="info_licence_value">GPL-3.0</string>
-    <string name="info_brand_icons">Icone dei marchi</string>
-    <string name="info_brand_icons_value">Simple Icons, CC0 1.0</string>
     <string name="info_source">Codice sorgente e richieste</string>
     <string name="info_source_value">github.com/AndrianLeah/lanternfish-icon-pack</string>
     <string name="info_trademarks">I marchi restano dei loro proprietari.</string>

@@ -118,14 +118,13 @@ class PackScreenTest {
     }
 
     @Test
-    fun infoShowsLicenceCreditsAndRepo() {
+    fun infoShowsLicenceAndRepo() {
         showPack()
         repeat(3) { press(Key.DirectionDown) }
         title("About")
-        rule.onNodeWithText("The pack, its licence and credits.").assertIsDisplayed()
+        rule.onNodeWithText("The pack, its licence and its source.").assertIsDisplayed()
         row("Lanternfish Icon Pack", "Version 1.0")
         row("Licence", "GPL-3.0")
-        row("Brand icons", "Simple Icons, CC0 1.0")
         rule.onNodeWithText("Trademarks belong to their owners.").assertIsDisplayed()
         row("Source code and requests", "github.com/AndrianLeah/lanternfish-icon-pack")
     }

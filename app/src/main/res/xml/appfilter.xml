@@ -4,18 +4,35 @@
     <item component="ComponentInfo{com.analiti.fastest.android/com.analiti.fastest.android.NonTVAnalitiActivity}" drawable="analiti"/>
     <item component="ComponentInfo{com.analiti.fastest.android/com.analiti.fastest.android.TVActivity}" drawable="analiti"/>
     <item component="ComponentInfo{com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity}" drawable="play_store"/>
+    <item component="ComponentInfo{com.apple.atve.androidtv.appletv/com.apple.android.tv.MainActivity}" drawable="apple_tv"/>
+    <item component="ComponentInfo{com.aspiro.tidal/}" drawable="tidal"/>
     <item component="ComponentInfo{com.brouken.player/com.brouken.player.PlayerActivity}" drawable="just_player"/>
+    <item component="ComponentInfo{com.cbs.ott/}" drawable="paramount_plus"/>
+    <item component="ComponentInfo{com.crunchyroll.crunchyroid/com.crunchyroll.crunchyroid.activities.SplashActivity}" drawable="crunchyroll"/>
+    <item component="ComponentInfo{com.crunchyroll.crunchyroid/com.crunchyroll.crunchyroid.ui.views.activities.SplashActivity}" drawable="crunchyroll"/>
+    <item component="ComponentInfo{com.dazn/com.dazn.splash.view.SplashScreenActivity}" drawable="dazn"/>
     <item component="ComponentInfo{com.esaba.downloader/com.esaba.downloader.ui.main.MainActivity}" drawable="downloader"/>
     <item component="ComponentInfo{com.github.andreyasadchy.xtra/com.github.andreyasadchy.xtra.ui.main.MainActivity}" drawable="xtra"/>
     <item component="ComponentInfo{com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity}" drawable="youtube"/>
+    <item component="ComponentInfo{com.google.android.youtube.tvkids/}" drawable="youtube_kids"/>
+    <item component="ComponentInfo{com.google.android.youtube.tvmusic/}" drawable="youtube_music"/>
     <item component="ComponentInfo{com.limelight.noir/com.limelight.PcView}" drawable="artemis"/>
+    <item component="ComponentInfo{com.netflix.ninja/com.netflix.ninja.MainActivity}" drawable="netflix"/>
     <item component="ComponentInfo{com.nvidia.tegrazone3/com.nvidia.geforcenow.LaunchActivity}" drawable="geforce_now"/>
+    <item component="ComponentInfo{com.plexapp.android/}" drawable="plex"/>
+    <item component="ComponentInfo{com.retroarch/com.retroarch.browser.mainmenu.MainMenuActivity}" drawable="retroarch"/>
     <item component="ComponentInfo{com.spotify.tv.android/com.spotify.tv.android.SpotifyTVActivity}" drawable="spotify"/>
     <item component="ComponentInfo{com.stremio.one/com.stremio.tv.MainActivity}" drawable="stremio"/>
     <item component="ComponentInfo{com.tv.remote.button.mapper.remap/com.tv.remote.button.mapper.remap.LauncherActivity}" drawable="button_mapper"/>
+    <item component="ComponentInfo{com.valvesoftware.steamlink/com.valvesoftware.steamlink.SteamShellActivity}" drawable="steam_link"/>
+    <item component="ComponentInfo{com.wbd.stream/com.wbd.stream.MainActivity}" drawable="hbo_max"/>
+    <item component="ComponentInfo{deezer.android.tv/}" drawable="deezer"/>
     <item component="ComponentInfo{io.github.andrianleah.lanternfish/io.github.andrianleah.lanternfish.MainActivity}" drawable="lanternfish"/>
+    <item component="ComponentInfo{org.jellyfin.androidtv/org.jellyfin.androidtv.ui.startup.StartupActivity}" drawable="jellyfin"/>
     <item component="ComponentInfo{org.smarttube.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{org.smarttube.stable/}" drawable="smarttube"/>
     <item component="ComponentInfo{org.videolan.vlc/org.videolan.vlc.StartActivity}" drawable="vlc"/>
+    <item component="ComponentInfo{org.xbmc.kodi/org.xbmc.kodi.Splash}" drawable="kodi"/>
+    <item component="ComponentInfo{tv.emby.embyatv/tv.emby.embyatv.startup.StartupActivity}" drawable="emby"/>
     <item component="ComponentInfo{tv.twitch.android.app/}" drawable="twitch"/>
 </resources>

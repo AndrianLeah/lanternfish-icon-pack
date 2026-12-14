@@ -114,5 +114,106 @@
     "components": [
       "io.github.andrianleah.lanternfish.MainActivity"
     ]
+  },
+  "com.netflix.ninja": {
+    "icon": "netflix",
+    "name": "Netflix",
+    "components": [
+      "com.netflix.ninja.MainActivity"
+    ]
+  },
+  "com.apple.atve.androidtv.appletv": {
+    "icon": "apple_tv",
+    "name": "Apple TV",
+    "components": [
+      "com.apple.android.tv.MainActivity"
+    ]
+  },
+  "com.wbd.stream": {
+    "icon": "hbo_max",
+    "name": "HBO Max",
+    "components": [
+      "com.wbd.stream.MainActivity"
+    ]
+  },
+  "com.cbs.ott": {
+    "icon": "paramount_plus",
+    "name": "Paramount+",
+    "components": []
+  },
+  "com.crunchyroll.crunchyroid": {
+    "icon": "crunchyroll",
+    "name": "Crunchyroll",
+    "components": [
+      "com.crunchyroll.crunchyroid.activities.SplashActivity",
+      "com.crunchyroll.crunchyroid.ui.views.activities.SplashActivity"
+    ]
+  },
+  "com.dazn": {
+    "icon": "dazn",
+    "name": "DAZN",
+    "components": [
+      "com.dazn.splash.view.SplashScreenActivity"
+    ]
+  },
+  "com.google.android.youtube.tvkids": {
+    "icon": "youtube_kids",
+    "name": "YouTube Kids",
+    "components": []
+  },
+  "com.plexapp.android": {
+    "icon": "plex",
+    "name": "Plex",
+    "components": []
+  },
+  "org.xbmc.kodi": {
+    "icon": "kodi",
+    "name": "Kodi",
+    "components": [
+      "org.xbmc.kodi.Splash"
+    ]
+  },
+  "org.jellyfin.androidtv": {
+    "icon": "jellyfin",
+    "name": "Jellyfin",
+    "components": [
+      "org.jellyfin.androidtv.ui.startup.StartupActivity"
+    ]
+  },
+  "tv.emby.embyatv": {
+    "icon": "emby",
+    "name": "Emby",
+    "components": [
+      "tv.emby.embyatv.startup.StartupActivity"
+    ]
+  },
+  "com.google.android.youtube.tvmusic": {
+    "icon": "youtube_music",
+    "name": "YouTube Music",
+    "components": []
+  },
+  "deezer.android.tv": {
+    "icon": "deezer",
+    "name": "Deezer",
+    "components": []
+  },
+  "com.aspiro.tidal": {
+    "icon": "tidal",
+    "name": "TIDAL",
+    "components": []
+  },
+  "com.valvesoftware.steamlink": {
+    "icon": "steam_link",
+    "name": "Steam Link",
+    "components": [
+      "com.valvesoftware.steamlink.SteamShellActivity"
+    ]
+  },
+  "com.retroarch": {
+    "icon": "retroarch",
+    "name": "RetroArch",
+    "components": [
+      "com.retroarch.browser.mainmenu.MainMenuActivity"
+    ]
   }
 }

@@ -2,38 +2,70 @@
 <resources>
     <string-array name="icon_set">
         <item>analiti</item>
+        <item>apple_tv</item>
         <item>artemis</item>
         <item>button_mapper</item>
+        <item>crunchyroll</item>
+        <item>dazn</item>
+        <item>deezer</item>
         <item>downloader</item>
+        <item>emby</item>
         <item>geforce_now</item>
+        <item>hbo_max</item>
+        <item>jellyfin</item>
         <item>just_player</item>
+        <item>kodi</item>
         <item>lanternfish</item>
+        <item>netflix</item>
+        <item>paramount_plus</item>
         <item>play_store</item>
+        <item>plex</item>
         <item>prime_video</item>
+        <item>retroarch</item>
         <item>smarttube</item>
         <item>spotify</item>
+        <item>steam_link</item>
         <item>stremio</item>
+        <item>tidal</item>
         <item>twitch</item>
         <item>vlc</item>
         <item>xtra</item>
         <item>youtube</item>
+        <item>youtube_kids</item>
+        <item>youtube_music</item>
     </string-array>
     <string-array name="icon_names">
         <item>Analiti</item>
+        <item>Apple TV</item>
         <item>Artemis</item>
         <item>Button Mapper</item>
+        <item>Crunchyroll</item>
+        <item>DAZN</item>
+        <item>Deezer</item>
         <item>Downloader</item>
+        <item>Emby</item>
         <item>GeForce NOW</item>
+        <item>HBO Max</item>
+        <item>Jellyfin</item>
         <item>Just Player</item>
+        <item>Kodi</item>
         <item>Lanternfish</item>
+        <item>Netflix</item>
+        <item>Paramount+</item>
         <item>Play Store</item>
+        <item>Plex</item>
         <item>Prime Video</item>
+        <item>RetroArch</item>
         <item>SmartTube</item>
         <item>Spotify</item>
+        <item>Steam Link</item>
         <item>Stremio</item>
+        <item>TIDAL</item>
         <item>Twitch</item>
         <item>VLC</item>
         <item>Xtra</item>
         <item>YouTube</item>
+        <item>YouTube Kids</item>
+        <item>YouTube Music</item>
     </string-array>
 </resources>

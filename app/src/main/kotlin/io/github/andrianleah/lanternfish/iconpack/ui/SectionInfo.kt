@@ -27,7 +27,6 @@ internal fun SectionInfo(version: String) {
     ) {
         InfoRow(stringResource(R.string.app_name), stringResource(R.string.info_version, version))
         InfoRow(stringResource(R.string.info_licence), stringResource(R.string.info_licence_value))
-        InfoRow(stringResource(R.string.info_brand_icons), stringResource(R.string.info_brand_icons_value))
         InfoRow(stringResource(R.string.info_source), stringResource(R.string.info_source_value))
         Spacer(Modifier.height(4.dp))
         PanelDescription(stringResource(R.string.info_trademarks))

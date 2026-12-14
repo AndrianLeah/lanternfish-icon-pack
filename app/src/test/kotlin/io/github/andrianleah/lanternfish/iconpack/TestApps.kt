@@ -59,16 +59,16 @@ internal fun PackageManager.uninstallApp(pkg: String) {
  * the To draw list shows all ten.
  */
 internal val realisticTenApps: List<LaunchableApp> = listOf(
-    "Paramount+" to "com.cbs.ott/com.cbs.app.tv.ui.activity.SplashActivity",
-    "Netflix" to "com.netflix.ninja/com.netflix.ninja.MainActivity",
-    "Disney+" to "com.disney.disneyplus/com.bamtechmedia.dominguez.main.MainActivity",
-    "Plex: Stream Movies & TV" to "com.plexapp.android/com.plexapp.plex.activities.SplashActivity",
-    "Kodi" to "org.xbmc.kodi/org.xbmc.kodi.Splash",
-    "Apple TV" to "com.apple.atve.androidtv.appletv/com.apple.atve.androidtv.appletv.MainActivity",
-    "RaiPlay" to "it.rainet.androidtv/it.rainet.androidtv.ui.splash.view.SplashScreenActivity",
-    "Mediaset Infinity TV" to "it.mediaset.infinitytv/it.mediaset.infinitytv.android.ui.launcher.LauncherActivity",
-    "DAZN: Watch Live Sports" to "com.dazn/com.dazn.startup.implementation.splash.presentation.view.SplashActivity",
-    "Crunchyroll" to "com.crunchyroll.crunchyroid/com.crunchyroll.startup.ui.StartupActivity",
+    "Rakuten TV" to "tv.wuaki.apptv/tv.rakuten.feature.splash.presentation.SplashActivity",
+    "Tubi: Free Movies & TV" to "com.tubitv/com.tubitv.activities.MainActivity",
+    "MUBI" to "com.mubi/com.mubi.ui.splash.SplashScreenActivity",
+    "Red Bull TV" to "com.nousguide.android.rbtv/com.nousguide.android.rbtv.ui.tv.TvMainActivity",
+    "ARTE" to "tv.arte.plus7/tv.arte.plus7.leanback.presentation.main.MainActivity",
+    "Viki" to "com.viki.android/com.viki.android.ui.tv.splash.TvSplashActivity",
+    "TIMVISION" to "it.telecomitalia.timvision.tv/it.telecomitalia.timvision.tv.ui.launcher.LauncherActivity",
+    "Euronews" to "com.euronews.express/com.euronews.express.ui.tv.splash.SplashActivity",
+    "Haystack News" to "com.haystack.android/com.haystack.android.tv.ui.splash.SplashActivity",
+    "Zattoo: Live TV" to "com.zattoo.player/com.zattoo.android.tv.ui.splash.SplashActivity",
 ).map { (label, component) ->
     val (pkg, activity) = component.split("/")
     LaunchableApp(pkg, label, activity, isSystem = false, isUpdatedSystem = false)

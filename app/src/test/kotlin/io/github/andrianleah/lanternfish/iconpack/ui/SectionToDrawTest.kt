@@ -77,14 +77,14 @@ class SectionToDrawTest {
 
     @Test
     fun toDrawRowsShowLabelAndPackage() {
-        install("com.plexapp.android", "Plex")
-        install("org.xbmc.kodi", "Kodi")
+        install("com.tubitv", "Tubi")
+        install("com.mubi", "MUBI")
         // The pack maps Twitch at package level, and the Shield's own apps were never updated.
         install("tv.twitch.android.app", "Twitch")
         install("com.nvidia.example", "Built in", ApplicationInfo.FLAG_SYSTEM)
-        showToDraw { shown(PackTags.app("org.xbmc.kodi")) }
+        showToDraw { shown(PackTags.app("com.mubi")) }
 
-        listOf("org.xbmc.kodi" to "Kodi", "com.plexapp.android" to "Plex").forEachIndexed { index, (pkg, label) ->
+        listOf("com.mubi" to "MUBI", "com.tubitv" to "Tubi").forEachIndexed { index, (pkg, label) ->
             val row = rule.onNode(hasText(label) and hasText(pkg)).assertIsDisplayed().assertIsOff()
             // The mockup's rows: 1080 × 89, 8 apart, from the panel's 660,332, sorted by label.
             val bounds = row.fetchSemanticsNode().boundsInRoot
@@ -100,25 +100,25 @@ class SectionToDrawTest {
 
     @Test
     fun okTogglesTheCheckMark() {
-        install("org.xbmc.kodi", "Kodi")
-        install("com.plexapp.android", "Plex")
-        showToDraw { shown(PackTags.app("org.xbmc.kodi")) }
-        val kodi = rule.onNodeWithTag(PackTags.app("org.xbmc.kodi"))
-        val plex = rule.onNodeWithTag(PackTags.app("com.plexapp.android"))
+        install("com.mubi", "MUBI")
+        install("com.tubitv", "Tubi")
+        showToDraw { shown(PackTags.app("com.mubi")) }
+        val mubi = rule.onNodeWithTag(PackTags.app("com.mubi"))
+        val tubi = rule.onNodeWithTag(PackTags.app("com.tubitv"))
 
         press(Key.DirectionRight)
-        kodi.assertIsFocused()
+        mubi.assertIsFocused()
         press(Key.DirectionCenter)
-        kodi.assertIsOn()
-        plex.assertIsOff()
+        mubi.assertIsOn()
+        tubi.assertIsOff()
         press(Key.DirectionDown)
-        plex.assertIsFocused()
+        tubi.assertIsFocused()
         press(Key.DirectionCenter)
-        plex.assertIsOn()
+        tubi.assertIsOn()
         press(Key.DirectionUp)
         press(Key.DirectionCenter)
-        kodi.assertIsOff()
-        plex.assertIsOn()
+        mubi.assertIsOff()
+        tubi.assertIsOn()
     }
 
     /** More apps than the screen holds: Down scrolls the list to the last one, which comes fully into view. */
@@ -144,13 +144,13 @@ class SectionToDrawTest {
     /** An app installed while the pack was in the background is listed when the pack comes back. */
     @Test
     fun listIsReadAgainWhenThePackComesBack() {
-        install("org.xbmc.kodi", "Kodi")
-        showToDraw { shown(PackTags.app("org.xbmc.kodi")) }
+        install("com.mubi", "MUBI")
+        showToDraw { shown(PackTags.app("com.mubi")) }
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
-        install("com.plexapp.android", "Plex")
+        install("com.tubitv", "Tubi")
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        rule.waitUntil(5_000) { shown(PackTags.app("com.plexapp.android")) }
-        rule.onNode(hasText("Plex") and hasText("com.plexapp.android")).assertIsDisplayed()
+        rule.waitUntil(5_000) { shown(PackTags.app("com.tubitv")) }
+        rule.onNode(hasText("Tubi") and hasText("com.tubitv")).assertIsDisplayed()
     }
 
     /** Uninstalls [pkg] while the pack is in the background, then brings the pack back, which reads the list again. */
@@ -187,12 +187,12 @@ class SectionToDrawTest {
     /** The last app leaves while its row has focus: nothing is left in the panel, so focus goes to the sidebar. */
     @Test
     fun focusMovesToTheSidebarWhenTheListEmpties() {
-        install("org.xbmc.kodi", "Kodi")
-        showToDraw { shown(PackTags.app("org.xbmc.kodi")) }
+        install("com.mubi", "MUBI")
+        showToDraw { shown(PackTags.app("com.mubi")) }
         press(Key.DirectionRight)
-        rule.onNodeWithTag(PackTags.app("org.xbmc.kodi")).assertIsFocused()
+        rule.onNodeWithTag(PackTags.app("com.mubi")).assertIsFocused()
 
-        uninstallMeanwhile("org.xbmc.kodi")
+        uninstallMeanwhile("com.mubi")
         rule.onNodeWithText("All your apps have an icon.").assertIsDisplayed()
         rule.onNodeWithTag(PackTags.section(PackSection.TO_DRAW)).assertIsFocused()
     }
@@ -220,7 +220,7 @@ class SectionToDrawTest {
     /** A package manager that fails while the pack comes back costs nothing: the list stays as it was. */
     @Test
     fun listIsKeptWhenTheSystemFails() {
-        install("org.xbmc.kodi", "Kodi")
+        install("com.mubi", "MUBI")
         val reads = AtomicInteger()
         val version = rule.activity.installedVersion()
         rule.setContent {
@@ -233,13 +233,13 @@ class SectionToDrawTest {
         }
         rule.waitForIdle()
         press(Key.DirectionDown)
-        rule.waitUntil(5_000) { shown(PackTags.app("org.xbmc.kodi")) }
+        rule.waitUntil(5_000) { shown(PackTags.app("com.mubi")) }
 
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         rule.waitUntil(5_000) { reads.get() == 2 }
         rule.waitForIdle()
-        rule.onNode(hasText("Kodi") and hasText("org.xbmc.kodi")).assertIsDisplayed()
+        rule.onNode(hasText("MUBI") and hasText("com.mubi")).assertIsDisplayed()
     }
 
     /** Italian is the translation: the empty state on a TV set to Italian. */
