@@ -97,7 +97,7 @@ A detail smaller than these drops out at 30 px: leave it out or make it bigger. 
 - **The app's own themed icon** is the model when the app ships one (the one-colour icon a Pixel shows): draw it here after it, on this keyline, never paste its path (`xtra`, `artemis`, `just_player`). Icons carry no credit: brand logos come from Simple Icons, which is CC0.
 - **Wordmarks:** none. Letters at 20 units can't be read at 30 px. Use the brand's symbol; when the brand has only a wordmark, draw a symbol from its app icon with these rules, as `prime_video` does (play triangle and smile instead of the "prime video" lettering).
 - Apps with neither a Simple Icons logo nor a themed icon are drawn here as their app icon in one colour (`smarttube`, `analiti`, `button_mapper`, `downloader`; `prime_video` draws a symbol, since its icon is a wordmark): the same motif and silhouette, not a new design, with every rule of this guide.
-- The logos stay their owners' trademarks (see the README's credits).
+- The logos stay their owners' trademarks (the README and the landing page say so).
 
 ## 9. System and interface icons
 
