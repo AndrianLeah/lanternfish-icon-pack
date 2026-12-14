@@ -21,10 +21,12 @@ class PackContentsTest {
 
     private fun Element.attr(name: String): String = getAttributeNS(androidNs, name)
 
+    /** Direct children only: `getElementsByTagName` would also return every descendant. */
     private fun Element.children(tag: String): List<Element> =
-        (0 until getElementsByTagName(tag).length).map { getElementsByTagName(tag).item(it) as Element }
+        (0 until childNodes.length).map { childNodes.item(it) }.filterIsInstance<Element>().filter { it.tagName == tag }
 
     private val manifest get() = parse(File(main, "AndroidManifest.xml")).documentElement
+    private val application get() = manifest.children("application").single()
 
     private val svgStems: Set<String> =
         (File("../svg").listFiles() ?: emptyArray()).filter { it.extension == "svg" }.map { it.nameWithoutExtension }.toSet()
@@ -41,7 +43,6 @@ class PackContentsTest {
 
     @Test
     fun manifestCarriesTheMarker() {
-        val application = manifest.children("application").single()
         val marker = application.children("meta-data")
             .single { it.attr("name") == "io.github.andrianleah.lanternfish.ICON_GLYPHS" }
         assertEquals("true", marker.attr("value"))
@@ -49,7 +50,7 @@ class PackContentsTest {
 
     @Test
     fun themeActivityAnswersBothActions() {
-        val activities = manifest.children("activity")
+        val activities = application.children("activity")
         val filters = activities.flatMap { activity -> activity.children("intent-filter").map { activity to it } }
         val actionsOf = { filter: Element -> filter.children("action").map { it.attr("name") }.toSet() }
         val categoriesOf = { filter: Element -> filter.children("category").map { it.attr("name") }.toSet() }
@@ -72,6 +73,12 @@ class PackContentsTest {
         for ((_, f) in filters) {
             assertTrue("A launcher category is declared", categoriesOf(f).intersect(forbidden).isEmpty())
         }
+    }
+
+    @Test
+    fun manifestRequestsNoPermissions() {
+        assertTrue("uses-permission declared", manifest.children("uses-permission").isEmpty())
+        assertTrue("uses-permission-sdk-23 declared", manifest.children("uses-permission-sdk-23").isEmpty())
     }
 
     @Test
