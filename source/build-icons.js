@@ -148,8 +148,8 @@ icon(20, 'button_mapper', [fill(rr(7.2, 1.8, 9.6, 20.4, 4.8))],
 icon(21, 'downloader', [line('M12 3.5 V14.4 M7.2 9.8 L12 14.6 L16.8 9.8', 2.6),
   line('M4.5 15.6 V18 A2 2 0 0 0 6.5 20 H17.5 A2 2 0 0 0 19.5 18 V15.6', 2.6)]);
 icon(22, 'just_player', [fill(circle(12, 12, 10))], [rounded('M10.2 8.2 L10.2 15.8 L16.6 12 Z', 1.6)]);
-// The launcher's own icon: three rounded squares and one circle, the focus morph of the home screen
-icon(23, 'launcher', [fill(rr(3, 3, 8.2, 8.2, 2.6)), fill(circle(16.9, 7.1, 4.1)), fill(rr(3, 12.8, 8.2, 8.2, 2.6)),
+// The launcher's own icon (the launcher keeps a copy as design/icons/launcher.svg): three rounded squares and one circle, the focus morph of the home screen
+icon(23, 'lanternfish', [fill(rr(3, 3, 8.2, 8.2, 2.6)), fill(circle(16.9, 7.1, 4.1)), fill(rr(3, 12.8, 8.2, 8.2, 2.6)),
   fill(rr(12.8, 12.8, 8.2, 8.2, 2.6))]);
 
 // ------------------------------------------------------------------------------ settings

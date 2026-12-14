@@ -70,6 +70,20 @@ class ContentTest(unittest.TestCase):
         self.assertRejected('<path d="M3 3h18v18H3z" transform="translate(1 0)"/>', "transform")
         self.assertRejected(f'<g transform="scale(0.5)">{SQUARE}</g>', "transform")
 
+    def test_rejectsOpacity(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" opacity="0.5"/>', "opacity")
+        self.assertRejected('<path d="M3 3h18v18H3z" style="opacity:.5"/>', "opacity")
+        self.assertRejected(SQUARE, "opacity", attrs='opacity="0.5"')
+
+    def test_rejectsFillOpacity(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" fill-opacity="0.5"/>', "fill-opacity")
+
+    def test_rejectsClipPath(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" clip-path="url(#c)"/>', "clip-path")
+
+    def test_rejectsMask(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" mask="url(#m)"/>', "mask")
+
     def test_rejectsUnfilledPaths(self):
         self.assertRejected('<path d="M3 3h18v18H3z" fill="none"/>', "fill")
 

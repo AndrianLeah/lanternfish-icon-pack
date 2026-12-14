@@ -27,6 +27,8 @@ KEYLINE = (2.0, 22.0)
 OVERSHOOT = 0.2
 # The smallest keyline shape is 18 on its longer side; an icon under that looks small beside the others.
 MIN_SIDE = 18.0
+# Presentation attributes the drawable would drop, leaving the icon looking different from its SVG.
+UNSUPPORTED_ATTRIBUTES = {"opacity", "fill-opacity", "clip-path", "mask"}
 DRAWING_ELEMENTS = {"svg", "g", "path", "title", "desc"}
 PATH_TOKEN = re.compile(r"[A-Za-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 ARG_COUNT = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7}
@@ -41,7 +43,7 @@ VECTOR_OPEN = (
 
 
 def check_content(root: ET.Element) -> None:
-    """Only filled paths may draw: no other elements, strokes or transforms, which the drawable drops."""
+    """Only filled paths may draw: no other elements, strokes, transforms, opacity, clipping or masks, which the drawable drops."""
     for el in root.iter():
         namespace, _, tag = el.tag.rpartition("}")
         if namespace != f"{{{SVG_NS}" or tag not in DRAWING_ELEMENTS:
@@ -56,6 +58,8 @@ def check_content(root: ET.Element) -> None:
                 raise ValueError(f"transform on <{tag}>: apply it to the path data before exporting")
             if name.startswith("stroke") and not (name == "stroke" and value == "none"):
                 raise ValueError(f'{name}="{value}" on <{tag}>: outline strokes and unite them into the shape')
+            if name in UNSUPPORTED_ATTRIBUTES:
+                raise ValueError(f'{name} on <{tag}>: the drawable would ignore it; draw the final shape instead')
             if name == "fill" and value == "none":
                 raise ValueError(f'fill="none" on <{tag}>: every path is drawn filled, so it would show')
 

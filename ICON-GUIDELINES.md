@@ -1,6 +1,6 @@
 # Icon guidelines
 
-How every icon of the pack is built, and the launcher's interface icons too (`ui_*` in the launcher's `design/icons`), so that a new icon looks like it belongs. The numbers come from measuring the 28 existing icons (16 here, 12 in the launcher) on 2026-12-14; the measurements are in the [appendix](#appendix-as-built-measurements). Where the set disagrees with itself, this guide says which rule new icons follow, and [Known exceptions](#known-exceptions) lists the existing icons that break it. Existing icons stay as they are until the owner decides.
+How every icon of the pack is built, and the launcher's interface icons too (`ui_*` in the launcher's `design/icons`), so that a new icon looks like it belongs. The numbers come from measuring the 28 existing icons (the 16 here, `lanternfish` included, and the launcher's 12 `ui_*`) on 2026-12-14; the measurements are in the [appendix](#appendix-as-built-measurements). Where the set disagrees with itself, this guide says which rule new icons follow, and [Known exceptions](#known-exceptions) lists the existing icons that break it. Existing icons stay as they are until the owner decides.
 
 Units are the artboard's: 1 unit is 1.25 px at 30 px (the launcher's toolbar), 2.3 px at 56 px (an app card at rest) and 4.3 px at 104 px (a focused card).
 
@@ -87,7 +87,7 @@ A detail smaller than these drops out at 30 px: leave it out or make it bigger.
 - One filled shape per icon: a single `<path>` (subpaths are fine) after `unite` and `minusFront`. The set has one path per file.
 - Black (`#000000`) in the drawings and the SVGs. The generator writes the drawables white (`#FFFFFFFF`) and Lanternfish tints them. No second colour, opacity or gradient.
 - Nonzero winding: the pathfinder gives holes the opposite direction, so they stay open. `fill-rule="evenodd"`, on the path or the `<svg>`, is carried into the drawable for a logo that needs it; nothing in the set uses it.
-- Only filled paths: no `<circle>`, `<rect>`, `<use>`, `<image>`, `transform`, strokes or `fill="none"`. The generator rejects them, since the drawable would drop them or draw them wrongly.
+- Only filled paths: no `<circle>`, `<rect>`, `<use>`, `<image>`, `transform`, strokes, `fill="none"`, `opacity`, `fill-opacity`, `clip-path` or `mask`. The generator rejects each of them, since the drawable would drop them or draw them wrongly. It does not check the fill colour or the number of paths: those are for the review.
 
 ## 8. Brand logos
 
@@ -101,7 +101,7 @@ A detail smaller than these drops out at 30 px: leave it out or make it bigger.
 ## 9. System and interface icons
 
 - System apps and interface icons follow the shapes of [Material Symbols](https://fonts.google.com/icons) (Apache 2.0), filled style: use its metaphor and silhouette, then rebuild it with the helpers on this keyline, stroke scale and radii. A Material path that already fits may be pasted as it is, as `ui_settings` is.
-- The launcher's interface icons (`ui_*`) live in the launcher's `design/icons`; its own icon is in the pack as `lanternfish`, copied from the launcher's `design/icons/launcher.svg` with only the title changed. They are drawn in the same `build-icons.js` and follow this guide.
+- The launcher's interface icons (`ui_*`) live in the launcher's `design/icons`; its own icon is in the pack as `lanternfish`, copied from the launcher's `design/icons/launcher.svg` with only the title changed: the two files are one drawing, so change them together. They are drawn in the same `build-icons.js` and follow this guide.
 
 ## 10. Naming
 
@@ -130,7 +130,7 @@ The commands are in the README's "Adding an icon"; this is what each step decide
 
 ## 12. Review checklist
 
-- [ ] 24 × 24 artboard; one filled black path; no strokes, transforms or other elements (checked).
+- [ ] 24 × 24 artboard; no strokes, transforms, opacity, clip paths, masks, `fill="none"` or elements other than paths (all checked); one filled black path (not checked).
 - [ ] Inside 2–22, with only round ends overshooting, by 0.2 at most (checked).
 - [ ] Sized as its keyline shape; longer side 18 or more (warned); as heavy as its neighbours in the preview.
 - [ ] Box centred within 0.5; a lopsided shape balanced as in §3.
