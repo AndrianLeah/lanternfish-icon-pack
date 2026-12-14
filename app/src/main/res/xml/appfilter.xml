@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item component="ComponentInfo{com.amazon.amazonvideo.livingroom/}" drawable="prime_video"/>
-    <item component="ComponentInfo{com.analiti.fastest.android/}" drawable="analiti"/>
-    <item component="ComponentInfo{com.android.vending/}" drawable="play_store"/>
-    <item component="ComponentInfo{com.brouken.player/}" drawable="just_player"/>
-    <item component="ComponentInfo{com.esaba.downloader/}" drawable="downloader"/>
-    <item component="ComponentInfo{com.github.andreyasadchy.xtra/}" drawable="xtra"/>
-    <item component="ComponentInfo{com.google.android.youtube.tv/}" drawable="youtube"/>
-    <item component="ComponentInfo{com.limelight.noir/}" drawable="artemis"/>
-    <item component="ComponentInfo{com.nvidia.tegrazone3/}" drawable="geforce_now"/>
-    <item component="ComponentInfo{com.spotify.tv.android/}" drawable="spotify"/>
-    <item component="ComponentInfo{com.stremio.one/}" drawable="stremio"/>
-    <item component="ComponentInfo{com.tv.remote.button.mapper.remap/}" drawable="button_mapper"/>
-    <item component="ComponentInfo{org.smarttube.beta/}" drawable="smarttube"/>
+    <item component="ComponentInfo{com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity}" drawable="prime_video"/>
+    <item component="ComponentInfo{com.analiti.fastest.android/com.analiti.fastest.android.NonTVAnalitiActivity}" drawable="analiti"/>
+    <item component="ComponentInfo{com.analiti.fastest.android/com.analiti.fastest.android.TVActivity}" drawable="analiti"/>
+    <item component="ComponentInfo{com.android.vending/com.google.android.finsky.tvmainactivity.TvMainActivity}" drawable="play_store"/>
+    <item component="ComponentInfo{com.brouken.player/com.brouken.player.PlayerActivity}" drawable="just_player"/>
+    <item component="ComponentInfo{com.esaba.downloader/com.esaba.downloader.ui.main.MainActivity}" drawable="downloader"/>
+    <item component="ComponentInfo{com.github.andreyasadchy.xtra/com.github.andreyasadchy.xtra.ui.main.MainActivity}" drawable="xtra"/>
+    <item component="ComponentInfo{com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity}" drawable="youtube"/>
+    <item component="ComponentInfo{com.limelight.noir/com.limelight.PcView}" drawable="artemis"/>
+    <item component="ComponentInfo{com.nvidia.tegrazone3/com.nvidia.geforcenow.LaunchActivity}" drawable="geforce_now"/>
+    <item component="ComponentInfo{com.spotify.tv.android/com.spotify.tv.android.SpotifyTVActivity}" drawable="spotify"/>
+    <item component="ComponentInfo{com.stremio.one/com.stremio.tv.MainActivity}" drawable="stremio"/>
+    <item component="ComponentInfo{com.tv.remote.button.mapper.remap/com.tv.remote.button.mapper.remap.LauncherActivity}" drawable="button_mapper"/>
+    <item component="ComponentInfo{org.smarttube.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{org.smarttube.stable/}" drawable="smarttube"/>
-    <item component="ComponentInfo{org.videolan.vlc/}" drawable="vlc"/>
+    <item component="ComponentInfo{org.videolan.vlc/org.videolan.vlc.StartActivity}" drawable="vlc"/>
     <item component="ComponentInfo{tv.twitch.android.app/}" drawable="twitch"/>
 </resources>

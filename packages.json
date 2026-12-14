@@ -1,7 +1,9 @@
 {
   "com.stremio.one": {
     "icon": "stremio",
-    "components": []
+    "components": [
+      "com.stremio.tv.MainActivity"
+    ]
   },
   "tv.twitch.android.app": {
     "icon": "twitch",
@@ -9,35 +11,51 @@
   },
   "com.google.android.youtube.tv": {
     "icon": "youtube",
-    "components": []
+    "components": [
+      "com.google.android.apps.youtube.tv.activity.ShellActivity"
+    ]
   },
   "com.spotify.tv.android": {
     "icon": "spotify",
-    "components": []
+    "components": [
+      "com.spotify.tv.android.SpotifyTVActivity"
+    ]
   },
   "org.videolan.vlc": {
     "icon": "vlc",
-    "components": []
+    "components": [
+      "org.videolan.vlc.StartActivity"
+    ]
   },
   "com.android.vending": {
     "icon": "play_store",
-    "components": []
+    "components": [
+      "com.google.android.finsky.tvmainactivity.TvMainActivity"
+    ]
   },
   "com.nvidia.tegrazone3": {
     "icon": "geforce_now",
-    "components": []
+    "components": [
+      "com.nvidia.geforcenow.LaunchActivity"
+    ]
   },
   "com.amazon.amazonvideo.livingroom": {
     "icon": "prime_video",
-    "components": []
+    "components": [
+      "com.amazon.ignition.IgnitionActivity"
+    ]
   },
   "com.limelight.noir": {
     "icon": "artemis",
-    "components": []
+    "components": [
+      "com.limelight.PcView"
+    ]
   },
   "org.smarttube.beta": {
     "icon": "smarttube",
-    "components": []
+    "components": [
+      "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+    ]
   },
   "org.smarttube.stable": {
     "icon": "smarttube",
@@ -45,22 +63,33 @@
   },
   "com.github.andreyasadchy.xtra": {
     "icon": "xtra",
-    "components": []
+    "components": [
+      "com.github.andreyasadchy.xtra.ui.main.MainActivity"
+    ]
   },
   "com.analiti.fastest.android": {
     "icon": "analiti",
-    "components": []
+    "components": [
+      "com.analiti.fastest.android.TVActivity",
+      "com.analiti.fastest.android.NonTVAnalitiActivity"
+    ]
   },
   "com.tv.remote.button.mapper.remap": {
     "icon": "button_mapper",
-    "components": []
+    "components": [
+      "com.tv.remote.button.mapper.remap.LauncherActivity"
+    ]
   },
   "com.esaba.downloader": {
     "icon": "downloader",
-    "components": []
+    "components": [
+      "com.esaba.downloader.ui.main.MainActivity"
+    ]
   },
   "com.brouken.player": {
     "icon": "just_player",
-    "components": []
+    "components": [
+      "com.brouken.player.PlayerActivity"
+    ]
   }
 }
