@@ -77,14 +77,14 @@ class SectionToDrawTest {
 
     @Test
     fun toDrawRowsShowLabelAndPackage() {
-        install("com.tubitv", "Tubi")
-        install("com.mubi", "MUBI")
+        install("com.viki.android", "Viki")
+        install("com.kanopy", "Kanopy")
         // The pack maps Twitch at package level, and the Shield's own apps were never updated.
         install("tv.twitch.android.app", "Twitch")
         install("com.nvidia.example", "Built in", ApplicationInfo.FLAG_SYSTEM)
-        showToDraw { shown(PackTags.app("com.mubi")) }
+        showToDraw { shown(PackTags.app("com.kanopy")) }
 
-        listOf("com.mubi" to "MUBI", "com.tubitv" to "Tubi").forEachIndexed { index, (pkg, label) ->
+        listOf("com.kanopy" to "Kanopy", "com.viki.android" to "Viki").forEachIndexed { index, (pkg, label) ->
             val row = rule.onNode(hasText(label) and hasText(pkg)).assertIsDisplayed().assertIsOff()
             // The mockup's rows: 1080 × 89, 8 apart, from the panel's 660,332, sorted by label.
             val bounds = row.fetchSemanticsNode().boundsInRoot
@@ -100,25 +100,25 @@ class SectionToDrawTest {
 
     @Test
     fun okTogglesTheCheckMark() {
-        install("com.mubi", "MUBI")
-        install("com.tubitv", "Tubi")
-        showToDraw { shown(PackTags.app("com.mubi")) }
-        val mubi = rule.onNodeWithTag(PackTags.app("com.mubi"))
-        val tubi = rule.onNodeWithTag(PackTags.app("com.tubitv"))
+        install("com.kanopy", "Kanopy")
+        install("com.viki.android", "Viki")
+        showToDraw { shown(PackTags.app("com.kanopy")) }
+        val kanopy = rule.onNodeWithTag(PackTags.app("com.kanopy"))
+        val viki = rule.onNodeWithTag(PackTags.app("com.viki.android"))
 
         press(Key.DirectionRight)
-        mubi.assertIsFocused()
+        kanopy.assertIsFocused()
         press(Key.DirectionCenter)
-        mubi.assertIsOn()
-        tubi.assertIsOff()
+        kanopy.assertIsOn()
+        viki.assertIsOff()
         press(Key.DirectionDown)
-        tubi.assertIsFocused()
+        viki.assertIsFocused()
         press(Key.DirectionCenter)
-        tubi.assertIsOn()
+        viki.assertIsOn()
         press(Key.DirectionUp)
         press(Key.DirectionCenter)
-        mubi.assertIsOff()
-        tubi.assertIsOn()
+        kanopy.assertIsOff()
+        viki.assertIsOn()
     }
 
     /** More apps than the screen holds: Down scrolls the list to the last one, which comes fully into view. */
@@ -144,13 +144,13 @@ class SectionToDrawTest {
     /** An app installed while the pack was in the background is listed when the pack comes back. */
     @Test
     fun listIsReadAgainWhenThePackComesBack() {
-        install("com.mubi", "MUBI")
-        showToDraw { shown(PackTags.app("com.mubi")) }
+        install("com.kanopy", "Kanopy")
+        showToDraw { shown(PackTags.app("com.kanopy")) }
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
-        install("com.tubitv", "Tubi")
+        install("com.viki.android", "Viki")
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        rule.waitUntil(5_000) { shown(PackTags.app("com.tubitv")) }
-        rule.onNode(hasText("Tubi") and hasText("com.tubitv")).assertIsDisplayed()
+        rule.waitUntil(5_000) { shown(PackTags.app("com.viki.android")) }
+        rule.onNode(hasText("Viki") and hasText("com.viki.android")).assertIsDisplayed()
     }
 
     /** Uninstalls [pkg] while the pack is in the background, then brings the pack back, which reads the list again. */
@@ -187,12 +187,12 @@ class SectionToDrawTest {
     /** The last app leaves while its row has focus: nothing is left in the panel, so focus goes to the sidebar. */
     @Test
     fun focusMovesToTheSidebarWhenTheListEmpties() {
-        install("com.mubi", "MUBI")
-        showToDraw { shown(PackTags.app("com.mubi")) }
+        install("com.kanopy", "Kanopy")
+        showToDraw { shown(PackTags.app("com.kanopy")) }
         press(Key.DirectionRight)
-        rule.onNodeWithTag(PackTags.app("com.mubi")).assertIsFocused()
+        rule.onNodeWithTag(PackTags.app("com.kanopy")).assertIsFocused()
 
-        uninstallMeanwhile("com.mubi")
+        uninstallMeanwhile("com.kanopy")
         rule.onNodeWithText("All your apps have an icon.").assertIsDisplayed()
         rule.onNodeWithTag(PackTags.section(PackSection.TO_DRAW)).assertIsFocused()
     }
@@ -220,7 +220,7 @@ class SectionToDrawTest {
     /** A package manager that fails while the pack comes back costs nothing: the list stays as it was. */
     @Test
     fun listIsKeptWhenTheSystemFails() {
-        install("com.mubi", "MUBI")
+        install("com.kanopy", "Kanopy")
         val reads = AtomicInteger()
         val version = rule.activity.installedVersion()
         rule.setContent {
@@ -233,13 +233,13 @@ class SectionToDrawTest {
         }
         rule.waitForIdle()
         press(Key.DirectionDown)
-        rule.waitUntil(5_000) { shown(PackTags.app("com.mubi")) }
+        rule.waitUntil(5_000) { shown(PackTags.app("com.kanopy")) }
 
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         rule.waitUntil(5_000) { reads.get() == 2 }
         rule.waitForIdle()
-        rule.onNode(hasText("MUBI") and hasText("com.mubi")).assertIsDisplayed()
+        rule.onNode(hasText("Kanopy") and hasText("com.kanopy")).assertIsDisplayed()
     }
 
     /** Italian is the translation: the empty state on a TV set to Italian. */

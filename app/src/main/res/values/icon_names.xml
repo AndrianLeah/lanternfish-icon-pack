@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="icon_set">
+        <item>airconsole</item>
+        <item>airscreen</item>
+        <item>amazon_music</item>
         <item>analiti</item>
+        <item>anydesk</item>
         <item>apple_tv</item>
         <item>artemis</item>
         <item>button_mapper</item>
@@ -12,40 +16,67 @@
         <item>disney_plus</item>
         <item>downloader</item>
         <item>emby</item>
+        <item>expressvpn</item>
         <item>geforce_now</item>
         <item>hbo_max</item>
+        <item>hulu</item>
+        <item>iheartradio</item>
         <item>jellyfin</item>
         <item>just_player</item>
         <item>kodi</item>
+        <item>la7</item>
         <item>lanternfish</item>
         <item>mediaset_infinity</item>
         <item>moonlight</item>
+        <item>mubi</item>
         <item>netflix</item>
+        <item>nordvpn</item>
         <item>now</item>
+        <item>pandora</item>
         <item>paramount_plus</item>
+        <item>parsec</item>
+        <item>peacock</item>
         <item>play_store</item>
         <item>plex</item>
         <item>pluto_tv</item>
         <item>prime_video</item>
+        <item>protonvpn</item>
         <item>raiplay</item>
+        <item>raiplay_sound</item>
+        <item>rakuten_tv</item>
+        <item>red_bull_tv</item>
         <item>retroarch</item>
         <item>send_files_to_tv</item>
         <item>smarttube</item>
         <item>spotify</item>
         <item>steam_link</item>
         <item>stremio</item>
+        <item>surfshark</item>
+        <item>tailscale</item>
+        <item>teamviewer_qs</item>
+        <item>ted</item>
         <item>tidal</item>
+        <item>timvision</item>
+        <item>tivimate</item>
+        <item>tubi</item>
+        <item>tunein</item>
         <item>tv_bro</item>
         <item>twitch</item>
         <item>vlc</item>
         <item>xplore</item>
         <item>xtra</item>
+        <item>xtra_tv</item>
         <item>youtube</item>
         <item>youtube_kids</item>
         <item>youtube_music</item>
+        <item>youtube_tv</item>
     </string-array>
     <string-array name="icon_names">
+        <item>AirConsole</item>
+        <item>AirScreen</item>
+        <item>Amazon Music</item>
         <item>Analiti</item>
+        <item>AnyDesk</item>
         <item>Apple TV</item>
         <item>Artemis</item>
         <item>Button Mapper</item>
@@ -56,36 +87,59 @@
         <item>Disney+</item>
         <item>Downloader</item>
         <item>Emby</item>
+        <item>ExpressVPN</item>
         <item>GeForce NOW</item>
         <item>HBO Max</item>
+        <item>Hulu</item>
+        <item>iHeart</item>
         <item>Jellyfin</item>
         <item>Just Player</item>
         <item>Kodi</item>
+        <item>La7</item>
         <item>Lanternfish</item>
         <item>Mediaset Infinity</item>
         <item>Moonlight</item>
+        <item>MUBI</item>
         <item>Netflix</item>
+        <item>NordVPN</item>
         <item>NOW</item>
+        <item>Pandora</item>
         <item>Paramount+</item>
+        <item>Parsec</item>
+        <item>Peacock</item>
         <item>Play Store</item>
         <item>Plex</item>
         <item>Pluto TV</item>
         <item>Prime Video</item>
+        <item>Proton VPN</item>
         <item>RaiPlay</item>
+        <item>RaiPlay Sound</item>
+        <item>Rakuten TV</item>
+        <item>Red Bull TV</item>
         <item>RetroArch</item>
         <item>Send Files to TV</item>
         <item>SmartTube</item>
         <item>Spotify</item>
         <item>Steam Link</item>
         <item>Stremio</item>
+        <item>Surfshark</item>
+        <item>Tailscale</item>
+        <item>TeamViewer QuickSupport</item>
+        <item>TED</item>
         <item>TIDAL</item>
+        <item>TIMVISION</item>
+        <item>TiviMate</item>
+        <item>Tubi</item>
+        <item>TuneIn Radio</item>
         <item>TV Bro</item>
         <item>Twitch</item>
         <item>VLC</item>
         <item>X-plore</item>
         <item>Xtra</item>
+        <item>Xtra TV</item>
         <item>YouTube</item>
         <item>YouTube Kids</item>
         <item>YouTube Music</item>
+        <item>YouTube TV</item>
     </string-array>
 </resources>

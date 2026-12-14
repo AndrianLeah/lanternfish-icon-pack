@@ -32,7 +32,11 @@ class SectionIconsTest {
 
     /** The pack's icons, by stem, with their names, in the grid's order. */
     private val icons = listOf(
+        "airconsole" to "AirConsole",
+        "airscreen" to "AirScreen",
+        "amazon_music" to "Amazon Music",
         "analiti" to "Analiti",
+        "anydesk" to "AnyDesk",
         "apple_tv" to "Apple TV",
         "artemis" to "Artemis",
         "button_mapper" to "Button Mapper",
@@ -43,37 +47,60 @@ class SectionIconsTest {
         "disney_plus" to "Disney+",
         "downloader" to "Downloader",
         "emby" to "Emby",
+        "expressvpn" to "ExpressVPN",
         "geforce_now" to "GeForce NOW",
         "hbo_max" to "HBO Max",
+        "hulu" to "Hulu",
+        "iheartradio" to "iHeart",
         "jellyfin" to "Jellyfin",
         "just_player" to "Just Player",
         "kodi" to "Kodi",
+        "la7" to "La7",
         "lanternfish" to "Lanternfish",
         "mediaset_infinity" to "Mediaset Infinity",
         "moonlight" to "Moonlight",
+        "mubi" to "MUBI",
         "netflix" to "Netflix",
+        "nordvpn" to "NordVPN",
         "now" to "NOW",
+        "pandora" to "Pandora",
         "paramount_plus" to "Paramount+",
+        "parsec" to "Parsec",
+        "peacock" to "Peacock",
         "play_store" to "Play Store",
         "plex" to "Plex",
         "pluto_tv" to "Pluto TV",
         "prime_video" to "Prime Video",
+        "protonvpn" to "Proton VPN",
         "raiplay" to "RaiPlay",
+        "raiplay_sound" to "RaiPlay Sound",
+        "rakuten_tv" to "Rakuten TV",
+        "red_bull_tv" to "Red Bull TV",
         "retroarch" to "RetroArch",
         "send_files_to_tv" to "Send Files to TV",
         "smarttube" to "SmartTube",
         "spotify" to "Spotify",
         "steam_link" to "Steam Link",
         "stremio" to "Stremio",
+        "surfshark" to "Surfshark",
+        "tailscale" to "Tailscale",
+        "teamviewer_qs" to "TeamViewer QuickSupport",
+        "ted" to "TED",
         "tidal" to "TIDAL",
+        "timvision" to "TIMVISION",
+        "tivimate" to "TiviMate",
+        "tubi" to "Tubi",
+        "tunein" to "TuneIn Radio",
         "tv_bro" to "TV Bro",
         "twitch" to "Twitch",
         "vlc" to "VLC",
         "xplore" to "X-plore",
         "xtra" to "Xtra",
+        "xtra_tv" to "Xtra TV",
         "youtube" to "YouTube",
         "youtube_kids" to "YouTube Kids",
         "youtube_music" to "YouTube Music",
+        "youtube_tv" to "YouTube TV",
     )
 
     private val isTile = SemanticsMatcher("is an icon tile") { node ->
@@ -114,11 +141,11 @@ class SectionIconsTest {
     fun rightEntersTheGridAtTheFirstIcon() {
         showPack()
         press(Key.DirectionRight)
-        rule.onNodeWithTag(PackTags.icon("analiti")).assertIsFocused()
+        rule.onNodeWithTag(PackTags.icon("airconsole")).assertIsFocused()
         press(Key.DirectionDown)
-        rule.onNodeWithTag(PackTags.icon("dazn")).assertIsFocused()
+        rule.onNodeWithTag(PackTags.icon("apple_tv")).assertIsFocused()
         press(Key.DirectionRight)
-        rule.onNodeWithTag(PackTags.icon("deezer")).assertIsFocused()
+        rule.onNodeWithTag(PackTags.icon("artemis")).assertIsFocused()
         press(Key.DirectionLeft)
         press(Key.DirectionLeft)
         rule.onNodeWithTag(PackTags.section(PackSection.ICONS)).assertIsFocused()

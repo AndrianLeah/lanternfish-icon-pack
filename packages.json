@@ -322,5 +322,307 @@
     "components": [
       "com.yablio.sendfilestotv.ui.MainActivity"
     ]
+  },
+  "io.github.andrianleah.xtratv": {
+    "icon": "xtra_tv",
+    "name": "Xtra TV",
+    "category": "Video",
+    "components": [
+      "io.github.andrianleah.xtratv.MainActivity"
+    ]
+  },
+  "io.github.andrianleah.xtratv.debug": {
+    "icon": "xtra_tv",
+    "name": "Xtra TV",
+    "category": "Video",
+    "components": [
+      "io.github.andrianleah.xtratv.MainActivity"
+    ]
+  },
+  "com.hulu.livingroomplus": {
+    "icon": "hulu",
+    "name": "Hulu",
+    "category": "Video",
+    "components": []
+  },
+  "com.peacocktv.peacockandroid": {
+    "icon": "peacock",
+    "name": "Peacock",
+    "category": "Video",
+    "components": [
+      "com.peacock.peacocktv.GoogleMainActivity",
+      "com.nowtv.startup.StartupActivity",
+      "com.peacocktv.legacy.monolith.main.MainActivity"
+    ]
+  },
+  "com.tubitv": {
+    "icon": "tubi",
+    "name": "Tubi",
+    "category": "Video",
+    "components": [
+      "com.tubitv.activities.MainActivity"
+    ]
+  },
+  "tv.wuaki.apptv": {
+    "icon": "rakuten_tv",
+    "name": "Rakuten TV",
+    "category": "Video",
+    "components": []
+  },
+  "tv.wuaki": {
+    "icon": "rakuten_tv",
+    "name": "Rakuten TV",
+    "category": "Video",
+    "components": [
+      "tv.wuaki.mobile.activity.LaunchActivity"
+    ]
+  },
+  "com.mubi": {
+    "icon": "mubi",
+    "name": "MUBI",
+    "category": "Video",
+    "components": [
+      "com.mubi.ui.MainActivity"
+    ]
+  },
+  "com.google.android.youtube.tvunplugged": {
+    "icon": "youtube_tv",
+    "name": "YouTube TV",
+    "category": "Video",
+    "components": []
+  },
+  "it.telecomitalia.cubovision": {
+    "icon": "timvision",
+    "name": "TIMVISION",
+    "category": "Video",
+    "components": []
+  },
+  "it.la7.it": {
+    "icon": "la7",
+    "name": "La7",
+    "category": "Video",
+    "components": []
+  },
+  "com.nousguide.android.rbtv": {
+    "icon": "red_bull_tv",
+    "name": "Red Bull TV",
+    "category": "Video",
+    "components": [
+      "com.redbull.rbtv.core.MainActivity",
+      "dtv.rbtv.common.MainActivity"
+    ]
+  },
+  "com.ted.android.tv": {
+    "icon": "ted",
+    "name": "TED",
+    "category": "Video",
+    "components": []
+  },
+  "ar.tvplayer.tv": {
+    "icon": "tivimate",
+    "name": "TiviMate",
+    "category": "Players and servers",
+    "components": [
+      "ar.tvplayer.tv.ui.MainActivity"
+    ]
+  },
+  "com.amazon.music.tv": {
+    "icon": "amazon_music",
+    "name": "Amazon Music",
+    "category": "Music",
+    "components": []
+  },
+  "com.amazon.mp3": {
+    "icon": "amazon_music",
+    "name": "Amazon Music",
+    "category": "Music",
+    "components": [
+      "com.amazon.mp3.client.activity.LauncherActivity",
+      "com.amazon.mp3.client.activity.HomeActivity"
+    ]
+  },
+  "tunein.player": {
+    "icon": "tunein",
+    "name": "TuneIn Radio",
+    "category": "Music",
+    "components": [
+      "tunein.ui.activities.TuneInHomeActivity",
+      "tunein.player.Splash"
+    ]
+  },
+  "radiotime.player": {
+    "icon": "tunein",
+    "name": "TuneIn Radio",
+    "category": "Music",
+    "components": [
+      "tunein.ui.activities.TuneInHomeActivity",
+      "tunein.player.pro.Splash"
+    ]
+  },
+  "it.radiorai.soundtv": {
+    "icon": "raiplay_sound",
+    "name": "RaiPlay Sound",
+    "category": "Music",
+    "components": []
+  },
+  "it.radiorai": {
+    "icon": "raiplay_sound",
+    "name": "RaiPlay Sound",
+    "category": "Music",
+    "components": [
+      "it.rainet.raiplaysound.ui.SplashScreenActivity"
+    ]
+  },
+  "com.pandora.android.atv": {
+    "icon": "pandora",
+    "name": "Pandora",
+    "category": "Music",
+    "components": []
+  },
+  "com.pandora.android": {
+    "icon": "pandora",
+    "name": "Pandora",
+    "category": "Music",
+    "components": [
+      "com.pandora.android.LauncherActivity",
+      "com.pandora.android.Main"
+    ]
+  },
+  "com.clearchannel.iheartradio.controller": {
+    "icon": "iheartradio",
+    "name": "iHeart",
+    "category": "Music",
+    "components": [
+      "com.clearchannel.iheartradio.controller.activities.NavDrawerActivity",
+      "com.iheart.activities.NavDrawerActivity"
+    ]
+  },
+  "tv.parsec.client": {
+    "icon": "parsec",
+    "name": "Parsec",
+    "category": "Games",
+    "components": [
+      "tv.parsec.client.MainActivity"
+    ]
+  },
+  "com.airconsole.androidtv": {
+    "icon": "airconsole",
+    "name": "AirConsole",
+    "category": "Games",
+    "components": []
+  },
+  "com.anydesk.anydeskandroid": {
+    "icon": "anydesk",
+    "name": "AnyDesk",
+    "category": "Tools",
+    "components": [
+      "com.anydesk.anydeskandroid.gui.activity.MainActivity",
+      "com.anydesk.anydeskandroid.MainActivity"
+    ]
+  },
+  "com.teamviewer.quicksupport.market": {
+    "icon": "teamviewer_qs",
+    "name": "TeamViewer QuickSupport",
+    "category": "Tools",
+    "components": [
+      "com.teamviewer.quicksupport.ui.QSActivity"
+    ]
+  },
+  "com.nordvpn.android": {
+    "icon": "nordvpn",
+    "name": "NordVPN",
+    "category": "Tools",
+    "components": [
+      "com.nordvpn.android.MainActivity",
+      "com.nordvpn.android.mobile.MainActivity"
+    ]
+  },
+  "com.surfshark.vpnclient.android": {
+    "icon": "surfshark",
+    "name": "Surfshark",
+    "category": "Tools",
+    "components": [
+      "com.surfshark.vpnclient.android.StartActivity"
+    ]
+  },
+  "com.expressvpn.vpn": {
+    "icon": "expressvpn",
+    "name": "ExpressVPN",
+    "category": "Tools",
+    "components": [
+      "com.expressvpn.vpn.ui.SplashActivity",
+      "com.expressvpn.splash.SplashActivity"
+    ]
+  },
+  "ch.protonvpn.android": {
+    "icon": "protonvpn",
+    "name": "Proton VPN",
+    "category": "Tools",
+    "components": [
+      "ch.protonvpn.android.RoutingActivity",
+      "com.protonvpn.android.ui.onboarding.SplashActivity"
+    ]
+  },
+  "com.tailscale.ipn": {
+    "icon": "tailscale",
+    "name": "Tailscale",
+    "category": "Tools",
+    "components": [
+      "com.tailscale.ipn.MainActivity",
+      "com.tailscale.ipn.IPNActivity"
+    ]
+  },
+  "com.ionitech.airscreen": {
+    "icon": "airscreen",
+    "name": "AirScreen",
+    "category": "Tools",
+    "components": []
+  },
+  "it.rainet.androidtv": {
+    "icon": "raiplay",
+    "name": "RaiPlay",
+    "category": "Video",
+    "components": []
+  },
+  "it.mediaset.infinitytv": {
+    "icon": "mediaset_infinity",
+    "name": "Mediaset Infinity",
+    "category": "Video",
+    "components": []
+  },
+  "com.cbs.ca": {
+    "icon": "paramount_plus",
+    "name": "Paramount+",
+    "category": "Video",
+    "components": [
+      "com.paramount.android.pplus.splash.tv.ui.activity.SplashMediatorActivity",
+      "com.cbs.app.screens.startup.SplashActivity",
+      "com.paramount.android.pplus.splash.mobile.integration.SplashActivity"
+    ]
+  },
+  "com.nvidia.geforcenow": {
+    "icon": "geforce_now",
+    "name": "GeForce NOW",
+    "category": "Games",
+    "components": [
+      "com.nvidia.geforcenow.LauncherActivity",
+      "com.nvidia.geforcenow.LaunchActivity"
+    ]
+  },
+  "com.retroarch.aarch64": {
+    "icon": "retroarch",
+    "name": "RetroArch",
+    "category": "Games",
+    "components": [
+      "com.retroarch.browser.mainmenu.MainMenuActivity"
+    ]
+  },
+  "com.amazon.avod.thirdpartyclient": {
+    "icon": "prime_video",
+    "name": "Prime Video",
+    "category": "Video",
+    "components": [
+      "com.amazon.avod.thirdpartyclient.LauncherActivity"
+    ]
   }
 }

@@ -59,13 +59,13 @@ internal fun PackageManager.uninstallApp(pkg: String) {
  * the To draw list shows all ten.
  */
 internal val realisticTenApps: List<LaunchableApp> = listOf(
-    "Rakuten TV" to "tv.wuaki.apptv/tv.rakuten.feature.splash.presentation.SplashActivity",
-    "Tubi: Free Movies & TV" to "com.tubitv/com.tubitv.activities.MainActivity",
-    "MUBI" to "com.mubi/com.mubi.ui.splash.SplashScreenActivity",
-    "Red Bull TV" to "com.nousguide.android.rbtv/com.nousguide.android.rbtv.ui.tv.TvMainActivity",
+    "Kanopy" to "com.kanopy/com.kanopy.tv.ui.splash.TvSplashActivity",
+    "Molotov: TV en direct" to "tv.molotov.app/tv.molotov.android.tv.ui.splash.SplashActivity",
+    "Joyn" to "de.prosiebensat1digital.seventv/de.prosiebensat1digital.seventv.tv.ui.MainActivity",
+    "Canal+" to "com.canal.android.canal/com.canal.android.tv.ui.splash.TvSplashActivity",
     "ARTE" to "tv.arte.plus7/tv.arte.plus7.leanback.presentation.main.MainActivity",
     "Viki" to "com.viki.android/com.viki.android.ui.tv.splash.TvSplashActivity",
-    "TIMVISION" to "it.telecomitalia.timvision.tv/it.telecomitalia.timvision.tv.ui.launcher.LauncherActivity",
+    "SkyShowtime" to "com.skyshowtime.skyshowtime.google/com.skyshowtime.tv.ui.launcher.LauncherActivity",
     "Euronews" to "com.euronews.express/com.euronews.express.ui.tv.splash.SplashActivity",
     "Haystack News" to "com.haystack.android/com.haystack.android.tv.ui.splash.SplashActivity",
     "Zattoo: Live TV" to "com.zattoo.player/com.zattoo.android.tv.ui.splash.SplashActivity",

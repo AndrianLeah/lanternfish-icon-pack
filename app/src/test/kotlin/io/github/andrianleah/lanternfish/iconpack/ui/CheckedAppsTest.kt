@@ -11,18 +11,18 @@ class CheckedAppsTest {
     @Test
     fun toggleChecksThenUnchecks() {
         val apps = CheckedApps()
-        apps.toggle("com.mubi")
-        apps.toggle("com.tubitv")
-        assertEquals(setOf("com.mubi", "com.tubitv"), apps.checked)
-        apps.toggle("com.mubi")
-        assertEquals(setOf("com.tubitv"), apps.checked)
+        apps.toggle("com.kanopy")
+        apps.toggle("com.viki.android")
+        assertEquals(setOf("com.kanopy", "com.viki.android"), apps.checked)
+        apps.toggle("com.kanopy")
+        assertEquals(setOf("com.viki.android"), apps.checked)
     }
 
     @Test
     fun appsNoLongerListedAreForgotten() {
-        val apps = CheckedApps(setOf("com.mubi", "com.tubitv"))
-        apps.keepOnly(setOf("com.tubitv", "tv.pluto.android"))
-        assertEquals(setOf("com.tubitv"), apps.checked)
+        val apps = CheckedApps(setOf("com.kanopy", "com.viki.android"))
+        apps.keepOnly(setOf("com.viki.android", "tv.pluto.android"))
+        assertEquals(setOf("com.viki.android"), apps.checked)
     }
 
     @Test
