@@ -139,7 +139,11 @@ icon(16, 'artemis', [fill(circle(12, 12, 10))],
   [{ d: 'M12 1 V23 M1 12 H23 M4.2 4.2 L19.8 19.8 M19.8 4.2 L4.2 19.8', stroke: 1.5 }]);
 icon(17, 'smarttube', [fill(rr(2, 3.5, 20, 14, 3.5))], [rounded('M10.2 7.6 L10.2 13.4 L15.2 10.5 Z', 1.4)],
   [fill(rr(8, 19.3, 8, 2.2, 1.1))]);
-icon(18, 'xtra', [fill(rr(2.5, 2.5, 19, 19, 5.5))], [line('M8.2 8.2 L15.8 15.8 M15.8 8.2 L8.2 15.8', 2.8)]);
+// Xtra's own themed icon: the monochrome layer of its adaptive icon (Xtra, GNU AGPL-3.0), a ring Ø 510 with a 25 stroke
+// around its mark, scaled so the ring's outer edge is the Ø 20 keyline. Kept as drawn, like a brand logo (§8).
+var XTRA = { k: 10 / 257.5, dx: 12 - 255 * 10 / 257.5, dy: 12 - 255 * 10 / 257.5 };
+icon(18, 'xtra', [fill('M162 18l118 103l193 0l19 37l-162 7l173 154l-61 112l-213 -262l-216 9l25 -56l151 0l-66 -83l39 -21z', XTRA),
+  line(circle(12, 12, 245 * 10 / 257.5), 25 * 10 / 257.5)]);
 icon(19, 'analiti', [line('M4.01 17.41 A8.5 8.5 0 1 1 19.99 17.41', 2.8), line('M12 14.5 L16.6 9.6', 2.4),
   fill(circle(12, 14.5, 2.6))]);
 icon(20, 'button_mapper', [fill(rr(7.2, 1.8, 9.6, 20.4, 4.8))],

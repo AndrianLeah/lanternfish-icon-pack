@@ -18,9 +18,9 @@ Shapes of different proportions get different sizes, so that they carry the same
 
 | Shape | Size (w × h) | Hull | In the set |
 |---|---|---|---|
-| Circle | Ø 20, on the keyline | 314 | `ui_info`, `ui_remove`, `just_player`, `spotify`, `artemis`; the `ui_settings` gear is 18.7 × 19.2 to its tooth tips |
+| Circle | Ø 20, on the keyline | 314 | `ui_info`, `ui_remove`, `just_player`, `spotify`, `xtra`, `artemis`; the `ui_settings` gear is 18.7 × 19.2 to its tooth tips |
 | Square | 18 × 18 (3–21), radius up to 3 | 316 | `lanternfish` 18; `ui_apps` 18.4 |
-| Square, large radius | 18.5 × 18.5 when the radius is 5 or more, since the corners lose area | 321 | none yet: `xtra` is 19 with radius 5.5 (hull 335), see the exceptions |
+| Square, large radius | 18.5 × 18.5 when the radius is 5 or more, since the corners lose area | 321 | none yet |
 | Portrait | 20 tall; 16 wide when solid, up to 18 when the outline narrows (a cone, a triangle, a bubble with a tail) | 176–274 | `twitch` 17.1, `vlc` 17.7, `play_store` 18.0, `ui_trash` 17 × 19.8; `button_mapper` 9.6 × 20.4 is as narrow as the remote it draws |
 | Landscape | 19–20 wide, 14–17 tall | 221–314 | `ui_image` 19 × 17, `smarttube` 20 × 14 plus its stand (20 × 18), `youtube` 20 × 14.1, `geforce_now` 20 × 13.2, `analiti` 19.8 × 14.2 |
 | Diagonal (diamond, star, sparkle) | tips on or near the keyline, 19–20 | 180–265 | `stremio` 20, `ui_star` 19.7 × 18.8, `ui_sparkle` 19 |
@@ -44,7 +44,7 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 | 2.6 | The standard line | `ui_plus`, `ui_chevron`, the arrow and tray of `downloader` |
 | 2.4 | Lines in pairs, or inside another shape | the two arrows of `ui_move`, the needle of `analiti` |
 | 2.2 | A detail line beside a filled mass | the smile and arrowhead of `prime_video` |
-| 2.8 | A lone long arc, and a line cut out of a filled shape | the gauge of `analiti`, the X of `xtra` |
+| 2.8 | A lone long arc, and a line cut out of a filled shape | the gauge of `analiti` |
 | 1.5–1.8 | Small inner details only | the handle of `ui_trash` (1.8), its slots (1.8, cut), the dividers of `artemis` (1.5, cut) |
 
 - A cut-out line is one step heavier than a drawn line, because on a dark TV the light glyph bleeds into a dark cut and it reads thinner than it is.
@@ -55,7 +55,7 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 
 **Outer radii**
 
-- Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2, `lanternfish` tiles 2.6 on 8.2, `xtra` 5.5 on 19.
+- Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2, `lanternfish` tiles 2.6 on 8.2.
 - Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.7, `smarttube` 3.5 on 14.
 - Bars and pills up to 3 thick, and long round bodies: fully round, the radius half the thickness. `ui_trash` lid 1.2 on 2.4, `smarttube` stand 1.1 on 2.2, the bars of `ui_info` and `ui_remove` 1.25 on 2.5, `button_mapper` 4.8 on 9.6.
 - Polygons rounded with `rounded()`: 1.0–1.1 for a polygon 15 or more across (`ui_star` 1.1, `ui_home` and the `prime_video` triangle 1.0), 0.7–0.8 for a play triangle 5–8 tall (`just_player` 0.8, `smarttube` 0.7), 0.6 for small details (the mountains of `ui_image`).
@@ -76,11 +76,11 @@ At 30 px one unit is 1.25 px. Anti-aliasing blurs about a pixel, and on a TV the
 | What | Minimum | Measured in the drawn icons |
 |---|---|---|
 | Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 `lanternfish`, 1.8 `ui_move` and the `smarttube` stand |
-| Cut-out (hole or slot), across its narrow side | 1.4 | 1.5 `artemis` dividers, 1.7 `button_mapper` buttons, 1.8 `ui_trash` slots, 2.5 `ui_info` bar, 2.8 `xtra` X |
+| Cut-out (hole or slot), across its narrow side | 1.4 | 1.5 `artemis` dividers, 1.7 `button_mapper` buttons, 1.8 `ui_trash` slots, 2.5 `ui_info` bar |
 | Line or wall | 1.4 | 1.5 `button_mapper` between its buttons, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
 | Dot | Ø 2 | Ø 2.1 `button_mapper`, Ø 2.9 `ui_info`, Ø 3.4 `ui_image` sun |
 
-A detail smaller than these drops out at 30 px: leave it out or make it bigger.
+A detail smaller than these drops out at 30 px: leave it out or make it bigger. These minimums are for the icons drawn here; an app's own logo keeps its details as its makers draw them (§8).
 
 ## 7. Fill
 
@@ -93,9 +93,10 @@ A detail smaller than these drops out at 30 px: leave it out or make it bigger.
 
 - **Source:** the brand's path from [Simple Icons](https://simpleicons.org) (CC0), pasted as `fill(d, BRAND)`. Simple Icons draws on a 24 box with the longer side 24; `BRAND` scales it by 20 / 24 and moves it by 2, 2, so the longer side lands on the keyline and the logo stays centred. Every brand logo in the set measures 20 on its longer side and is centred exactly.
 - **Proportions:** keep them. Logos are not stretched to a keyline shape; the shorter side is whatever the logo gives (13.2 to 20 in the set).
-- **When to simplify:** when a part that makes the logo recognisable falls under the minimums of §6 and disappears at 30 px in the preview. Widen the gap by moving the parts apart, thicken the line from its centre, or drop a hairline that carries nothing, and keep the silhouette. Note what changed in a comment next to the `icon()` call. Three logos in the set are under the minimums today (see [Known exceptions](#known-exceptions)).
+- **Never simplify:** an app's icon in this pack is the app's own icon in one colour, as the themed icons on a Pixel are. Keep a logo as its makers draw it, even where a gap or a line is under the minimums of §6. Under them today: `spotify` (gaps 1.15–1.2), `play_store` (gaps 1.2, pieces that taper to tips), `geforce_now` (lines 0.95, gaps 0.86–1.1) and `xtra` (its ring, 0.97).
+- **The app's own themed icon:** when the app ships a monochrome layer in its adaptive icon (the one-colour icon a Pixel shows), and its licence allows it, use that path, scaled so its longer side or its ring lands on the keyline, as `xtra` does (Xtra, GNU AGPL-3.0).
 - **Wordmarks:** none. Letters at 20 units can't be read at 30 px. Use the brand's symbol; when the brand has only a wordmark, draw a symbol from its app icon with these rules, as `prime_video` does (play triangle and smile instead of the "prime video" lettering).
-- Apps with no Simple Icons logo are drawn here from their app icon's motif (`artemis`, `smarttube`, `xtra`, `analiti`, `button_mapper`, `downloader`, `just_player`), with every rule of this guide.
+- Apps with neither a Simple Icons logo nor a themed icon are drawn here as their app icon in one colour (`artemis`, `smarttube`, `analiti`, `button_mapper`, `downloader`, `just_player`): the same motif and silhouette, not a new design, with every rule of this guide.
 - The logos stay their owners' trademarks (see the README's credits).
 
 ## 9. System and interface icons
@@ -136,8 +137,8 @@ The commands are in the README's "Adding an icon"; this is what each step decide
 - [ ] Box centred within 0.5; a lopsided shape balanced as in §3.
 - [ ] Strokes from the scale: 2.6, 2.4 in pairs, 2.2 for details, 2.8 for cut lines and lone arcs; round caps and joins.
 - [ ] Corner radii from §5.
-- [ ] Gaps, cut-outs and lines at least 1.4; dots at least Ø 2.
-- [ ] Brand: the Simple Icons path through `BRAND`, proportions kept, simplified only as §8 allows, no wordmark.
+- [ ] Drawn here: gaps, cut-outs and lines at least 1.4; dots at least Ø 2.
+- [ ] Brand: the Simple Icons path through `BRAND`, or the app's own themed icon, kept as drawn (never simplified), no wordmark.
 - [ ] File, artboard and `packages.json` names match, in snake_case.
 - [ ] Reads at 30 px in the preview.
 - [ ] Generated files committed; `unittest` and `gradlew test` pass.
@@ -154,11 +155,7 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 | `ui_plus` (launcher) | Size (§2) | Longer side 17.6, just under 18. |
 | `ui_home` (launcher) | Cuts through an edge (§5) | The door's rounded lower corners end inside the house, so two sharp lips stick 0.4 into the doorway at its foot. |
 | `analiti` | Centring (§3) | Its box sits 0.3 high and so does its mass (0.6 high); §3 would move it down about 0.3. |
-| `xtra` | Square size (§2) | 19 × 19 with radius 5.5: hull 335, the heaviest solid silhouette of the set, 7% over the circle; 18.5 would match. |
 | `ui_apps` | Square size (§2) | 18.4 × 18.4 (hull 336); a grid of nine tiles, so its ink (224) is still below the `lanternfish` square's (237). |
-| `spotify` | Gap 1.4 (§6) | The gaps between its arcs are 1.15–1.2 (Simple Icons). |
-| `play_store` | Gap and line 1.4 (§6) | The gaps between its four pieces are 1.2, and the pieces taper to sharp tips, 1.0 wide a unit from the end (Simple Icons). |
-| `geforce_now` | Line and gap 1.4 (§6) | Its eye is drawn in lines 0.95 wide with gaps of 0.86–1.1 between them (Simple Icons). It is the first candidate for simplifying. |
 
 ## Appendix: as-built measurements
 
@@ -180,7 +177,7 @@ Measured on 2026-12-14 from the SVGs. Box: the exact bounds of the path, curves 
 | `stremio` | pack | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 216 | 3.79 | – | Simple Icons |
 | `twitch` | pack | 3.43–20.57 | 2.00–22.00 | 17.14 × 20.00 | +0.00, +0.00 | 274 | 1.43 | 1.83 | Simple Icons |
 | `vlc` | pack | 3.17–20.83 | 2.00–22.00 | 17.65 × 20.00 | +0.00, +0.00 | 213 | 1.85 | 2.63 | Simple Icons |
-| `xtra` | pack | 2.50–21.50 | 2.50–21.50 | 19.00 × 19.00 | +0.00, +0.00 | 335 | 4.31 | 2.70 | square 19, r 5.5; X 2.8, cut |
+| `xtra` | pack | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 314 | 0.97 | – | Xtra's monochrome layer × 10/257.5: ring r 9.52, stroke 0.97, and its mark |
 | `youtube` | pack | 2.00–22.00 | 4.95–19.05 | 20.00 × 14.09 | +0.00, +0.00 | 265 | 4.12 | – | Simple Icons |
 | `ui_apps` | launcher | 2.80–21.20 | 2.80–21.20 | 18.40 × 18.40 | +0.00, +0.00 | 336 | 5.20 | 1.45 | nine squares 5.2, r 1.6; gaps 1.4 |
 | `ui_chevron` | launcher | 8.20–17.30 | 4.20–19.80 | 9.10 × 15.60 | +0.75, +0.00 | 88 | 2.60 | – | line 2.6 |
