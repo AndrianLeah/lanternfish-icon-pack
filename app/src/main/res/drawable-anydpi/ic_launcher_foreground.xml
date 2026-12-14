@@ -3,12 +3,12 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- A lantern glow: a ring with a dot, inside the 66 dp safe zone. -->
-    <path
-        android:fillColor="#FFFFC857"
-        android:fillType="evenOdd"
-        android:pathData="M54,30 A24,24 0 1,0 54,78 A24,24 0 1,0 54,30 Z M54,38 A16,16 0 1,1 54,70 A16,16 0 1,1 54,38 Z" />
-    <path
-        android:fillColor="#FFFFC857"
-        android:pathData="M54,46 A8,8 0 1,0 54,62 A8,8 0 1,0 54,46 Z" />
+    <!-- The banner's mark, a ring with a dot 50 dp across, moved from (70,90) to the centre: inside the 66 dp safe zone. -->
+    <group
+        android:translateX="-16"
+        android:translateY="-36">
+        <path
+            android:fillColor="#FFEDEDF0"
+            android:pathData="M70,65 C56.193,65 45,76.193 45,90 C45,103.807 56.193,115 70,115 C83.807,115 95,103.807 95,90 C95,76.193 83.807,65 70,65 Z M70,73.338 C79.202,73.338 86.663,80.798 86.663,90 C86.663,99.202 79.202,106.663 70,106.663 C60.798,106.663 53.338,99.202 53.338,90 C53.338,80.798 60.798,73.338 70,73.338 Z M70,81.663 C65.395,81.663 61.662,85.395 61.662,90 C61.662,94.605 65.395,98.338 70,98.338 C74.605,98.338 78.338,94.605 78.338,90 C78.338,85.395 74.605,81.663 70,81.663 Z" />
+    </group>
 </vector>

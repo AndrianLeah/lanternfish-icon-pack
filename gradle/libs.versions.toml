@@ -1,9 +1,30 @@
 [versions]
 agp = "9.3.1"
+# Kotlin, Compose, tv-material, AndroidX and coroutines match Lanternfish Launcher's catalogue.
+kotlin = "2.4.10"
+coroutines = "1.11.0"
+composeBom = "2026.12.00"
+activity = "1.13.0"
+lifecycle = "2.11.1"
+tvMaterial = "1.1.0"
 junit = "4.13.2"
+robolectric = "4.18.1"
+androidxTestCore = "1.7.0"
 
 [libraries]
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-foundation = { module = "androidx.compose.foundation:foundation" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+tv-material = { module = "androidx.tv:tv-material", version.ref = "tvMaterial" }
 junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

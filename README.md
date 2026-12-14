@@ -1,10 +1,10 @@
 # Lanternfish Icon Pack
 
-The app icons of the Lanternfish Launcher as a standalone Android icon pack: filled, monochrome, one shape per icon on a 24 × 24 grid. In Lanternfish the glyphs are tinted; in Nova, ADW and other launchers that read Nova/ADW icon packs they show as plain white glyphs, for the apps whose launch activities are listed (see below). The pack has no launcher entry of its own: it installs, and the launchers find it. The launcher's own interface icons and its app icon are not here; they live in `design/icons` in the launcher repository.
+The app icons of the Lanternfish Launcher as a standalone Android icon pack: filled, monochrome, one shape per icon on a 24 × 24 grid. In Lanternfish the glyphs are tinted; in Nova, ADW and other launchers that read Nova/ADW icon packs they show as plain white glyphs, for the apps whose launch activities are listed (see below). Launchers find the pack by the Nova/ADW actions; it also has a screen of its own in the TV's app row, laid out like Lanternfish's settings. The launcher's own interface icons and its app icon are not here; they live in `design/icons` in the launcher repository.
 
 - `svg/` — one file per icon.
 - `packages.json` — which icon each app package uses, as `{"icon": name, "name": display name, "components": [...]}`; the name is what the pack screen shows, and `build_drawables.py` writes it to `values/icon_names.xml`. An app that isn't listed gets no icon from this pack: Lanternfish then draws the fallback chosen in its settings (the first letter of the app's name, or the app's own icon).
-- `app/` — the Android app: manifest, `ThemeActivity`, the generated drawables and `appfilter.xml`, and a test of the pack's contents.
+- `app/` — the Android app: manifest, `ThemeActivity` for the launchers, the generated drawables and `appfilter.xml`, and tests. `MainActivity` and `ui/` are the pack's screen (Compose for TV), with the look, fonts and sidebar icons copied from Lanternfish's design system; its text is English in `values/` with the Italian translation in `values-it/`, and its banner and app icon are in `res/drawable-anydpi/`.
 - `source/icons.vectorcraft` — the drawings, one artboard per icon, named like its SVG. The same file also holds the launcher's interface icons (`ui_*`, `launcher`); the artboards of the pack are the others.
 - `source/build-icons.js` — the script that draws them (VectorCraft `script.run`).
 - `tools/build_drawables.py` — checks every SVG against the measurable rules and turns `svg/` into Android VectorDrawables and `appfilter.xml`, under `app/src/main/res/`.
@@ -46,4 +46,4 @@ The APK is `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the de
 
 Brand logos come from [Simple Icons](https://simpleicons.org) (CC0 1.0). The logos remain the trademarks of their owners. The licence of this pack will be chosen before the repository is published.
 
-Other sources: system icons follow [Material Symbols](https://fonts.google.com/icons) (Apache 2.0); the others are drawn here.
+Other sources: system icons follow [Material Symbols](https://fonts.google.com/icons) (Apache 2.0); the others are drawn here. The screen's fonts, Bricolage Grotesque and Rethink Sans, are under the SIL Open Font License 1.1, whose text ships in the app as `assets/licenses/OFL.txt`.

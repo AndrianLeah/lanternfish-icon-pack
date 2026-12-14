@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default. Every string has its Italian translation in values-it/strings.xml. -->
 <resources>
     <string name="app_name">Lanternfish Icon Pack</string>
+
+    <!-- Sections -->
+    <string name="section_icons">Icons</string>
+    <string name="section_to_draw">To draw</string>
+    <string name="section_updates">Updates</string>
+    <string name="section_info">About</string>
+
+    <!-- Icons -->
+    <string name="icons_description">The pack’s icons. Apps without one are in “To draw”.</string>
+
+    <!-- To draw -->
+    <string name="to_draw_description">Choose the apps and scan the code with your phone: the request opens on GitHub.</string>
+
+    <!-- Updates -->
+    <string name="updates_description">New versions come from the releases on GitHub.</string>
+    <string name="updates_installed">Installed version %1$s</string>
+
+    <!-- About -->
+    <string name="info_description">The pack, its licence and credits.</string>
+    <string name="info_version">Version %1$s</string>
+    <string name="info_licence">Licence</string>
+    <string name="info_licence_value">GPL-3.0</string>
+    <string name="info_brand_icons">Brand icons</string>
+    <string name="info_brand_icons_value">Simple Icons, CC0 1.0</string>
+    <string name="info_source">Source code and requests</string>
+    <string name="info_source_value">github.com/AndrianLeah/lanternfish-icon-pack</string>
+    <string name="info_trademarks">Trademarks remain their owners’.</string>
 </resources>
