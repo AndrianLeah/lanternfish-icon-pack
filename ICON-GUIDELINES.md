@@ -21,7 +21,7 @@ Shapes of different proportions get different sizes, so that they carry the same
 | Circle | Ø 20, on the keyline | 314 | `ui_info`, `ui_remove`, `spotify`, `xtra`, `artemis`, and `analiti` with its bars' square corner (hull 335); the `ui_settings` gear is 18.7 × 19.2 to its tooth tips |
 | Square | 18 × 18 (3–21), radius up to 3 | 316 | `lanternfish` 18; `ui_apps` 18.4; `downloader`'s D 18.3 × 17.8 |
 | Square, large radius | 18.5 × 18.5 when the radius is 5 or more, since the corners lose area | 321 | none yet |
-| Portrait | 20 tall; 16 wide when solid, up to 18 when the outline narrows (a cone, a triangle, a bubble with a tail) | 176–274 | `twitch` 17.1, `vlc` 17.7, `play_store` 18.0, `ui_trash` 17 × 19.8, `button_mapper` 14.3, `just_player`'s triangle 15.7 |
+| Portrait | 20 tall; 16 wide when solid, up to 18 when the outline narrows (a cone, a triangle, a bubble with a tail) | 176–274 | `twitch` 17.1, `vlc` 17.7, `play_store` 18.0, `ui_trash` 17 × 19.8, `button_mapper` 11 (the remote), `just_player`'s triangle 15.7 |
 | Landscape | 19–20 wide, 14–17 tall | 221–314 | `ui_image` 19 × 17, `smarttube` 20 × 12.7 plus its stand (20 × 15.7), `youtube` 20 × 14.1, `geforce_now` 20 × 13.2 |
 | Diagonal (diamond, star, sparkle) | tips on or near the keyline, 19–20 | 180–265 | `stremio` 20, `ui_star` 19.7 × 18.8, `ui_sparkle` 19 |
 | Open line glyph | 17.6–19 | 173–253 | `ui_plus` 17.6, `ui_move` 18.8 × 18, `prime_video` 18.2 × 18.5 |
@@ -45,7 +45,7 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 | 2.4 | Lines in pairs, or inside another shape | the two arrows of `ui_move`, the bands of `analiti` (2.38) |
 | 2.2 | A detail line beside a filled mass | the smile and arrowhead of `prime_video` |
 | 2.8 | A lone long arc, and a line cut out of a filled shape | none in the set now |
-| 1.5–1.8 | Small inner details only | the handle of `ui_trash` (1.8), its slots (1.8, cut), the S of `smarttube` (1.6, cut), the book of `button_mapper` (1.4) |
+| 1.5–1.8 | Small inner details only | the handle of `ui_trash` (1.8), its slots (1.8, cut), the S of `smarttube` (1.6, cut) |
 
 - A cut-out line is one step heavier than a drawn line, because on a dark TV the light glyph bleeds into a dark cut and it reads thinner than it is.
 - Nothing is thinner than 1.4 (see §6).
@@ -56,16 +56,16 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 **Outer radii**
 
 - Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2, `lanternfish` tiles 2.6 on 8.2.
-- Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.7, `smarttube` 2.6 on 12.7, `button_mapper` 2.9 on 14.3.
-- Bars and pills up to 3 thick, and long round bodies: fully round, the radius half the thickness. `ui_trash` lid 1.2 on 2.4, `smarttube` stand 0.7 on 1.4, the bars of `ui_info` and `ui_remove` 1.25 on 2.5, the colour keys of `button_mapper` 0.7 on 1.4.
+- Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.7, `smarttube` 2.6 on 12.7, `button_mapper` 3.2 on 11.
+- Bars and pills up to 3 thick, and long round bodies: fully round, the radius half the thickness. `ui_trash` lid 1.2 on 2.4, `smarttube` stand 0.7 on 1.4, the bars of `ui_info` and `ui_remove` 1.25 on 2.5.
 - Polygons rounded with `rounded()`: 1.0–1.1 for a polygon 15 or more across (`ui_star` 1.1, `ui_home` and the `prime_video` triangle 1.0), 0.7–0.8 for a play triangle 5–8 tall, 0.6 for small details (the mountains of `ui_image`). A shape drawn as one outline can have its outer corners rounded afterwards with `roundCorners()`: 0.5 for `downloader`.
 - Line ends and joins: half the stroke, 1.1–1.4.
 - No sharp outer corners in drawn icons, except cusps that are the motif (`ui_sparkle`). Brand logos keep their own corners.
 
 **Inner radii**
 
-- Cut-outs follow the same rules as shapes: slots are pills (`ui_trash` slots 0.9 on 1.8, `button_mapper` colour keys 0.7 on 1.4), the `ui_home` door is 1.4 on 4.
-- A bent wall is concentric: inner radius = outer radius − wall, down to 0. The `button_mapper` book's edge bends on a 1.4 centreline, so 2.1 outside and 0.7 inside; the `ui_trash` handle on 1.4, so 2.3 and 0.5.
+- Cut-outs follow the same rules as shapes: slots are pills (`ui_trash` slots 0.9 on 1.8, `button_mapper` keys 0.7 on 2.2), the `ui_home` door is 1.4 on 4.
+- A bent wall is concentric: inner radius = outer radius − wall, down to 0. The `ui_trash` handle on 1.4, so 2.3 and 0.5.
 - Where a round join turns, the inside corner stays sharp. That is expected: only the outside is rounded.
 - A cut that opens through an edge, like a door, runs past that edge by at least its corner radius, so its rounded ends fall outside the shape and leave no spurs.
 
@@ -76,8 +76,8 @@ At 30 px one unit is 1.25 px. Anti-aliasing blurs about a pixel, and on a TV the
 | What | Minimum | Measured in the drawn icons |
 |---|---|---|
 | Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 `lanternfish`, 1.6 the `smarttube` stand, 1.8 `ui_move` |
-| Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 `button_mapper` keys, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.5 `ui_info` bar |
-| Line or wall | 1.4 | 1.4 `button_mapper` between its keys, 1.4 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
+| Cut-out (hole or slot), across its narrow side | 1.4 | 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar |
+| Line or wall | 1.4 | 1.8 `button_mapper` between its keys, 1.4 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
 | Dot | Ø 2 | Ø 2.9 `ui_info`, Ø 3.4 `ui_image` sun |
 
 A detail smaller than these drops out at 30 px: leave it out or make it bigger. These minimums are for the icons drawn here; an app's own logo keeps its details as its makers draw them (§8).
@@ -158,13 +158,13 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 
 ## Appendix: as-built measurements
 
-Measured on 2026-12-14 from the SVGs of the first 28 icons. The 16 logos added later the same day (`netflix`, `apple_tv`, `hbo_max`, `paramount_plus`, `crunchyroll`, `dazn`, `youtube_kids`, `plex`, `kodi`, `jellyfin`, `emby`, `youtube_music`, `deezer`, `tidal`, `steam_link`, `retroarch`) are Simple Icons logos placed by `BRAND`, so each measures 20 on its longer side and is centred. The apps Simple Icons lacks (`disney_plus`, `pluto_tv`, `raiplay`, `mediaset_infinity`, `now`, `tv_bro`, `xplore`, and `hbo_max`'s two-line icon) are traced from the app's icon in one colour, small lettering and hairlines left out, and fitted the same way (18.5 for the square `xplore`); `prime_video` stacks Simple Icons' letters in two lines as its app icon does, and `plex`, `moonlight`, `discovery_plus` (its D and globe) and `send_files_to_tv` (its broken double arrow) are drawn here, keeping their icons' key elements. Box: the exact bounds of the path, curves included. Offset: the box centre minus 12, 12. Hull: the area of the convex hull, a proxy for visual weight. Thinnest line and narrowest gap: the diameter of the smallest inscribed circle that touches the outline at two nearly opposite points, so strokes, walls, slots and the gaps between parts count, while the taper into a corner and a triangle's incircle do not; "–" means none under 8. Construction: from `build-icons.js`; brand logos are Simple Icons × 20/24.
+Measured on 2026-12-14 from the SVGs of the first 28 icons. The 16 logos added later the same day (`netflix`, `apple_tv`, `hbo_max`, `paramount_plus`, `crunchyroll`, `dazn`, `youtube_kids`, `plex`, `kodi`, `jellyfin`, `emby`, `youtube_music`, `deezer`, `tidal`, `steam_link`, `retroarch`) are Simple Icons logos placed by `BRAND`, so each measures 20 on its longer side and is centred. The apps Simple Icons lacks (`disney_plus`, `pluto_tv`, `raiplay`, `mediaset_infinity`, `now`, `tv_bro`, and `hbo_max`'s two-line icon) are traced from the app's icon in one colour, small lettering and hairlines left out, and fitted the same way (18.5 for the square `xplore`); `prime_video` stacks Simple Icons' letters in two lines as its app icon does, and `plex`, `moonlight`, `discovery_plus` (its D and globe), `send_files_to_tv` (its broken double arrow) and `xplore` (a folder with a ring wrench cut out) are drawn here, keeping their icons' key elements. Box: the exact bounds of the path, curves included. Offset: the box centre minus 12, 12. Hull: the area of the convex hull, a proxy for visual weight. Thinnest line and narrowest gap: the diameter of the smallest inscribed circle that touches the outline at two nearly opposite points, so strokes, walls, slots and the gaps between parts count, while the taper into a corner and a triangle's incircle do not; "–" means none under 8. Construction: from `build-icons.js`; brand logos are Simple Icons × 20/24.
 
 | Icon | Set | x | y | w × h | Offset | Hull | Thinnest line | Narrowest gap | Construction |
 |---|---|---|---|---|---|---|---|---|---|
 | `analiti` | pack | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 335 | 2.38 | 2.38 | bands 2.38 around a Ø 5.7 hole, 2.38 apart: bars from the left, rings round the hole |
 | `artemis` | pack | 2.01–21.99 | 2.01–21.99 | 19.98 × 19.98 | +0.00, +0.00 | 314 | – | 0.85 | circle Ø 20; its monochrome layer's dividers 0.85, cut |
-| `button_mapper` | pack | 4.90–19.20 | 2.00–22.00 | 14.30 × 20.00 | +0.05, +0.00 | 269 | 1.40 | 1.40 | body 14.3 × 15.6, r 2.9; keys 2.1 × 1.4, d-pad Ø 4.4, colour keys 2 × 1.4, cut; book edge 1.4; ribbon 2.5 |
+| `button_mapper` | pack | 6.50–17.50 | 2.00–22.00 | 11.00 × 20.00 | +0.00, +0.00 | 211 | 1.80 | 1.80 | remote 11 × 20, r 3.2; d-pad ring (hole Ø 7.2 round an OK button Ø 3.6); four keys 2.2, r 0.7, cut |
 | `downloader` | pack | 3.24–21.50 | 3.12–20.88 | 18.26 × 17.76 | +0.37, +0.00 | 272 | 1.40 | 1.50 | D 16.3 × 17.8 with its counter cut; arrowhead 10.8 wide, 0.35 above the app's; gap under it 1.5, cut; corners r 0.5 |
 | `geforce_now` | pack | 2.00–22.00 | 5.39–18.61 | 20.00 × 13.23 | +0.00, +0.00 | 221 | 0.95 | 0.86 | Simple Icons |
 | `just_player` | pack | 4.64–20.36 | 2.00–22.00 | 15.71 × 20.00 | +0.50, +0.00 | 157 | – | – | Material's play triangle, its monochrome layer, 20 tall |
