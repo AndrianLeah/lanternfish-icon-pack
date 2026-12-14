@@ -133,6 +133,44 @@ class IconRequestTest {
         assertEquals("Both — com.example.both/com.example.both.TvActivity", query(requestUrl(listOf(both)))["apps"])
     }
 
+    /** GitHub refuses a title over 256 characters: past that, the title names the first labels and counts the rest. */
+    @Test
+    fun longTitleIsCappedForGitHub() {
+        val apps = (1..10).map { app("Streaming Provider Number %02d: Movies & TV".format(it), "com.example.long$it") }
+        val params = query(requestUrl(apps))
+        val title = params.getValue("title")
+        assertTrue("${title.length} characters: $title", title.length <= 256)
+        assertTrue(title, title.startsWith("Icon: Streaming Provider Number 01: Movies & TV, "))
+        val more = Regex(" and (\\d+) more$").find(title)
+        assertTrue("No count in: $title", more != null)
+        // Every label named is the next one in order, and the count is the rest.
+        val named = title.removePrefix("Icon: ").removeSuffix(more!!.value).split(", ")
+        assertEquals(apps.take(named.size).map { it.label }, named)
+        assertEquals(10 - named.size, more.groupValues[1].toInt())
+        // The form's own field keeps all ten.
+        assertEquals(10, params.getValue("apps").lines().size)
+    }
+
+    @Test
+    fun titleWithRoomNamesEveryApp() {
+        val apps = (1..10).map { app("App $it", "com.example.short$it") }
+        assertEquals("Icon: " + apps.joinToString(", ") { it.label }, query(requestUrl(apps))["title"])
+    }
+
+    @Test
+    fun titleAfterTheCapReadsLikeTheExample() {
+        val apps = listOf(app("Netflix", "com.netflix.ninja"), app("Plex", "com.plexapp.android")) +
+            (1..8).map { app("X".repeat(250) + it, "com.example.x$it") }
+        assertEquals("Icon: Netflix, Plex and 8 more", query(requestUrl(apps))["title"])
+    }
+
+    @Test
+    fun oneEnormousLabelStillFitsTheTitle() {
+        val title = query(requestUrl(listOf(app("界".repeat(400), "com.example.huge"))))["title"]!!
+        assertTrue("${title.length} characters", title.length <= 256)
+        assertTrue(title, title.startsWith("Icon: 界"))
+    }
+
     @Test
     fun requestUrlTakesOneToTenApps() {
         val apps = (1..MAX_REQUEST + 1).map { app("App $it", "com.example.app$it") }
