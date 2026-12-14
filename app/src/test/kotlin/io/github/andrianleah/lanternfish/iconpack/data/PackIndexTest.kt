@@ -44,7 +44,7 @@ class PackIndexTest {
 
         // In the order of their names; SmartTube once, for both of its packages.
         val names = listOf(
-            "Analiti", "Artemis", "Button Mapper", "Downloader", "GeForce NOW", "Just Player", "Play Store",
+            "Analiti", "Artemis", "Button Mapper", "Downloader", "GeForce NOW", "Just Player", "Lanternfish", "Play Store",
             "Prime Video", "SmartTube", "Spotify", "Stremio", "Twitch", "VLC", "Xtra", "YouTube",
         )
         assertEquals(names, index.icons.map { it.name })
@@ -52,7 +52,7 @@ class PackIndexTest {
         index.icons.forEach { assertNotEquals("${it.stem} has no drawable", 0, it.drawable) }
 
         // Package-level entries (Twitch, SmartTube stable) and component ones (VLC, SmartTube beta).
-        for (pkg in listOf("tv.twitch.android.app", "org.smarttube.stable", "org.videolan.vlc", "org.smarttube.beta")) {
+        for (pkg in listOf("tv.twitch.android.app", "org.smarttube.stable", "org.videolan.vlc", "org.smarttube.beta", "io.github.andrianleah.lanternfish")) {
             assertTrue("$pkg not covered", pkg in index.covered)
         }
     }

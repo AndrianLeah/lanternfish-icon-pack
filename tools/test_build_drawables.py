@@ -214,8 +214,8 @@ class BuildTest(unittest.TestCase):
             res = Path(tmp) / "res"
             main(ROOT / "svg", ROOT / "packages.json", res)
             arrays = self.names(res)
-        self.assertEqual(15, len(arrays["icon_set"]))
-        self.assertEqual(15, len(arrays["icon_names"]))
+        self.assertEqual(16, len(arrays["icon_set"]))
+        self.assertEqual(16, len(arrays["icon_names"]))
         self.assertEqual(1, arrays["icon_set"].count("smarttube"))
         self.assertEqual("SmartTube", arrays["icon_names"][arrays["icon_set"].index("smarttube")])
 
@@ -320,8 +320,8 @@ class BuildTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             res = Path(tmp) / "res"
             main(ROOT / "svg", ROOT / "packages.json", res)
-            self.assertEqual(15, len(list((res / "drawable").glob("*.xml"))))
-            self.assertGreaterEqual(len(self.items(res)), 16)
+            self.assertEqual(16, len(list((res / "drawable").glob("*.xml"))))
+            self.assertGreaterEqual(len(self.items(res)), 17)
 
     def test_committedResourcesMatchAFreshBuild(self):
         committed = ROOT / "app/src/main/res"

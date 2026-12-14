@@ -38,6 +38,7 @@ class SectionIconsTest {
         "downloader" to "Downloader",
         "geforce_now" to "GeForce NOW",
         "just_player" to "Just Player",
+        "lanternfish" to "Lanternfish",
         "play_store" to "Play Store",
         "prime_video" to "Prime Video",
         "smarttube" to "SmartTube",
@@ -67,7 +68,8 @@ class SectionIconsTest {
     @Test
     fun iconsGridShowsEveryIconWithItsName() {
         showPack()
-        assertEquals(15, rule.onAllNodes(isTile).fetchSemanticsNodes().size)
+        assertEquals(16, rule.onAllNodes(isTile).fetchSemanticsNodes().size)
+        val screenHeight = rule.onRoot().fetchSemanticsNode().boundsInRoot.height
         icons.forEachIndexed { index, (stem, name) ->
             val tile = rule.onNodeWithTag(PackTags.icon(stem)).assertTextEquals(name)
             // The mockup's grid: five tiles of 204 × 196 to a row, 14 apart, from the panel's 660,332.
@@ -75,7 +77,8 @@ class SectionIconsTest {
             assertEquals("$name left", 660f + index % 5 * 218f, bounds.left, 0.5f)
             assertEquals("$name top", 332f + index / 5 * 210f, bounds.top, 0.5f)
             assertEquals("$name width", 204f, bounds.width, 0.5f)
-            assertEquals("$name height", 196f, bounds.height, 0.5f)
+            // The grid scrolls: a tile past the screen's foot is clipped to what shows of it.
+            assertEquals("$name height", minOf(196f, screenHeight - bounds.top), bounds.height, 0.5f)
         }
     }
 
@@ -87,7 +90,7 @@ class SectionIconsTest {
         press(Key.DirectionDown)
         rule.onNodeWithTag(PackTags.icon("just_player")).assertIsFocused()
         press(Key.DirectionRight)
-        rule.onNodeWithTag(PackTags.icon("play_store")).assertIsFocused()
+        rule.onNodeWithTag(PackTags.icon("lanternfish")).assertIsFocused()
         press(Key.DirectionLeft)
         press(Key.DirectionLeft)
         rule.onNodeWithTag(PackTags.section(PackSection.ICONS)).assertIsFocused()

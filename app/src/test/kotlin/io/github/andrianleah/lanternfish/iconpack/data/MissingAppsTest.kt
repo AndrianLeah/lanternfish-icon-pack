@@ -1,5 +1,6 @@
 package io.github.andrianleah.lanternfish.iconpack.data
 
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -46,5 +47,16 @@ class MissingAppsTest {
             ownPackage,
         )
         assertEquals(listOf("àrte", "Disney+", "kodi", "Plex", "Zattoo"), listed.map { it.label })
+    }
+
+    /** The launcher is in the pack, so it is not left to draw: checked against the pack's real appfilter. */
+    @Test
+    fun lanternfishLauncherIsNotLeftToDraw() {
+        val items = Regex("component=\"([^\"]*)\"").findAll(File("src/main/res/xml/appfilter.xml").readText())
+            .map { it.groupValues[1] }
+        val covered = coveredPackages(items)
+        assertEquals(true, "io.github.andrianleah.lanternfish" in covered)
+        val listed = missingApps(listOf(app("io.github.andrianleah.lanternfish", "Lanternfish Launcher"), app("org.xbmc.kodi")), covered, ownPackage)
+        assertEquals(listOf("org.xbmc.kodi"), listed.map { it.packageName })
     }
 }

@@ -13,6 +13,7 @@
     <item component="ComponentInfo{com.spotify.tv.android/com.spotify.tv.android.SpotifyTVActivity}" drawable="spotify"/>
     <item component="ComponentInfo{com.stremio.one/com.stremio.tv.MainActivity}" drawable="stremio"/>
     <item component="ComponentInfo{com.tv.remote.button.mapper.remap/com.tv.remote.button.mapper.remap.LauncherActivity}" drawable="button_mapper"/>
+    <item component="ComponentInfo{io.github.andrianleah.lanternfish/io.github.andrianleah.lanternfish.MainActivity}" drawable="lanternfish"/>
     <item component="ComponentInfo{org.smarttube.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{org.smarttube.stable/}" drawable="smarttube"/>
     <item component="ComponentInfo{org.videolan.vlc/org.videolan.vlc.StartActivity}" drawable="vlc"/>

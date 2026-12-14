@@ -107,5 +107,12 @@
     "components": [
       "com.brouken.player.PlayerActivity"
     ]
+  },
+  "io.github.andrianleah.lanternfish": {
+    "icon": "lanternfish",
+    "name": "Lanternfish",
+    "components": [
+      "io.github.andrianleah.lanternfish.MainActivity"
+    ]
   }
 }
