@@ -91,12 +91,69 @@ class BuildTest(unittest.TestCase):
             self.build({"com.a": ("play_store", [])}, extra_svgs=["unused"])
         self.assertNotEqual(0, ctx.exception.code)
 
+    def assertRejected(self, components):
+        with self.assertRaises(SystemExit) as ctx:
+            self.build({"com.a": ("play_store", components)})
+        self.assertNotEqual(0, ctx.exception.code)
+
+    def test_emptyComponentFails(self):
+        self.assertRejected([""])
+
+    def test_componentWithSlashFails(self):
+        self.assertRejected(["com.a/com.a.One"])
+
+    def test_componentWithBracesFails(self):
+        self.assertRejected(["ComponentInfo{com.a.One"])
+        self.assertRejected(["com.a.One}"])
+
+    def test_componentWithWhitespaceFails(self):
+        self.assertRejected(["com.a. One"])
+        self.assertRejected(["com.a.One "])
+
+    def test_relativeComponentFails(self):
+        self.assertRejected([".One"])
+
+    def test_componentWithoutDotFails(self):
+        self.assertRejected(["One"])
+
+    def test_componentWithBadSegmentFails(self):
+        self.assertRejected(["com.a.1One"])
+        self.assertRejected(["com.a."])
+        self.assertRejected(["com..One"])
+        self.assertRejected(["com.a-b.One"])
+
+    def test_duplicateComponentFails(self):
+        self.assertRejected(["com.a.One", "com.a.One"])
+
+    def test_dollarAndUnderscoreAreValid(self):
+        res = self.build({"com.a": ("play_store", ["com.a.Main$Inner", "com.a._x1.Y"])})
+        self.assertEqual(2, len(self.items(res)))
+
     def test_realPackBuilds(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = Path(tmp) / "res"
             main(ROOT / "svg", ROOT / "packages.json", res)
             self.assertEqual(15, len(list((res / "drawable").glob("*.xml"))))
             self.assertGreaterEqual(len(self.items(res)), 16)
+
+    def test_committedResourcesMatchAFreshBuild(self):
+        committed = ROOT / "app/src/main/res"
+        with tempfile.TemporaryDirectory() as tmp:
+            res = Path(tmp) / "res"
+            main(ROOT / "svg", ROOT / "packages.json", res)
+            fresh = sorted(p.name for p in (res / "drawable").iterdir())
+            self.assertEqual(fresh, sorted(p.name for p in (committed / "drawable").iterdir()))
+            for name in fresh:
+                self.assertEqual(
+                    (res / "drawable" / name).read_bytes(),
+                    (committed / "drawable" / name).read_bytes(),
+                    f"drawable/{name} is stale: run tools/build_drawables.py",
+                )
+            self.assertEqual(
+                (res / "xml/appfilter.xml").read_bytes(),
+                (committed / "xml/appfilter.xml").read_bytes(),
+                "xml/appfilter.xml is stale: run tools/build_drawables.py",
+            )
 
 
 if __name__ == "__main__":
