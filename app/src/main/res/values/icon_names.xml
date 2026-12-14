@@ -8,6 +8,8 @@
         <item>crunchyroll</item>
         <item>dazn</item>
         <item>deezer</item>
+        <item>discovery_plus</item>
+        <item>disney_plus</item>
         <item>downloader</item>
         <item>emby</item>
         <item>geforce_now</item>
@@ -16,19 +18,27 @@
         <item>just_player</item>
         <item>kodi</item>
         <item>lanternfish</item>
+        <item>mediaset_infinity</item>
+        <item>moonlight</item>
         <item>netflix</item>
+        <item>now</item>
         <item>paramount_plus</item>
         <item>play_store</item>
         <item>plex</item>
+        <item>pluto_tv</item>
         <item>prime_video</item>
+        <item>raiplay</item>
         <item>retroarch</item>
+        <item>send_files_to_tv</item>
         <item>smarttube</item>
         <item>spotify</item>
         <item>steam_link</item>
         <item>stremio</item>
         <item>tidal</item>
+        <item>tv_bro</item>
         <item>twitch</item>
         <item>vlc</item>
+        <item>xplore</item>
         <item>xtra</item>
         <item>youtube</item>
         <item>youtube_kids</item>
@@ -42,6 +52,8 @@
         <item>Crunchyroll</item>
         <item>DAZN</item>
         <item>Deezer</item>
+        <item>discovery+</item>
+        <item>Disney+</item>
         <item>Downloader</item>
         <item>Emby</item>
         <item>GeForce NOW</item>
@@ -50,19 +62,27 @@
         <item>Just Player</item>
         <item>Kodi</item>
         <item>Lanternfish</item>
+        <item>Mediaset Infinity</item>
+        <item>Moonlight</item>
         <item>Netflix</item>
+        <item>NOW</item>
         <item>Paramount+</item>
         <item>Play Store</item>
         <item>Plex</item>
+        <item>Pluto TV</item>
         <item>Prime Video</item>
+        <item>RaiPlay</item>
         <item>RetroArch</item>
+        <item>Send Files to TV</item>
         <item>SmartTube</item>
         <item>Spotify</item>
         <item>Steam Link</item>
         <item>Stremio</item>
         <item>TIDAL</item>
+        <item>TV Bro</item>
         <item>Twitch</item>
         <item>VLC</item>
+        <item>X-plore</item>
         <item>Xtra</item>
         <item>YouTube</item>
         <item>YouTube Kids</item>

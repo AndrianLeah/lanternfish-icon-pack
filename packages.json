@@ -215,5 +215,69 @@
     "components": [
       "com.retroarch.browser.mainmenu.MainMenuActivity"
     ]
+  },
+  "com.disney.disneyplus": {
+    "icon": "disney_plus",
+    "name": "Disney+",
+    "components": [
+      "com.bamtechmedia.dominguez.main.MainActivity"
+    ]
+  },
+  "tv.pluto.android": {
+    "icon": "pluto_tv",
+    "name": "Pluto TV",
+    "components": [
+      "tv.pluto.android.EntryPoint"
+    ]
+  },
+  "com.discovery.dplay": {
+    "icon": "discovery_plus",
+    "name": "discovery+",
+    "components": []
+  },
+  "com.limelight": {
+    "icon": "moonlight",
+    "name": "Moonlight",
+    "components": [
+      "com.limelight.PcView"
+    ]
+  },
+  "it.rainet": {
+    "icon": "raiplay",
+    "name": "RaiPlay",
+    "components": []
+  },
+  "it.fabbricadigitale.android.videomediaset": {
+    "icon": "mediaset_infinity",
+    "name": "Mediaset Infinity",
+    "components": []
+  },
+  "com.nowtv.it": {
+    "icon": "now",
+    "name": "NOW",
+    "components": [
+      "com.nowtv.startup.StartupActivity"
+    ]
+  },
+  "com.phlox.tvwebbrowser": {
+    "icon": "tv_bro",
+    "name": "TV Bro",
+    "components": [
+      "com.phlox.tvwebbrowser.activity.main.MainActivity"
+    ]
+  },
+  "com.lonelycatgames.Xplore": {
+    "icon": "xplore",
+    "name": "X-plore",
+    "components": [
+      "com.lonelycatgames.Xplore.Browser"
+    ]
+  },
+  "com.yablio.sendfilestotv": {
+    "icon": "send_files_to_tv",
+    "name": "Send Files to TV",
+    "components": [
+      "com.yablio.sendfilestotv.ui.MainActivity"
+    ]
   }
 }
