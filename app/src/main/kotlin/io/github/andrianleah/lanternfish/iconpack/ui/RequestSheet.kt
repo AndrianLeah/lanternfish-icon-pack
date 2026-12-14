@@ -40,6 +40,7 @@ import androidx.tv.material3.Text
 import io.github.andrianleah.lanternfish.iconpack.R
 import io.github.andrianleah.lanternfish.iconpack.data.LaunchableApp
 import io.github.andrianleah.lanternfish.iconpack.data.requestUrl
+import io.nayuki.qrcodegen.DataTooLongException
 
 /** As Lanternfish's `PickerSheet`: rounded on the side that faces the screen. */
 private val SheetShape = RoundedCornerShape(topStart = 32.dp, bottomStart = 32.dp)
@@ -64,8 +65,15 @@ internal fun RequestSheet(apps: List<LaunchableApp>, onClose: () -> Unit) {
     // The screen sends every Back to the activity's dispatcher, whose newest handler is this one while the sheet is open.
     BackHandler(onBack = onClose)
 
-    // Null when even the largest code can't hold the request, as with ten long labels in Chinese.
-    val matrix = remember(apps) { runCatching { qrMatrix(requestUrl(apps)) }.getOrNull() }
+    // Null when even the largest code can't hold the request, as with ten long labels in Chinese. Only that is caught.
+    val matrix = remember(apps) {
+        val url = requestUrl(apps)
+        try {
+            qrMatrix(url)
+        } catch (_: DataTooLongException) {
+            null
+        }
+    }
 
     Box(
         Modifier
@@ -95,7 +103,7 @@ internal fun RequestSheet(apps: List<LaunchableApp>, onClose: () -> Unit) {
             Spacer(Modifier.height(20.dp))
             Column(verticalArrangement = Arrangement.spacedBy(32.dp)) {
                 if (matrix != null) {
-                    QrCode(matrix, stringResource(R.string.request_qr), Modifier.size(400.dp).testTag(PackTags.QR))
+                    QrCode(matrix, stringResource(R.string.request_qr), Modifier.size(QR_CARD_DP.dp).testTag(PackTags.QR))
                 } else {
                     Text(stringResource(R.string.request_too_long), style = PackType.Menu, color = PackColors.ContentPrimary)
                 }

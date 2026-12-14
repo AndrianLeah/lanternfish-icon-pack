@@ -7,6 +7,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import io.github.andrianleah.lanternfish.iconpack.data.LaunchableApp
 import org.robolectric.Shadows.shadowOf
 
 /**
@@ -50,4 +51,25 @@ internal fun PackageManager.uninstallApp(pkg: String) {
         shadow.removeActivity(component)
     }
     shadow.removePackage(pkg)
+}
+
+/**
+ * Ten TV apps as a real request would name them: store-style labels, and package and activity names as long as the
+ * real ones, about 100 bytes a line in the request's `apps` field. None is one the pack already has an icon for, so
+ * the To draw list shows all ten.
+ */
+internal val realisticTenApps: List<LaunchableApp> = listOf(
+    "Paramount+" to "com.cbs.ott/com.cbs.app.tv.ui.activity.SplashActivity",
+    "Netflix" to "com.netflix.ninja/com.netflix.ninja.MainActivity",
+    "Disney+" to "com.disney.disneyplus/com.bamtechmedia.dominguez.main.MainActivity",
+    "Plex: Stream Movies & TV" to "com.plexapp.android/com.plexapp.plex.activities.SplashActivity",
+    "Kodi" to "org.xbmc.kodi/org.xbmc.kodi.Splash",
+    "Apple TV" to "com.apple.atve.androidtv.appletv/com.apple.atve.androidtv.appletv.MainActivity",
+    "RaiPlay" to "it.rainet.androidtv/it.rainet.androidtv.ui.splash.view.SplashScreenActivity",
+    "Mediaset Infinity TV" to "it.mediaset.infinitytv/it.mediaset.infinitytv.android.ui.launcher.LauncherActivity",
+    "DAZN: Watch Live Sports" to "com.dazn/com.dazn.startup.implementation.splash.presentation.view.SplashActivity",
+    "Crunchyroll" to "com.crunchyroll.crunchyroid/com.crunchyroll.startup.ui.StartupActivity",
+).map { (label, component) ->
+    val (pkg, activity) = component.split("/")
+    LaunchableApp(pkg, label, activity, isSystem = false, isUpdatedSystem = false)
 }

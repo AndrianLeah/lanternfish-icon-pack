@@ -27,7 +27,9 @@ import io.github.andrianleah.lanternfish.iconpack.data.requestUrl
 import io.github.andrianleah.lanternfish.iconpack.installApp
 import io.github.andrianleah.lanternfish.iconpack.installedVersion
 import io.github.andrianleah.lanternfish.iconpack.readQr
+import io.github.andrianleah.lanternfish.iconpack.realisticTenApps
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -110,6 +112,33 @@ class RequestTest {
         press(Key.DirectionCenter)
         rule.onNodeWithText("Request 10 icons").assertIsDisplayed()
         assertEquals(requestUrl(apps.take(10)), sheetUrl())
+    }
+
+    /**
+     * A 10-app request with long, real-looking names, on a 720p UI (density 0.667): the sheet fits the screen, and the
+     * code it draws reads back, with modules of whole pixels at least 2 wide.
+     */
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-xhdpi")
+    fun tenLongAppsScanAtAFractionalDensity() {
+        val apps = realisticTenApps
+        apps.forEach { app ->
+            rule.activity.packageManager.installApp(app.packageName, app.label, 0, app.activity to Intent.CATEGORY_LEANBACK_LAUNCHER)
+        }
+        showToDraw(apps.sortedBy { it.label })
+        checkFirst(10)
+        press(Key.DirectionCenter)
+        rule.onNodeWithText("Request 10 icons").assertIsDisplayed()
+        rule.onNodeWithTag(PackTags.CLOSE).assertIsDisplayed().assertIsFocused()
+        val qr = rule.onNodeWithTag(PackTags.QR).assertIsDisplayed()
+        val image = qr.captureToImage().asAndroidBitmap()
+        val density = rule.activity.resources.displayMetrics.widthPixels / 1920f
+        assertEquals(0.667f, density, 0.001f)
+        assertEquals(QR_CARD_DP * density, image.width.toFloat(), 1f)
+        val url = sheetUrl()
+        assertEquals(requestUrl(apps.sortedBy { it.label }), url)
+        val modules = qrMatrix(url).size
+        assertTrue("Modules of ${image.width / modules} px", image.width / modules >= 2)
     }
 
     @Test

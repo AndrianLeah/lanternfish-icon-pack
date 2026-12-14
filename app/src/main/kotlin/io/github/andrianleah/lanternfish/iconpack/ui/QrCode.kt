@@ -12,23 +12,28 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.nayuki.qrcodegen.DataTooLongException
 import io.nayuki.qrcodegen.QrSegment
 import kotlin.math.floor
 import kotlin.math.max
 import io.nayuki.qrcodegen.QrCode as QrEncoder
 
+/** The side of the QR card on the sheet, in dp: as wide as the sheet allows, since every module counts. */
+internal const val QR_CARD_DP = 540
+
 /** The light margin around a code, in modules, as the QR standard asks. */
 private const val QUIET_ZONE = 4
 
 /**
- * [text] as a QR code at error correction level M, its quiet zone included: one array per row, true for a dark
- * module. Throws an [IllegalArgumentException] when the text is too long for the largest code.
+ * [text] as a QR code at error correction level L, its quiet zone included: one array per row, true for a dark
+ * module. A lit screen has no dirt or damage to correct, so the lowest level gives the smallest code and the largest
+ * modules. Throws a [DataTooLongException] when the text is too long for the largest code.
  */
 fun qrMatrix(text: String): List<BooleanArray> {
-    // Exactly M: left to itself, the encoder raises the level whenever the code's size allows it.
+    // Exactly L: left to itself, the encoder raises the level whenever the code's size allows it.
     val code = QrEncoder.encodeSegments(
         QrSegment.makeSegments(text),
-        QrEncoder.Ecc.MEDIUM,
+        QrEncoder.Ecc.LOW,
         QrEncoder.MIN_VERSION,
         QrEncoder.MAX_VERSION,
         -1,
