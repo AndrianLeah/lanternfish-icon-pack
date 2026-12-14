@@ -27,6 +27,6 @@ The pack goes online only to check GitHub for a new version and to download it; 
 
 ## About
 
-Each icon is the app's own icon in one colour; an app that has none gets one drawn after its icon, by [one set of rules](ICON-GUIDELINES.md). Logos remain the trademarks of their owners. To build the pack or add an icon, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Each icon is the app's own icon in one colour; an app that has none gets one drawn after its icon, by [one set of rules](ICON-GUIDELINES.md). Logos remain the trademarks of their owners and are used only to show which app each icon is for; if you own one and want its icon taken out, [open an issue](https://github.com/AndrianLeah/lanternfish-icon-pack/issues/new) and it will be removed. To build the pack or add an icon, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Free software under the [GNU GPL 3.0](LICENSE). The app ships the licences of its fonts (Bricolage Grotesque, Rethink Sans: SIL OFL 1.1) and of Project Nayuki's QR Code generator (MIT).

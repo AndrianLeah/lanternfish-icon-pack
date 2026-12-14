@@ -7,28 +7,42 @@
         <item>analiti</item>
         <item>anydesk</item>
         <item>apple_tv</item>
+        <item>ard_mediathek</item>
+        <item>arte</item>
         <item>artemis</item>
+        <item>bbc_iplayer</item>
+        <item>boosteroid</item>
         <item>button_mapper</item>
+        <item>canal_plus</item>
+        <item>chili</item>
         <item>crunchyroll</item>
         <item>dazn</item>
         <item>deezer</item>
         <item>discovery_plus</item>
         <item>disney_plus</item>
+        <item>dolphin</item>
         <item>downloader</item>
         <item>emby</item>
         <item>expressvpn</item>
+        <item>france_tv</item>
+        <item>fubo</item>
         <item>geforce_now</item>
         <item>hbo_max</item>
         <item>hulu</item>
         <item>iheartradio</item>
+        <item>itvx</item>
         <item>jellyfin</item>
+        <item>joyn</item>
         <item>just_player</item>
         <item>kodi</item>
         <item>la7</item>
         <item>lanternfish</item>
+        <item>lemuroid</item>
+        <item>localsend</item>
         <item>mediaset_infinity</item>
         <item>moonlight</item>
         <item>mubi</item>
+        <item>mx_player</item>
         <item>netflix</item>
         <item>nordvpn</item>
         <item>now</item>
@@ -39,14 +53,19 @@
         <item>play_store</item>
         <item>plex</item>
         <item>pluto_tv</item>
+        <item>ppsspp</item>
         <item>prime_video</item>
+        <item>projectivy</item>
         <item>protonvpn</item>
         <item>raiplay</item>
         <item>raiplay_sound</item>
         <item>rakuten_tv</item>
         <item>red_bull_tv</item>
         <item>retroarch</item>
+        <item>rtve_play</item>
         <item>send_files_to_tv</item>
+        <item>skyshowtime</item>
+        <item>smarters_pro</item>
         <item>smarttube</item>
         <item>spotify</item>
         <item>steam_link</item>
@@ -62,7 +81,10 @@
         <item>tunein</item>
         <item>tv_bro</item>
         <item>twitch</item>
+        <item>viaplay</item>
+        <item>viki</item>
         <item>vlc</item>
+        <item>wireguard</item>
         <item>xplore</item>
         <item>xtra</item>
         <item>xtra_tv</item>
@@ -70,6 +92,7 @@
         <item>youtube_kids</item>
         <item>youtube_music</item>
         <item>youtube_tv</item>
+        <item>zdf</item>
     </string-array>
     <string-array name="icon_names">
         <item>AirConsole</item>
@@ -78,28 +101,42 @@
         <item>Analiti</item>
         <item>AnyDesk</item>
         <item>Apple TV</item>
+        <item>ARD Mediathek</item>
+        <item>ARTE</item>
         <item>Artemis</item>
+        <item>BBC iPlayer</item>
+        <item>Boosteroid</item>
         <item>Button Mapper</item>
+        <item>Canal+</item>
+        <item>CHILI</item>
         <item>Crunchyroll</item>
         <item>DAZN</item>
         <item>Deezer</item>
         <item>discovery+</item>
         <item>Disney+</item>
+        <item>Dolphin</item>
         <item>Downloader</item>
         <item>Emby</item>
         <item>ExpressVPN</item>
+        <item>france.tv</item>
+        <item>Fubo</item>
         <item>GeForce NOW</item>
         <item>HBO Max</item>
         <item>Hulu</item>
         <item>iHeart</item>
+        <item>ITVX</item>
         <item>Jellyfin</item>
+        <item>Joyn</item>
         <item>Just Player</item>
         <item>Kodi</item>
         <item>La7</item>
         <item>Lanternfish</item>
+        <item>Lemuroid</item>
+        <item>LocalSend</item>
         <item>Mediaset Infinity</item>
         <item>Moonlight</item>
         <item>MUBI</item>
+        <item>MX Player</item>
         <item>Netflix</item>
         <item>NordVPN</item>
         <item>NOW</item>
@@ -110,14 +147,19 @@
         <item>Play Store</item>
         <item>Plex</item>
         <item>Pluto TV</item>
+        <item>PPSSPP</item>
         <item>Prime Video</item>
+        <item>Projectivy Launcher</item>
         <item>Proton VPN</item>
         <item>RaiPlay</item>
         <item>RaiPlay Sound</item>
         <item>Rakuten TV</item>
         <item>Red Bull TV</item>
         <item>RetroArch</item>
+        <item>RTVE Play</item>
         <item>Send Files to TV</item>
+        <item>SkyShowtime</item>
+        <item>Smarters Pro</item>
         <item>SmartTube</item>
         <item>Spotify</item>
         <item>Steam Link</item>
@@ -133,7 +175,10 @@
         <item>TuneIn Radio</item>
         <item>TV Bro</item>
         <item>Twitch</item>
+        <item>Viaplay</item>
+        <item>Viki</item>
         <item>VLC</item>
+        <item>WireGuard</item>
         <item>X-plore</item>
         <item>Xtra</item>
         <item>Xtra TV</item>
@@ -141,5 +186,6 @@
         <item>YouTube Kids</item>
         <item>YouTube Music</item>
         <item>YouTube TV</item>
+        <item>ZDF</item>
     </string-array>
 </resources>

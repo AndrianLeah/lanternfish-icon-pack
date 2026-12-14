@@ -658,5 +658,210 @@
     "components": [
       "com.amazon.avod.thirdpartyclient.LauncherActivity"
     ]
+  },
+  "com.mgmedia.androidApp": {
+    "icon": "chili",
+    "name": "CHILI",
+    "category": "Video",
+    "components": []
+  },
+  "air.ITVMobilePlayer": {
+    "icon": "itvx",
+    "name": "ITVX",
+    "category": "Video",
+    "components": [
+      "com.candyspace.itvplayer.ui.launcher.LauncherActivity"
+    ]
+  },
+  "de.swr.avp.ard.tv": {
+    "icon": "ard_mediathek",
+    "name": "ARD Mediathek",
+    "category": "Video",
+    "components": []
+  },
+  "com.zdf.android.mediathek": {
+    "icon": "zdf",
+    "name": "ZDF",
+    "category": "Video",
+    "components": [
+      "com.zdf.android.mediathek.MainActivity",
+      "com.zdf.android.mediathek.PlatformSwitch",
+      "com.zdf.android.mediathek.handheld.MainActivity",
+      "com.zdf.android.mediathek.ui.splash.SplashActivity"
+    ]
+  },
+  "de.prosiebensat1digital.seventv": {
+    "icon": "joyn",
+    "name": "Joyn",
+    "category": "Video",
+    "components": [
+      "de.joyn.mobile.app.splash.SplashActivity"
+    ]
+  },
+  "com.canal.android.canal": {
+    "icon": "canal_plus",
+    "name": "Canal+",
+    "category": "Video",
+    "components": [
+      "com.canal.ui.mobile.MainActivity"
+    ]
+  },
+  "fr.francetv.pluzz": {
+    "icon": "france_tv",
+    "name": "france.tv",
+    "category": "Video",
+    "components": [
+      "fr.francetv.yatta.presentation.view.activity.MainActivity",
+      "fr.francetv.yatta.presentation.view.activity.StartActivity"
+    ]
+  },
+  "rtve.tablet.android": {
+    "icon": "rtve_play",
+    "name": "RTVE Play",
+    "category": "Video",
+    "components": [
+      "rtve.tablet.android.Activity.SplashActivity_"
+    ]
+  },
+  "com.viaplay.android": {
+    "icon": "viaplay",
+    "name": "Viaplay",
+    "category": "Video",
+    "components": [
+      "com.viaplay.android.vc2.activity.VPSlashScreenActivity",
+      "com.viaplay.android.vc2.activity.VPSplashScreenActivity"
+    ]
+  },
+  "com.skyshowtime.skyshowtime.google": {
+    "icon": "skyshowtime",
+    "name": "SkyShowtime",
+    "category": "Video",
+    "components": [
+      "com.nowtv.startup.StartupActivity",
+      "com.nowtv.view.activity.manhattan.MainActivity",
+      "com.peacock.peacocktv.GoogleMainActivity",
+      "com.peacocktv.legacy.monolith.main.MainActivity"
+    ]
+  },
+  "com.fubo.firetv.screen": {
+    "icon": "fubo",
+    "name": "Fubo",
+    "category": "Video",
+    "components": []
+  },
+  "com.mxtech.videoplayer.ad": {
+    "icon": "mx_player",
+    "name": "MX Player",
+    "category": "Players and servers",
+    "components": [
+      "com.mxtech.videoplayer.ActivityMediaList",
+      "com.mxtech.videoplayer.ad.ActivityMediaList",
+      "com.mxtech.videoplayer.ad.ActivityVideoList",
+      "com.mxtech.videoplayer.ad.ActivityWelcomeMX",
+      "com.mxtech.videoplayer.ad.MainActivity"
+    ]
+  },
+  "com.smarterspro.smartersprotv": {
+    "icon": "smarters_pro",
+    "name": "Smarters Pro",
+    "category": "Players and servers",
+    "components": []
+  },
+  "com.boosteroidtv.streaming": {
+    "icon": "boosteroid",
+    "name": "Boosteroid",
+    "category": "Games",
+    "components": []
+  },
+  "com.swordfish.lemuroid": {
+    "icon": "lemuroid",
+    "name": "Lemuroid",
+    "category": "Games",
+    "components": [
+      "com.swordfish.lemuroid.app.mobile.feature.main.MainActivity"
+    ]
+  },
+  "org.ppsspp.ppsspp": {
+    "icon": "ppsspp",
+    "name": "PPSSPP",
+    "category": "Games",
+    "components": [
+      "org.ppsspp.ppsspp.PpssppActivity"
+    ]
+  },
+  "org.ppsspp.ppssppgold": {
+    "icon": "ppsspp",
+    "name": "PPSSPP Gold",
+    "category": "Games",
+    "components": [
+      "org.ppsspp.ppsspp.PpssppActivity",
+      "org.ppsspp.ppssppgold.PpssppActivity"
+    ]
+  },
+  "org.dolphinemu.dolphinemu": {
+    "icon": "dolphin",
+    "name": "Dolphin",
+    "category": "Games",
+    "components": [
+      "org.dolphinemu.dolphinemu.DolphinEmulator",
+      "org.dolphinemu.dolphinemu.ui.main.MainActivity"
+    ]
+  },
+  "com.spocky.projengmenu": {
+    "icon": "projectivy",
+    "name": "Projectivy Launcher",
+    "category": "Tools",
+    "components": [
+      "com.spocky.projengmenu.ui.guidedActions.activities.input.SourcePopupActivity",
+      "com.spocky.projengmenu.ui.home.MainActivity"
+    ]
+  },
+  "org.localsend.localsend_app": {
+    "icon": "localsend",
+    "name": "LocalSend",
+    "category": "Tools",
+    "components": [
+      "org.localsend.localsend_app.MainActivity"
+    ]
+  },
+  "bbc.iplayer.android": {
+    "icon": "bbc_iplayer",
+    "name": "BBC iPlayer",
+    "category": "Video",
+    "components": [
+      "bbc.iplayer.android.MainActivity",
+      "uk.co.bbc.iplayer.config.ui.ConfigLoadingActivity",
+      "uk.co.bbc.iplayer.home.HomeActivity",
+      "uk.co.bbc.iplayer.startup.RoutingActivity",
+      "uk.co.bbc.iplayer.startup.StartupActivity",
+      "uk.co.bbc.iplayer.startup.legacy.routing.LegacyRoutingActivity",
+      "uk.co.bbc.iplayer.startup.routing.RoutingActivity"
+    ]
+  },
+  "tv.arte.plus7": {
+    "icon": "arte",
+    "name": "ARTE",
+    "category": "Video",
+    "components": [
+      "tv.arte.plus7.mobile.presentation.home.HomeActivityPortraitMobile"
+    ]
+  },
+  "com.viki.android": {
+    "icon": "viki",
+    "name": "Viki",
+    "category": "Video",
+    "components": [
+      "com.viki.android.SplashActivity",
+      "com.viki.android.tv.activity.SplashActivity",
+      "com.viki.android.ui.splash.SplashActivity"
+    ]
+  },
+  "com.wireguard.android": {
+    "icon": "wireguard",
+    "name": "WireGuard",
+    "category": "Tools",
+    "components": [
+      "com.wireguard.android.activity.MainActivity"
+    ]
   }
 }

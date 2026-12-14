@@ -56,7 +56,7 @@ class MissingAppsTest {
             .map { it.groupValues[1] }
         val covered = coveredPackages(items)
         assertEquals(true, "io.github.andrianleah.lanternfish" in covered)
-        val listed = missingApps(listOf(app("io.github.andrianleah.lanternfish", "Lanternfish Launcher"), app("com.viki.android")), covered, ownPackage)
-        assertEquals(listOf("com.viki.android"), listed.map { it.packageName })
+        val listed = missingApps(listOf(app("io.github.andrianleah.lanternfish", "Lanternfish Launcher"), app("tv.molotov.app")), covered, ownPackage)
+        assertEquals(listOf("tv.molotov.app"), listed.map { it.packageName })
     }
 }

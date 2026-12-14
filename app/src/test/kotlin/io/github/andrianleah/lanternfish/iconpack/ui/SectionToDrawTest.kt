@@ -77,14 +77,14 @@ class SectionToDrawTest {
 
     @Test
     fun toDrawRowsShowLabelAndPackage() {
-        install("com.viki.android", "Viki")
+        install("tv.molotov.app", "Molotov")
         install("com.kanopy", "Kanopy")
         // The pack maps Twitch at package level, and the Shield's own apps were never updated.
         install("tv.twitch.android.app", "Twitch")
         install("com.nvidia.example", "Built in", ApplicationInfo.FLAG_SYSTEM)
         showToDraw { shown(PackTags.app("com.kanopy")) }
 
-        listOf("com.kanopy" to "Kanopy", "com.viki.android" to "Viki").forEachIndexed { index, (pkg, label) ->
+        listOf("com.kanopy" to "Kanopy", "tv.molotov.app" to "Molotov").forEachIndexed { index, (pkg, label) ->
             val row = rule.onNode(hasText(label) and hasText(pkg)).assertIsDisplayed().assertIsOff()
             // The mockup's rows: 1080 × 89, 8 apart, from the panel's 660,332, sorted by label.
             val bounds = row.fetchSemanticsNode().boundsInRoot
@@ -101,24 +101,24 @@ class SectionToDrawTest {
     @Test
     fun okTogglesTheCheckMark() {
         install("com.kanopy", "Kanopy")
-        install("com.viki.android", "Viki")
+        install("tv.molotov.app", "Molotov")
         showToDraw { shown(PackTags.app("com.kanopy")) }
         val kanopy = rule.onNodeWithTag(PackTags.app("com.kanopy"))
-        val viki = rule.onNodeWithTag(PackTags.app("com.viki.android"))
+        val molotov = rule.onNodeWithTag(PackTags.app("tv.molotov.app"))
 
         press(Key.DirectionRight)
         kanopy.assertIsFocused()
         press(Key.DirectionCenter)
         kanopy.assertIsOn()
-        viki.assertIsOff()
+        molotov.assertIsOff()
         press(Key.DirectionDown)
-        viki.assertIsFocused()
+        molotov.assertIsFocused()
         press(Key.DirectionCenter)
-        viki.assertIsOn()
+        molotov.assertIsOn()
         press(Key.DirectionUp)
         press(Key.DirectionCenter)
         kanopy.assertIsOff()
-        viki.assertIsOn()
+        molotov.assertIsOn()
     }
 
     /** More apps than the screen holds: Down scrolls the list to the last one, which comes fully into view. */
@@ -147,10 +147,10 @@ class SectionToDrawTest {
         install("com.kanopy", "Kanopy")
         showToDraw { shown(PackTags.app("com.kanopy")) }
         rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
-        install("com.viki.android", "Viki")
+        install("tv.molotov.app", "Molotov")
         rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        rule.waitUntil(5_000) { shown(PackTags.app("com.viki.android")) }
-        rule.onNode(hasText("Viki") and hasText("com.viki.android")).assertIsDisplayed()
+        rule.waitUntil(5_000) { shown(PackTags.app("tv.molotov.app")) }
+        rule.onNode(hasText("Molotov") and hasText("tv.molotov.app")).assertIsDisplayed()
     }
 
     /** Uninstalls [pkg] while the pack is in the background, then brings the pack back, which reads the list again. */

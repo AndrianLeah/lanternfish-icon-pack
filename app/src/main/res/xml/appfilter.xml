@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <item component="ComponentInfo{air.ITVMobilePlayer/com.candyspace.itvplayer.ui.launcher.LauncherActivity}" drawable="itvx"/>
     <item component="ComponentInfo{app.smarttube.fdroid/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{ar.tvplayer.tv/ar.tvplayer.tv.ui.MainActivity}" drawable="tivimate"/>
+    <item component="ComponentInfo{bbc.iplayer.android/bbc.iplayer.android.MainActivity}" drawable="bbc_iplayer"/>
+    <item component="ComponentInfo{bbc.iplayer.android/uk.co.bbc.iplayer.config.ui.ConfigLoadingActivity}" drawable="bbc_iplayer"/>
+    <item component="ComponentInfo{bbc.iplayer.android/uk.co.bbc.iplayer.home.HomeActivity}" drawable="bbc_iplayer"/>
+    <item component="ComponentInfo{bbc.iplayer.android/uk.co.bbc.iplayer.startup.RoutingActivity}" drawable="bbc_iplayer"/>
+    <item component="ComponentInfo{bbc.iplayer.android/uk.co.bbc.iplayer.startup.StartupActivity}" drawable="bbc_iplayer"/>
+    <item component="ComponentInfo{bbc.iplayer.android/uk.co.bbc.iplayer.startup.legacy.routing.LegacyRoutingActivity}" drawable="bbc_iplayer"/>
+    <item component="ComponentInfo{bbc.iplayer.android/uk.co.bbc.iplayer.startup.routing.RoutingActivity}" drawable="bbc_iplayer"/>
     <item component="ComponentInfo{ch.protonvpn.android/ch.protonvpn.android.RoutingActivity}" drawable="protonvpn"/>
     <item component="ComponentInfo{ch.protonvpn.android/com.protonvpn.android.ui.onboarding.SplashActivity}" drawable="protonvpn"/>
     <item component="ComponentInfo{com.airconsole.androidtv/}" drawable="airconsole"/>
@@ -17,7 +25,9 @@
     <item component="ComponentInfo{com.anydesk.anydeskandroid/com.anydesk.anydeskandroid.gui.activity.MainActivity}" drawable="anydesk"/>
     <item component="ComponentInfo{com.apple.atve.androidtv.appletv/com.apple.android.tv.MainActivity}" drawable="apple_tv"/>
     <item component="ComponentInfo{com.aspiro.tidal/}" drawable="tidal"/>
+    <item component="ComponentInfo{com.boosteroidtv.streaming/}" drawable="boosteroid"/>
     <item component="ComponentInfo{com.brouken.player/com.brouken.player.PlayerActivity}" drawable="just_player"/>
+    <item component="ComponentInfo{com.canal.android.canal/com.canal.ui.mobile.MainActivity}" drawable="canal_plus"/>
     <item component="ComponentInfo{com.cbs.ca/com.cbs.app.screens.startup.SplashActivity}" drawable="paramount_plus"/>
     <item component="ComponentInfo{com.cbs.ca/com.paramount.android.pplus.splash.mobile.integration.SplashActivity}" drawable="paramount_plus"/>
     <item component="ComponentInfo{com.cbs.ca/com.paramount.android.pplus.splash.tv.ui.activity.SplashMediatorActivity}" drawable="paramount_plus"/>
@@ -32,6 +42,7 @@
     <item component="ComponentInfo{com.esaba.downloader/com.esaba.downloader.ui.main.MainActivity}" drawable="downloader"/>
     <item component="ComponentInfo{com.expressvpn.vpn/com.expressvpn.splash.SplashActivity}" drawable="expressvpn"/>
     <item component="ComponentInfo{com.expressvpn.vpn/com.expressvpn.vpn.ui.SplashActivity}" drawable="expressvpn"/>
+    <item component="ComponentInfo{com.fubo.firetv.screen/}" drawable="fubo"/>
     <item component="ComponentInfo{com.github.andreyasadchy.xtra/com.github.andreyasadchy.xtra.ui.main.MainActivity}" drawable="xtra"/>
     <item component="ComponentInfo{com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity}" drawable="youtube"/>
     <item component="ComponentInfo{com.google.android.youtube.tvkids/}" drawable="youtube_kids"/>
@@ -43,7 +54,13 @@
     <item component="ComponentInfo{com.limelight.noir/com.limelight.PcView}" drawable="artemis"/>
     <item component="ComponentInfo{com.liskovsoft.smarttubetv.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{com.lonelycatgames.Xplore/com.lonelycatgames.Xplore.Browser}" drawable="xplore"/>
+    <item component="ComponentInfo{com.mgmedia.androidApp/}" drawable="chili"/>
     <item component="ComponentInfo{com.mubi/com.mubi.ui.MainActivity}" drawable="mubi"/>
+    <item component="ComponentInfo{com.mxtech.videoplayer.ad/com.mxtech.videoplayer.ActivityMediaList}" drawable="mx_player"/>
+    <item component="ComponentInfo{com.mxtech.videoplayer.ad/com.mxtech.videoplayer.ad.ActivityMediaList}" drawable="mx_player"/>
+    <item component="ComponentInfo{com.mxtech.videoplayer.ad/com.mxtech.videoplayer.ad.ActivityVideoList}" drawable="mx_player"/>
+    <item component="ComponentInfo{com.mxtech.videoplayer.ad/com.mxtech.videoplayer.ad.ActivityWelcomeMX}" drawable="mx_player"/>
+    <item component="ComponentInfo{com.mxtech.videoplayer.ad/com.mxtech.videoplayer.ad.MainActivity}" drawable="mx_player"/>
     <item component="ComponentInfo{com.netflix.ninja/com.netflix.ninja.MainActivity}" drawable="netflix"/>
     <item component="ComponentInfo{com.nordvpn.android/com.nordvpn.android.MainActivity}" drawable="nordvpn"/>
     <item component="ComponentInfo{com.nordvpn.android/com.nordvpn.android.mobile.MainActivity}" drawable="nordvpn"/>
@@ -63,9 +80,17 @@
     <item component="ComponentInfo{com.plexapp.android/}" drawable="plex"/>
     <item component="ComponentInfo{com.retroarch/com.retroarch.browser.mainmenu.MainMenuActivity}" drawable="retroarch"/>
     <item component="ComponentInfo{com.retroarch.aarch64/com.retroarch.browser.mainmenu.MainMenuActivity}" drawable="retroarch"/>
+    <item component="ComponentInfo{com.skyshowtime.skyshowtime.google/com.nowtv.startup.StartupActivity}" drawable="skyshowtime"/>
+    <item component="ComponentInfo{com.skyshowtime.skyshowtime.google/com.nowtv.view.activity.manhattan.MainActivity}" drawable="skyshowtime"/>
+    <item component="ComponentInfo{com.skyshowtime.skyshowtime.google/com.peacock.peacocktv.GoogleMainActivity}" drawable="skyshowtime"/>
+    <item component="ComponentInfo{com.skyshowtime.skyshowtime.google/com.peacocktv.legacy.monolith.main.MainActivity}" drawable="skyshowtime"/>
+    <item component="ComponentInfo{com.smarterspro.smartersprotv/}" drawable="smarters_pro"/>
+    <item component="ComponentInfo{com.spocky.projengmenu/com.spocky.projengmenu.ui.guidedActions.activities.input.SourcePopupActivity}" drawable="projectivy"/>
+    <item component="ComponentInfo{com.spocky.projengmenu/com.spocky.projengmenu.ui.home.MainActivity}" drawable="projectivy"/>
     <item component="ComponentInfo{com.spotify.tv.android/com.spotify.tv.android.SpotifyTVActivity}" drawable="spotify"/>
     <item component="ComponentInfo{com.stremio.one/com.stremio.tv.MainActivity}" drawable="stremio"/>
     <item component="ComponentInfo{com.surfshark.vpnclient.android/com.surfshark.vpnclient.android.StartActivity}" drawable="surfshark"/>
+    <item component="ComponentInfo{com.swordfish.lemuroid/com.swordfish.lemuroid.app.mobile.feature.main.MainActivity}" drawable="lemuroid"/>
     <item component="ComponentInfo{com.tailscale.ipn/com.tailscale.ipn.IPNActivity}" drawable="tailscale"/>
     <item component="ComponentInfo{com.tailscale.ipn/com.tailscale.ipn.MainActivity}" drawable="tailscale"/>
     <item component="ComponentInfo{com.teamsmart.videomanager.tv/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
@@ -74,10 +99,24 @@
     <item component="ComponentInfo{com.tubitv/com.tubitv.activities.MainActivity}" drawable="tubi"/>
     <item component="ComponentInfo{com.tv.remote.button.mapper.remap/com.tv.remote.button.mapper.remap.LauncherActivity}" drawable="button_mapper"/>
     <item component="ComponentInfo{com.valvesoftware.steamlink/com.valvesoftware.steamlink.SteamShellActivity}" drawable="steam_link"/>
+    <item component="ComponentInfo{com.viaplay.android/com.viaplay.android.vc2.activity.VPSlashScreenActivity}" drawable="viaplay"/>
+    <item component="ComponentInfo{com.viaplay.android/com.viaplay.android.vc2.activity.VPSplashScreenActivity}" drawable="viaplay"/>
+    <item component="ComponentInfo{com.viki.android/com.viki.android.SplashActivity}" drawable="viki"/>
+    <item component="ComponentInfo{com.viki.android/com.viki.android.tv.activity.SplashActivity}" drawable="viki"/>
+    <item component="ComponentInfo{com.viki.android/com.viki.android.ui.splash.SplashActivity}" drawable="viki"/>
     <item component="ComponentInfo{com.wbd.stream/com.wbd.stream.MainActivity}" drawable="hbo_max"/>
+    <item component="ComponentInfo{com.wireguard.android/com.wireguard.android.activity.MainActivity}" drawable="wireguard"/>
     <item component="ComponentInfo{com.yablio.sendfilestotv/com.yablio.sendfilestotv.ui.MainActivity}" drawable="send_files_to_tv"/>
+    <item component="ComponentInfo{com.zdf.android.mediathek/com.zdf.android.mediathek.MainActivity}" drawable="zdf"/>
+    <item component="ComponentInfo{com.zdf.android.mediathek/com.zdf.android.mediathek.PlatformSwitch}" drawable="zdf"/>
+    <item component="ComponentInfo{com.zdf.android.mediathek/com.zdf.android.mediathek.handheld.MainActivity}" drawable="zdf"/>
+    <item component="ComponentInfo{com.zdf.android.mediathek/com.zdf.android.mediathek.ui.splash.SplashActivity}" drawable="zdf"/>
+    <item component="ComponentInfo{de.prosiebensat1digital.seventv/de.joyn.mobile.app.splash.SplashActivity}" drawable="joyn"/>
+    <item component="ComponentInfo{de.swr.avp.ard.tv/}" drawable="ard_mediathek"/>
     <item component="ComponentInfo{deezer.android.app/deezer.android.app.DZMidlet}" drawable="deezer"/>
     <item component="ComponentInfo{deezer.android.tv/}" drawable="deezer"/>
+    <item component="ComponentInfo{fr.francetv.pluzz/fr.francetv.yatta.presentation.view.activity.MainActivity}" drawable="france_tv"/>
+    <item component="ComponentInfo{fr.francetv.pluzz/fr.francetv.yatta.presentation.view.activity.StartActivity}" drawable="france_tv"/>
     <item component="ComponentInfo{io.github.andrianleah.lanternfish/io.github.andrianleah.lanternfish.MainActivity}" drawable="lanternfish"/>
     <item component="ComponentInfo{io.github.andrianleah.xtratv/io.github.andrianleah.xtratv.MainActivity}" drawable="xtra_tv"/>
     <item component="ComponentInfo{io.github.andrianleah.xtratv.debug/io.github.andrianleah.xtratv.MainActivity}" drawable="xtra_tv"/>
@@ -89,15 +128,23 @@
     <item component="ComponentInfo{it.rainet/}" drawable="raiplay"/>
     <item component="ComponentInfo{it.rainet.androidtv/}" drawable="raiplay"/>
     <item component="ComponentInfo{it.telecomitalia.cubovision/}" drawable="timvision"/>
+    <item component="ComponentInfo{org.dolphinemu.dolphinemu/org.dolphinemu.dolphinemu.DolphinEmulator}" drawable="dolphin"/>
+    <item component="ComponentInfo{org.dolphinemu.dolphinemu/org.dolphinemu.dolphinemu.ui.main.MainActivity}" drawable="dolphin"/>
     <item component="ComponentInfo{org.jellyfin.androidtv/org.jellyfin.androidtv.ui.startup.StartupActivity}" drawable="jellyfin"/>
+    <item component="ComponentInfo{org.localsend.localsend_app/org.localsend.localsend_app.MainActivity}" drawable="localsend"/>
+    <item component="ComponentInfo{org.ppsspp.ppsspp/org.ppsspp.ppsspp.PpssppActivity}" drawable="ppsspp"/>
+    <item component="ComponentInfo{org.ppsspp.ppssppgold/org.ppsspp.ppsspp.PpssppActivity}" drawable="ppsspp"/>
+    <item component="ComponentInfo{org.ppsspp.ppssppgold/org.ppsspp.ppssppgold.PpssppActivity}" drawable="ppsspp"/>
     <item component="ComponentInfo{org.smarttube.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{org.smarttube.stable/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{org.videolan.vlc/org.videolan.vlc.StartActivity}" drawable="vlc"/>
     <item component="ComponentInfo{org.xbmc.kodi/org.xbmc.kodi.Splash}" drawable="kodi"/>
     <item component="ComponentInfo{radiotime.player/tunein.player.pro.Splash}" drawable="tunein"/>
     <item component="ComponentInfo{radiotime.player/tunein.ui.activities.TuneInHomeActivity}" drawable="tunein"/>
+    <item component="ComponentInfo{rtve.tablet.android/rtve.tablet.android.Activity.SplashActivity_}" drawable="rtve_play"/>
     <item component="ComponentInfo{tunein.player/tunein.player.Splash}" drawable="tunein"/>
     <item component="ComponentInfo{tunein.player/tunein.ui.activities.TuneInHomeActivity}" drawable="tunein"/>
+    <item component="ComponentInfo{tv.arte.plus7/tv.arte.plus7.mobile.presentation.home.HomeActivityPortraitMobile}" drawable="arte"/>
     <item component="ComponentInfo{tv.emby.embyatv/tv.emby.embyatv.startup.StartupActivity}" drawable="emby"/>
     <item component="ComponentInfo{tv.parsec.client/tv.parsec.client.MainActivity}" drawable="parsec"/>
     <item component="ComponentInfo{tv.pluto.android/tv.pluto.android.EntryPoint}" drawable="pluto_tv"/>
