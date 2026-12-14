@@ -1,12 +1,15 @@
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from build_drawables import main, svg_to_vector
+from build_drawables import main, size_warning, svg_to_vector
 
 NS = 'xmlns="http://www.w3.org/2000/svg"'
+SQUARE = '<path d="M3 3h18v18H3z"/>'
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -16,34 +19,137 @@ def svg(body, view_box="0 0 24 24", attrs=""):
 
 class SvgToVectorTest(unittest.TestCase):
     def test_convertsSinglePath(self):
-        out = svg_to_vector(svg('<path d="M0 0h24v24H0z" fill="#000000"/>'))
+        out = svg_to_vector(svg('<path d="M3 3h18v18H3z" fill="#000000"/>'))
         self.assertIn('android:width="24dp"', out)
         self.assertIn('android:viewportHeight="24"', out)
-        self.assertIn('<path android:fillColor="#FFFFFFFF" android:pathData="M0 0h24v24H0z"/>', out)
+        self.assertIn('<path android:fillColor="#FFFFFFFF" android:pathData="M3 3h18v18H3z"/>', out)
         self.assertNotIn("fillType", out)
 
     def test_evenOddBecomesFillType(self):
-        on_path = svg_to_vector(svg('<path d="M0 0z" fill-rule="evenodd"/>'))
+        on_path = svg_to_vector(svg('<path d="M3 3h18v18H3z" fill-rule="evenodd"/>'))
         self.assertIn('android:fillType="evenOdd"', on_path)
-        on_svg = svg_to_vector(svg('<path d="M0 0z"/>', attrs='fill-rule="evenodd"'))
+        on_svg = svg_to_vector(svg(SQUARE, attrs='fill-rule="evenodd"'))
         self.assertIn('android:fillType="evenOdd"', on_svg)
 
     def test_rejectsOtherViewBox(self):
         with self.assertRaises(ValueError):
-            svg_to_vector(svg('<path d="M0 0z"/>', view_box="0 0 32 32"))
+            svg_to_vector(svg(SQUARE, view_box="0 0 32 32"))
 
     def test_rejectsNoPath(self):
         with self.assertRaises(ValueError):
             svg_to_vector(svg(""))
 
 
+
+class ContentTest(unittest.TestCase):
+    def assertRejected(self, body, message, attrs=""):
+        with self.assertRaises(ValueError) as ctx:
+            svg_to_vector(svg(body, attrs=attrs))
+        self.assertIn(message, str(ctx.exception))
+
+    def test_rejectsElementsOtherThanPaths(self):
+        self.assertRejected('<circle cx="12" cy="12" r="9"/>', "<circle>")
+        self.assertRejected(SQUARE + '<rect x="3" y="3" width="4" height="4"/>', "<rect>")
+
+    def test_rejectsUse(self):
+        self.assertRejected(SQUARE + '<use href="#Layer_1"/>', "<use>")
+
+    def test_rejectsEmbeddedImages(self):
+        self.assertRejected(SQUARE + '<image href="data:image/png;base64,AAAA" width="24" height="24"/>', "<image>")
+
+    def test_rejectsStrokeAttributes(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" stroke="#000" stroke-width="2"/>', "stroke")
+        self.assertRejected('<path d="M3 3h18v18H3z" stroke-linecap="round"/>', "stroke-linecap")
+        self.assertRejected('<path d="M3 3h18v18H3z" style="fill:#000;stroke:#000"/>', "stroke")
+        self.assertRejected(SQUARE, "stroke", attrs='stroke-width="2"')
+
+    def test_strokeNoneIsAllowed(self):
+        self.assertIn("pathData", svg_to_vector(svg('<path d="M3 3h18v18H3z" stroke="none"/>')))
+
+    def test_rejectsTransforms(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" transform="translate(1 0)"/>', "transform")
+        self.assertRejected(f'<g transform="scale(0.5)">{SQUARE}</g>', "transform")
+
+    def test_rejectsUnfilledPaths(self):
+        self.assertRejected('<path d="M3 3h18v18H3z" fill="none"/>', "fill")
+
+    def test_acceptsTheExportedForm(self):
+        out = svg_to_vector(svg('<path d="M3 3h18v18H3z" fill="#000000"/>'))
+        self.assertIn('android:pathData="M3 3h18v18H3z"', out)
+
+
+class KeylineTest(unittest.TestCase):
+    def assertInside(self, d):
+        self.assertIn("pathData", svg_to_vector(svg(f'<path d="{d}"/>')))
+
+    def assertOutside(self, d):
+        with self.assertRaises(ValueError) as ctx:
+            svg_to_vector(svg(f'<path d="{d}"/>'))
+        self.assertIn("keyline", str(ctx.exception))
+
+    def test_contentOnTheKeylinePasses(self):
+        self.assertInside("M2 2H22V22H2Z")
+
+    def test_contentPastTheKeylineFails(self):
+        self.assertOutside("M1 2H22V22H1Z")
+        self.assertOutside("M2 2H22V23H2Z")
+        self.assertOutside("M2 2H22.5V22H2Z")
+        self.assertOutside("M2 0.5H22V22H2Z")
+
+    def test_overshootUpToTheToleranceIsAllowed(self):
+        self.assertInside("M1.8 2H22.2V22H1.8Z")
+        self.assertInside("M2 1.8H22V22.2H2Z")
+        self.assertOutside("M1.75 2H22V22H1.75Z")
+        self.assertOutside("M2 2H22V22.25H2Z")
+
+    def test_curvesAreMeasuredNotTheirControlPoints(self):
+        # Control points at y 0, but the curve itself peaks at y 3.
+        self.assertInside("M4 12C4 0 20 0 20 12Z")
+        # Control points at y -2 pull the curve up to y 1.5.
+        self.assertOutside("M4 12C4 -2 20 -2 20 12Z")
+
+    def test_relativeShorthandAndArcCommandsAreMeasured(self):
+        self.assertInside("m3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0z")
+        self.assertOutside("m1.5 12a10.5 10.5 0 1 0 21 0a10.5 10.5 0 1 0-21 0z")
+        # A half circle from 4,12 to 20,12 bulging up to y 4; the sweep flag decides which way.
+        self.assertInside("M4 12A8 8 0 0 1 20 12Z")
+        self.assertOutside("M4 12A10 8 0 0 1 24 12Z")
+        self.assertInside("M3 3h4v4h-4z m10 0 l4 0 v4 h-4 z M3 13 Q7.5 17 12 13 T21 13 S12 21 12 21 V3 H12")
+        self.assertOutside("M3 3 Q12 -3 21 3Z")
+
+    def test_compactArcFlagsAreParsed(self):
+        # Flags written without separators ("01"), as minifiers do.
+        self.assertInside("M4 12a8 8 0 0116 0z")
+        self.assertOutside("M2 12a11 11 0 1120 0z")
+
+    def test_everyPathCounts(self):
+        with self.assertRaises(ValueError):
+            svg_to_vector(svg('<path d="M3 3h18v18H3z"/><path d="M0 0h1v1H0z"/>'))
+
+
+class SizeWarningTest(unittest.TestCase):
+    def test_smallIconIsFlagged(self):
+        warning = size_warning(svg('<path d="M7 7h10v10H7z"/>'))
+        self.assertIn("10.0", warning)
+        self.assertIn("18", warning)
+
+    def test_longerSideDecides(self):
+        self.assertIsNotNone(size_warning(svg('<path d="M4 7h16v10H4z"/>')))
+        self.assertIsNone(size_warning(svg('<path d="M2 5h20v14H2z"/>')))
+        self.assertIsNone(size_warning(svg('<path d="M9 2h6v20H9z"/>')))
+
+    def test_keylineShapesPass(self):
+        self.assertIsNone(size_warning(svg(SQUARE)))
+        self.assertIsNone(size_warning(svg('<path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0z"/>')))
+
+
 class BuildTest(unittest.TestCase):
-    def build(self, packages, extra_svgs=()):
+    def build(self, packages, extra_svgs=(), body=SQUARE):
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         svg_dir = tmp / "svg"
         svg_dir.mkdir()
         for stem in {icon for icon, _ in packages.values() if icon != "nope"} | set(extra_svgs):
-            (svg_dir / f"{stem}.svg").write_text(svg('<path d="M0 0h24v24H0z"/>'), encoding="utf-8")
+            (svg_dir / f"{stem}.svg").write_text(svg(body), encoding="utf-8")
         packages_json = tmp / "packages.json"
         packages_json.write_text(
             json.dumps({pkg: {"icon": icon, "components": comps} for pkg, (icon, comps) in packages.items()}),
@@ -80,6 +186,26 @@ class BuildTest(unittest.TestCase):
             ["ComponentInfo{com.a/com.a.A}", "ComponentInfo{com.a/com.a.Z}", "ComponentInfo{com.b/}"],
             [c for c, _ in self.items(res)],
         )
+
+    def test_smallIconIsReportedButStillBuilt(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            res = self.build({"com.a": ("play_store", [])}, body='<path d="M7 7h10v10H7z"/>')
+        self.assertIn("warning:", err.getvalue())
+        self.assertIn("play_store.svg", err.getvalue())
+        self.assertTrue((res / "drawable/play_store.xml").exists())
+
+    def test_keylineFailureNamesTheFile(self):
+        with self.assertRaises(SystemExit) as ctx:
+            self.build({"com.a": ("play_store", [])}, body='<path d="M0 0h24v24H0z"/>')
+        self.assertIn("play_store.svg", str(ctx.exception.code))
+        self.assertIn("keyline", str(ctx.exception.code))
+
+    def test_realPackHasNoWarnings(self):
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
+            main(ROOT / "svg", ROOT / "packages.json", Path(tmp) / "res")
+        self.assertEqual("", err.getvalue())
 
     def test_unknownIconFails(self):
         with self.assertRaises(SystemExit) as ctx:

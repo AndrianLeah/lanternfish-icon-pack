@@ -7,13 +7,12 @@ The app icons of the Lanternfish Launcher as a standalone Android icon pack: fil
 - `app/` — the Android app: manifest, `ThemeActivity`, the generated drawables and `appfilter.xml`, and a test of the pack's contents.
 - `source/icons.vectorcraft` — the drawings, one artboard per icon, named like its SVG. The same file also holds the launcher's interface icons (`ui_*`, `launcher`); the artboards of the pack are the others.
 - `source/build-icons.js` — the script that draws them (VectorCraft `script.run`).
-- `tools/build_drawables.py` — turns `svg/` into Android VectorDrawables and `appfilter.xml`, under `app/src/main/res/`.
+- `tools/build_drawables.py` — checks every SVG against the measurable rules and turns `svg/` into Android VectorDrawables and `appfilter.xml`, under `app/src/main/res/`.
+- `tools/preview.py` — writes `preview.html` (git-ignored), every icon at 30, 56 and 104 px on dark tiles.
 
 ## Rules
 
-- Content inside 2–22 (a 2 px keyline). Brand logos are scaled from 24 to 20 to fit it.
-- Round caps and joins; strokes 2.2–2.8 are outlined and united, so every icon is one filled shape.
-- Cut-outs at least 1.4 wide, so they stay open at 30 px on the TV.
+[ICON-GUIDELINES.md](ICON-GUIDELINES.md) holds the construction rules every icon follows: canvas and keyline, keyline shapes, centring, strokes, corners, minimum sizes, fill, brand logos, naming, the drawing process and a review checklist. `build_drawables.py` enforces the measurable ones.
 
 ## The `components` list
 
@@ -36,11 +35,12 @@ The APK is `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the de
 
 ## Adding an icon
 
-1. Add an `icon(index, name, …)` call to `build-icons.js` on a free artboard (add artboards if needed), run it on `source/icons.vectorcraft` with `select.all`, `edit.clear` and `script.run`, and look at it at 30, 56 and 104 px.
+1. Draw it as [ICON-GUIDELINES.md](ICON-GUIDELINES.md) says: add an `icon(index, name, …)` call to `build-icons.js` on a free artboard (add artboards if needed), and run it on `source/icons.vectorcraft` with `select.all`, `edit.clear` and `script.run`.
 2. Export SVG with range `1-N` into `svg/`, drop the `icon-` prefix the export adds. Interface icons (`ui_*`) and the launcher icon go to the launcher's `design/icons` instead.
 3. Map the app's package to the name in `packages.json`.
-4. Run `python -I tools/build_drawables.py` from this folder, then commit the generated files. Test with `python -I -m unittest discover -s tools`. The tool clears and rewrites `app/src/main/res/drawable/`, so keep hand-written resources out of that folder.
-5. Build the app (see Building).
+4. Run `python -I tools/build_drawables.py` from this folder. It stops at an SVG that breaks a rule, naming it, and warns about an icon that looks too small. Test with `python -I -m unittest discover -s tools`. The tool clears and rewrites `app/src/main/res/drawable/`, so keep hand-written resources out of that folder.
+5. Run `python -I tools/preview.py`, adding the launcher's `design/icons` folder as an argument to see the interface icons too, and open `preview.html`. Check the icon beside the others at 30, 56 and 104 px, with and without the keyline, and go through the guidelines' review checklist. Then commit the drawings, the SVG and the generated files.
+6. Build the app (see Building).
 
 ## Credits and licence
 
