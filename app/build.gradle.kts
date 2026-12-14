@@ -25,6 +25,9 @@ android {
     // Sideloaded only, so the release build is signed with the debug key.
     buildTypes {
         release {
+            // appfilter.xml names drawables as plain strings, so resource shrinking would strip the icons.
+            isMinifyEnabled = true
+            isShrinkResources = false
             signingConfig = signingConfigs.getByName("debug")
         }
     }
