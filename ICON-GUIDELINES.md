@@ -109,12 +109,12 @@ A detail smaller than these drops out at 30 px: leave it out or make it bigger. 
 - **Files:** `svg/<name>.svg`, with `name` in lowercase snake_case (`a-z`, `0-9`, `_`, starting with a letter), as Android resource names require. App icons are named after the app (`prime_video`, `geforce_now`), not the package. Interface icons are `ui_<thing>`; the launcher's own icon is `lanternfish` here, `launcher` in the launcher's repository.
 - **Artboards:** named exactly like the file. The export adds an `icon-` prefix; drop it.
 - **`build-icons.js`:** `icon(index, 'name', …)`, with `index` the artboard number, in the section that fits (system, brand, drawn here, settings).
-- **`packages.json`:** the key is the package, `"icon"` is the file name without `.svg`, `"name"` is the display name (one line; the first package using an icon names it), `"components"` lists the launch activities (see the README). Several packages may share an icon (`org.smarttube.beta` and `org.smarttube.stable`).
+- **`packages.json`:** the key is the package, `"icon"` is the file name without `.svg`, `"name"` is the display name (one line; the first package using an icon names it), `"components"` lists the launch activities (see [CONTRIBUTING.md](CONTRIBUTING.md)). Several packages may share an icon (`org.smarttube.beta` and `org.smarttube.stable`).
 - **Drawables:** the generator names them like the files.
 
 ## 11. Process
 
-The commands are in the README's "Adding an icon"; this is what each step decides.
+The commands are in [CONTRIBUTING.md](CONTRIBUTING.md)'s "Adding an icon"; this is what each step decides.
 
 1. **Reference.** Simple Icons for a brand, Material Symbols for a system or interface icon, the app's own icon otherwise. Pick the keyline shape (§2).
 2. **Draw** in `build-icons.js` with the helpers, never by hand in VectorCraft:
