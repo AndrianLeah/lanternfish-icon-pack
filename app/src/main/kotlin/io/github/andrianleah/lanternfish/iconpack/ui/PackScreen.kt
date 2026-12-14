@@ -65,6 +65,12 @@ internal object PackTags {
     const val SCREEN_TITLE = "pack.screenTitle"
     const val TITLE = "pack.title"
     fun section(section: PackSection) = "pack.section.${section.name}"
+
+    /** An Icons tile, by its icon's stem. */
+    fun icon(stem: String) = "pack.icon.$stem"
+
+    /** A To draw row, by its app's package. */
+    fun app(packageName: String) = "pack.app.$packageName"
 }
 
 private class SidebarEntry(val section: PackSection, @DrawableRes val icon: Int, @StringRes val label: Int)

@@ -3,23 +3,24 @@
 <resources>
     <string name="app_name">Lanternfish Icon Pack</string>
 
-    <!-- Sezioni -->
+    <!-- Sections -->
     <string name="section_icons">Icone</string>
     <string name="section_to_draw">Da disegnare</string>
     <string name="section_updates">Aggiornamenti</string>
     <string name="section_info">Informazioni</string>
 
-    <!-- Icone -->
+    <!-- Icons -->
     <string name="icons_description">Le icone del pacchetto. Le app che non ne hanno una sono in «Da disegnare».</string>
 
-    <!-- Da disegnare -->
+    <!-- To draw -->
     <string name="to_draw_description">Scegli le app e inquadra il codice con il telefono: si apre la richiesta su GitHub.</string>
+    <string name="to_draw_empty">Tutte le tue app hanno un’icona.</string>
 
-    <!-- Aggiornamenti -->
+    <!-- Updates -->
     <string name="updates_description">Le nuove versioni arrivano dalle release su GitHub.</string>
     <string name="updates_installed">Versione installata %1$s</string>
 
-    <!-- Informazioni -->
+    <!-- About -->
     <string name="info_description">Il pacchetto, la licenza e i crediti.</string>
     <string name="info_version">Versione %1$s</string>
     <string name="info_licence">Licenza</string>

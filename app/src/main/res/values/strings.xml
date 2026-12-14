@@ -14,6 +14,7 @@
 
     <!-- To draw -->
     <string name="to_draw_description">Choose the apps and scan the code with your phone: the request opens on GitHub.</string>
+    <string name="to_draw_empty">All your apps have an icon.</string>
 
     <!-- Updates -->
     <string name="updates_description">New versions come from the releases on GitHub.</string>

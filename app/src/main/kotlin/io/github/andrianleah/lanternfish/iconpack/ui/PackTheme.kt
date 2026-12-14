@@ -31,6 +31,7 @@ internal object PackColors {
     val SurfaceShape = Color(0xFF26262A)
     val ContentPrimary = Color(0xFFEDEDF0)
     val ContentSecondary = Color(0xFF8E8E96)
+    val ContentIcon = Color(0xFFB4B4BC)
     val FocusSurface = Color(0xFFEDEDF0)
     val FocusOnSurface = Color(0xFF111113)
 }
@@ -42,6 +43,9 @@ internal fun stateTile(focused: Boolean) = pick(focused, PackColors.SurfaceConta
 
 /** A tile's or a row's secondary text. */
 internal fun stateOnTile(focused: Boolean) = pick(focused, PackColors.ContentSecondary, PackColors.FocusOnSurface)
+
+/** A glyph on a tile or a row. */
+internal fun stateLine(focused: Boolean) = pick(focused, PackColors.ContentIcon, PackColors.FocusOnSurface)
 
 /** A menu item's or a row's main text and icon. */
 internal fun stateOnMenu(focused: Boolean) = pick(focused, PackColors.ContentPrimary, PackColors.FocusOnSurface)
@@ -82,6 +86,7 @@ internal object PackType {
     val SectionTitle = display(700, 44f, TextUnit.Unspecified, -1f)
     val Secondary = text(FontWeight.Medium, 24f)
     val Menu = text(FontWeight.Medium, 26f)
+    val Tile = text(FontWeight.Medium, 22f)
 }
 
 /**

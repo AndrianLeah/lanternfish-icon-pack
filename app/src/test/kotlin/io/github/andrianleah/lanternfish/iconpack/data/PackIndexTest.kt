@@ -1,0 +1,59 @@
+package io.github.andrianleah.lanternfish.iconpack.data
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** What the pack holds, read from its own appfilter and names. */
+@RunWith(AndroidJUnit4::class)
+class PackIndexTest {
+    @Test
+    fun packageLevelEntryCountsAsCovered() {
+        val covered = coveredPackages(sequenceOf("ComponentInfo{tv.twitch.android.app/}"))
+        assertEquals(setOf("tv.twitch.android.app"), covered)
+    }
+
+    @Test
+    fun componentEntriesCoverTheirPackage() {
+        val covered = coveredPackages(
+            sequenceOf(
+                "ComponentInfo{org.videolan.vlc/org.videolan.vlc.StartActivity}",
+                "ComponentInfo{com.analiti.fastest.android/com.analiti.fastest.android.NonTVAnalitiActivity}",
+                " ComponentInfo{com.analiti.fastest.android/.TVActivity} ",
+            ),
+        )
+        assertEquals(setOf("org.videolan.vlc", "com.analiti.fastest.android"), covered)
+    }
+
+    @Test
+    fun malformedEntriesCoverNothing() {
+        val covered = coveredPackages(
+            sequenceOf("", ":BROWSER", "org.xbmc.kodi/org.xbmc.kodi.Splash", "ComponentInfo{org.xbmc.kodi}", "ComponentInfo{/x.Main}"),
+        )
+        assertEquals(emptySet<String>(), covered)
+    }
+
+    @Test
+    fun readsThePacksOwnIconsAndAppfilter() {
+        val index = PackIndex.read(ApplicationProvider.getApplicationContext<Context>())
+
+        // In the order of their names; SmartTube once, for both of its packages.
+        val names = listOf(
+            "Analiti", "Artemis", "Button Mapper", "Downloader", "GeForce NOW", "Just Player", "Play Store",
+            "Prime Video", "SmartTube", "Spotify", "Stremio", "Twitch", "VLC", "Xtra", "YouTube",
+        )
+        assertEquals(names, index.icons.map { it.name })
+        assertEquals("geforce_now", index.icons.single { it.name == "GeForce NOW" }.stem)
+        index.icons.forEach { assertNotEquals("${it.stem} has no drawable", 0, it.drawable) }
+
+        // Package-level entries (Twitch, SmartTube stable) and component ones (VLC, SmartTube beta).
+        for (pkg in listOf("tv.twitch.android.app", "org.smarttube.stable", "org.videolan.vlc", "org.smarttube.beta")) {
+            assertTrue("$pkg not covered", pkg in index.covered)
+        }
+    }
+}

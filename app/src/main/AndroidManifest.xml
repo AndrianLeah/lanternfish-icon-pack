@@ -5,7 +5,7 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
-    <!-- Da disegnare lists the apps a launcher can open; nothing broader. -->
+    <!-- To draw lists the apps a launcher can open; nothing broader. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
