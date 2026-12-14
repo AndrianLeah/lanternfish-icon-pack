@@ -1,0 +1,31 @@
+# Tests every push and pull request: the Python tools, then the app's tests and its release build.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Test the tools
+        run: python -I -m unittest discover -s tools
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-37.1 build-tools;37.0.0"
+      - name: Test and build the app
+        run: ./gradlew test assembleRelease --console=plain
