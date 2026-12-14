@@ -239,10 +239,10 @@ icon(47, 'moonlight', [fill(circle(12, 12, 10))],
 
 // ---------------------------------------- more TV apps, added 2026-12-14
 // Xtra TV (Andrian's own app), ours after its icon: a CRT set, its screen 4:3 (15.4 x 11.5 inside), the sides bulging
-// 0.35 and the corners r 3, frame and V antennas 1.4 so Xtra's mark across the screen carries the weight: the bar
+// 0.35 and the corners r 3, frame and V antennas 1.2 so Xtra's mark across the screen carries the weight: the bar
 // (2.45 tapering to 1.6) and the diagonal widening into the bottom-right corner, its points on the frame's centre line.
-icon(54, 'xtra_tv', [line('M6.6 6.7 Q12 6 17.4 6.7 A3 3 0 0 1 20.4 9.7 Q21.1 13.15 20.4 16.6 A3 3 0 0 1 17.4 19.6 Q12 20.3 6.6 19.6 A3 3 0 0 1 3.6 16.6 Q2.9 13.15 3.6 9.7 A3 3 0 0 1 6.6 6.7 Z', 1.4),
-  line('M6.3 4.92 L8.3 6.52 L11.1 4.12', 1.4),
+icon(54, 'xtra_tv', [line('M6.6 6.7 Q12 6 17.4 6.7 A3 3 0 0 1 20.4 9.7 Q21.1 13.15 20.4 16.6 A3 3 0 0 1 17.4 19.6 Q12 20.3 6.6 19.6 A3 3 0 0 1 3.6 16.6 Q2.9 13.15 3.6 9.7 A3 3 0 0 1 6.6 6.7 Z', 1.2),
+  line('M6.3 4.92 L8.3 6.52 L11.1 4.12', 1.2),
   fill('M3.6 11.08 L20.4 11.08 L20.4 12.66 L3.6 13.55 Z'), fill('M8.26 6.47 L11.17 6.6 L20.4 16.67 L19.52 18.72 L17.58 19.6 Z')]);
 // Simple Icons logos (CC0), each the app's own icon, placed by BRAND as the others.
 icon(55, 'tubi', [fill('M16.696 15.272v-.752c.4.548 1.107.917 1.934.917 1.475 0 2.28-.956 2.28-2.865 0-1.714-.893-2.858-2.235-2.858-.851 0-1.55.347-1.979.908v-2.06h-2.674v6.71zm1.57-2.614c0 .827-.337 1.275-.827 1.275-.486 0-.837-.452-.837-1.275s.342-1.28.837-1.28c.495 0 .828.452.828 1.28zM6.94 9.988v3.6c0 1.236.754 1.841 1.955 1.841.959 0 1.625-.396 2.028-1.064v.91h2.597V9.989h-2.675v3.14c0 .493-.346.693-.666.693-.321 0-.568-.192-.568-.655V9.989Zm14.39 0H24v5.276h-2.67ZM6.553 11.136c0 .781-.635 1.415-1.42 1.415-.783 0-1.419-.634-1.419-1.415 0-.782.636-1.415 1.42-1.415.784 0 1.42.633 1.42 1.415zM3.49 9.702v2.668c.005.653.327.924.976.924.225 0 .526-.053.672-.166v1.931c-.49.243-.869.378-1.535.378 0 0-.069 0-.18-.006l-.003.006c-1.614 0-2.51-1.035-2.482-2.686v-.47H0V9.99h.92V8.563h2.569Z', BRAND)]);
