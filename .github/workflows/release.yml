@@ -13,7 +13,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # No token left in .git/config: the build and its dependencies run with the release key around.
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -48,6 +51,9 @@ jobs:
           ./gradlew :app:assembleRelease -Ppack.version="$VERSION" --console=plain
           cp app/build/outputs/apk/release/app-release.apk lanternfish-icon-pack.apk
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Forget the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
       - name: Notes
         run: |
           # Checkout can leave a lightweight copy of the tag: fetch the annotated one for its message.
@@ -57,6 +63,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" lanternfish-icon-pack.apk --title "Lanternfish Icon Pack $VERSION" --notes-file notes.md
-      - name: Forget the key
-        if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks"

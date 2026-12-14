@@ -4,7 +4,6 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -14,7 +13,8 @@ import kotlinx.coroutines.flow.flowOn
 
 /**
  * Downloads a release's APK into [dir] (the pack's cache), reporting progress every 256 KB. It is [Download.Done] only
- * when exactly the release's size arrived; anything else deletes what was written.
+ * when exactly the release's size arrived; anything else deletes what was written: a network failure ends in
+ * [Download.Failed], any other exception is rethrown.
  */
 class ApkDownloader(private val dir: File) : ReleaseDownloader {
     override fun download(release: Release): Flow<Download> = flow {
@@ -23,7 +23,7 @@ class ApkDownloader(private val dir: File) : ReleaseDownloader {
         val total = release.apkSize
         var bytes = 0L
         try {
-            val connection = URL(release.apkUrl).openConnection() as HttpURLConnection
+            val connection = URL(release.apkUrl).openConnection() as? HttpURLConnection ?: throw IOException("not an HTTP link: ${release.apkUrl}")
             try {
                 connection.connectTimeout = TIMEOUT_MS
                 connection.readTimeout = TIMEOUT_MS
@@ -54,12 +54,14 @@ class ApkDownloader(private val dir: File) : ReleaseDownloader {
                 file.delete()
                 emit(Download.Failed(bytes, total))
             }
-        } catch (e: CancellationException) {
-            file.delete()
-            throw e
         } catch (e: IOException) {
             file.delete()
             emit(Download.Failed(bytes, total))
+        } catch (e: Throwable) {
+            // Cancellation, or anything else: no partial file stays, and the exception goes on (Updater turns it into
+            // a failed download). Emitting here would hide an exception thrown by the collector.
+            file.delete()
+            throw e
         }
     }.flowOn(Dispatchers.IO)
 

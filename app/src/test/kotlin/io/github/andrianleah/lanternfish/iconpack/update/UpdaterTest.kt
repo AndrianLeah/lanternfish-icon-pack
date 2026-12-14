@@ -9,7 +9,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -17,6 +17,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -27,21 +28,36 @@ class UpdaterTest {
     private val apk = File("lanternfish-icon-pack-1.1.0.apk")
 
     private class FakeSource(var latest: Release?, var error: Exception? = null) : ReleaseSource {
-        override suspend fun latest(): Release? = error?.let { throw it } ?: latest
+        var calls = 0
+        override suspend fun latest(): Release? {
+            calls++
+            return error?.let { throw it } ?: latest
+        }
     }
 
     private class FakeDownloader(var steps: List<Download>) : ReleaseDownloader {
         var downloads = 0
         var cleans = 0
-        override fun download(release: Release): Flow<Download> = flowOf(*steps.toTypedArray()).also { downloads++ }
+        var error: Exception? = null
+        override fun download(release: Release): Flow<Download> = flow {
+            steps.forEach { emit(it) }
+            error?.let { throw it }
+        }.also { downloads++ }
         override fun clean() { cleans++ }
     }
 
     private class FakeInstaller(var allowed: Boolean) : ApkInstaller {
         val installed = mutableListOf<File>()
         override val outcomes = MutableSharedFlow<Int>(extraBufferCapacity = 4)
+
+        /** An outcome Android sends before `install` has even returned. */
+        var fastOutcome: Int? = null
         override fun canInstall() = allowed
-        override suspend fun install(apk: File): InstallResult = InstallResult.Started.also { installed += apk }
+        override suspend fun install(apk: File): InstallResult {
+            installed += apk
+            fastOutcome?.let { outcomes.emit(it); yield() }
+            return InstallResult.Started
+        }
         override fun permissionSettings(): Intent? = null
     }
 
@@ -53,9 +69,12 @@ class UpdaterTest {
      * The updater on the test's scheduler: a foreground dispatcher, so `advanceUntilIdle` runs its work, under the
      * background scope's job, so its outcome collector stops when the test ends.
      */
+    private var now = 0L
+
     private fun TestScope.updater() = Updater(
         source, Version(1, 0, 0), downloader, installer,
         CoroutineScope(StandardTestDispatcher(testScheduler) + Job(backgroundScope.coroutineContext[Job])),
+        clock = { now },
     )
 
     /** Every state the updater goes through, from now on. */
@@ -141,7 +160,7 @@ class UpdaterTest {
         updater.install()
         advanceUntilIdle()
         installer.allowed = true
-        updater.permissionMayHaveChanged()
+        updater.onResume()
         advanceUntilIdle()
         assertEquals(UpdateState.Installing(release), updater.state.value)
         assertEquals(1, downloader.downloads)
@@ -155,7 +174,7 @@ class UpdaterTest {
         advanceUntilIdle()
         updater.install()
         advanceUntilIdle()
-        updater.permissionMayHaveChanged()
+        updater.onResume()
         advanceUntilIdle()
         assertEquals(UpdateState.NeedsPermission(release), updater.state.value)
         assertEquals(0, downloader.downloads)
@@ -199,5 +218,79 @@ class UpdaterTest {
         installer.outcomes.emit(PackageInstaller.STATUS_FAILURE)
         advanceUntilIdle()
         assertEquals(UpdateState.InstallFailed(release), updater.state.value)
+    }
+
+    @Test
+    fun resumeChecksWhenNeverChecked() = runTest {
+        val updater = updater()
+        updater.onResume()
+        advanceUntilIdle()
+        assertEquals(UpdateState.Available(release), updater.state.value)
+        assertEquals(1, source.calls)
+    }
+
+    @Test
+    fun resumeRechecksOnlyAfterHalfAnHour() = runTest {
+        source.latest = null
+        val updater = updater()
+        updater.onResume()
+        advanceUntilIdle()
+        now = 29 * 60_000L
+        updater.onResume()
+        advanceUntilIdle()
+        assertEquals(1, source.calls)
+        now = 30 * 60_000L
+        updater.onResume()
+        advanceUntilIdle()
+        assertEquals(2, source.calls)
+    }
+
+    @Test
+    fun resumeNeverInterruptsAnOffer() = runTest {
+        val updater = updater()
+        updater.onResume()
+        advanceUntilIdle()
+        now = 2 * 60 * 60_000L
+        updater.onResume()
+        advanceUntilIdle()
+        assertEquals(UpdateState.Available(release), updater.state.value)
+        assertEquals(1, source.calls)
+    }
+
+    @Test
+    fun resumeWhileInstallingReturnsToTheOffer() = runTest {
+        val updater = updater()
+        updater.check()
+        advanceUntilIdle()
+        updater.install()
+        advanceUntilIdle()
+        assertEquals(UpdateState.Installing(release), updater.state.value)
+        // Home on the installer's screen sends no outcome: coming back to the pack is the only sign.
+        updater.onResume()
+        advanceUntilIdle()
+        assertEquals(UpdateState.Available(release), updater.state.value)
+    }
+
+    @Test
+    fun startedDoesNotOverwriteAFastOutcome() = runTest {
+        installer.fastOutcome = PackageInstaller.STATUS_FAILURE
+        val updater = updater()
+        updater.check()
+        advanceUntilIdle()
+        updater.install()
+        advanceUntilIdle()
+        assertEquals(UpdateState.InstallFailed(release), updater.state.value)
+    }
+
+    @Test
+    fun downloadErrorIsAStateNotACrash() = runTest {
+        downloader.steps = listOf(Download.Progress(262_144, 600_000))
+        downloader.error = IllegalStateException("not a network error")
+        val updater = updater()
+        updater.check()
+        advanceUntilIdle()
+        updater.install()
+        advanceUntilIdle()
+        assertEquals(UpdateState.DownloadFailed(release), updater.state.value)
     }
 }

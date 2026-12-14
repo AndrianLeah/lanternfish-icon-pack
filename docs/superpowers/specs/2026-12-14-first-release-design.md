@@ -19,7 +19,7 @@ For the network part, the pack uses Android's own `HttpURLConnection` and `org.j
 
 ## Design
 
-1. **Release key.** The pack gets its own key (not Xtra TV's): `F:\Progetti\secrets\lanternfish-icon-pack-release.jks`, outside the repo. Andrian types its password; Claude never sees it. The keystore (base64) and the password become the GitHub secrets `RELEASE_KEYSTORE_BASE64` and `RELEASE_STORE_PASSWORD`. Gradle signs `release` with it when `LANTERNFISH_KEYSTORE` and `LANTERNFISH_STORE_PASSWORD` are set; without them a local release build keeps the debug key and the build log warns that it is not for publishing.
+1. **Release key.** The pack gets its own key (not Xtra TV's), kept outside the repo. Andrian types its password; Claude never sees it. The keystore (base64) and the password become the GitHub secrets `RELEASE_KEYSTORE_BASE64` and `RELEASE_STORE_PASSWORD`. Gradle signs `release` with it when `LANTERNFISH_KEYSTORE` and `LANTERNFISH_STORE_PASSWORD` are set; without them a local release build keeps the debug key and the build log warns that it is not for publishing.
 2. **Versions.** A tag `vX.Y.Z` sets `versionName` X.Y.Z and `versionCode` X·10000 + Y·100 + Z (1.0.0 → 10000), passed to Gradle by the release workflow. Local builds default to 1.0.0.
 3. **Workflows.**
    - `ci.yml`: on every push and pull request, the Python tests and `gradlew test`.

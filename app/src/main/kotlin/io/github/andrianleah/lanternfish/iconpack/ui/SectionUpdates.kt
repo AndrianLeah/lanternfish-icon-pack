@@ -63,8 +63,10 @@ internal fun SectionUpdates(
         is UpdateState.NeedsPermission -> stringResource(R.string.updates_allow_button) to onAllow
         else -> null
     }
+    // Read now, while the button is still there: once it leaves, its focus is cleared before any effect runs.
+    val leaving = action == null && actionFocused
     LaunchedEffect(action == null) {
-        if (action == null && actionFocused) {
+        if (leaving) {
             actionFocused = false
             check.requestFocus()
         }

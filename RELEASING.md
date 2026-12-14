@@ -24,14 +24,14 @@ release must be newer than the last; pre-release tags (`v1.1.0-rc1`) never trigg
 ## The release key
 
 Every release is signed with the same key, or Android refuses to install it over the previous version. The key is a
-PKCS12 file, alias `lanternfish-icon-pack`, whose key shares the store password: `F:\Progetti\secrets\lanternfish-icon-pack-release.jks`,
-outside this repository, with a second copy kept apart from it. GitHub holds it in two Actions secrets:
+PKCS12 file, alias `lanternfish-icon-pack`, whose key shares the store password. It lives outside this repository,
+with a second copy kept apart from it. GitHub holds it in two Actions secrets:
 
 - `RELEASE_KEYSTORE_BASE64`: the file, in Base64;
 - `RELEASE_STORE_PASSWORD`: its password.
 
 The workflow decodes the key into the runner's temporary folder, passes it to Gradle as `LANTERNFISH_KEYSTORE` and
-`LANTERNFISH_STORE_PASSWORD`, and deletes it at the end. Without those two variables a release build is signed with the
+`LANTERNFISH_STORE_PASSWORD`, and deletes it as soon as the APK is built. Without those two variables a release build is signed with the
 debug key and Gradle warns that it is not for publishing.
 
 If the key is ever lost, no update can install over the versions already out: users would have to uninstall the pack

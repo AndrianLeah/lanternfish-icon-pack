@@ -153,7 +153,7 @@ class Updater(source: ReleaseSource, installed: Version, downloader: ReleaseDown
     val state: StateFlow<UpdateState>
     fun check()                    // ignored while Checking, Downloading or Installing; calls downloader.clean() first
     fun install()                  // from Available, DownloadFailed, NeedsPermission, InstallFailed
-    fun permissionMayHaveChanged() // on resume: NeedsPermission + canInstall() → install()
+    fun onResume()                 // NeedsPermission + canInstall() → install(); Installing → Available; NotChecked/UpToDate/CheckFailed → check() when the last check is 30 min old (final review)
     fun permissionSettings(): Intent?
 }
 ```
@@ -166,7 +166,7 @@ class Updater(source: ReleaseSource, installed: Version, downloader: ReleaseDown
 @Test fun checkFailureIsAStateNotACrash()      // source throws IOException → CheckFailed; check() again → Checking → Available
 @Test fun installDownloadsThenHandsToAndroid() // canInstall: Downloading(…, 0, size), Downloading(…, 262_144, size), Installing; installer got the Done file
 @Test fun nothingDownloadsWithoutPermission()  // canInstall false → NeedsPermission; downloader never called
-@Test fun permissionAllowedOnReturnStartsTheDownload()  // NeedsPermission, canInstall becomes true, permissionMayHaveChanged() → Downloading
+@Test fun permissionAllowedOnReturnStartsTheDownload()  // NeedsPermission, canInstall becomes true, onResume() → Downloading
 @Test fun permissionStillMissingOnReturnStays()         // canInstall still false → NeedsPermission
 @Test fun failedDownloadOffersTryAgain()       // Download.Failed → DownloadFailed; install() → Downloading
 @Test fun cancelledInstallReturnsToTheOffer()  // Installing, outcome STATUS_FAILURE_ABORTED → Available(release)
@@ -205,7 +205,7 @@ Strings (English; Italian in brackets): `updates_up_to_date` "Up to date" [Aggio
 
 - [ ] **Step 2:** Run `.\gradlew testDebugUnitTest --tests "*.ui.*"`. Expected: the new tests FAIL.
 - [ ] **Step 3:** Implement, following the mockup frames of Task 1: the status card (1080 wide, as today), then the action button (`PillButton`) inside the card where the state has one, then the **Check for updates** row (a `FlatSurface` row like the mockup's, with the chevron), focusable in every state but `Checking` and `Downloading`. `NotChecked` (and a null updater) shows the version line and the Check row only. The sidebar dot per Task 1.
-- [ ] **Step 4: Wire it.** `MainActivity.onCreate`: `Updater(GitHubReleases("LanternfishIconPack/$version"), Version.parse(version) ?: Version(0, 0, 0), ApkDownloader(File(cacheDir, "updates")), UpdateInstaller(this), lifecycleScope)`, then `updater.check()`. `PackApp` collects `updater.state`, passes `badges = setOf(UPDATES)` when `Available`, calls `permissionMayHaveChanged()` on every `ON_RESUME`, and `onAllow` starts `permissionSettings()` when non-null.
+- [ ] **Step 4: Wire it.** `MainActivity.onCreate`: `Updater(GitHubReleases("LanternfishIconPack/$version"), Version.parse(version) ?: Version(0, 0, 0), ApkDownloader(File(cacheDir, "updates")), UpdateInstaller(this), lifecycleScope)`. `PackApp` collects `updater.state`, passes `badges = setOf(UPDATES)` when `Available`, calls `onResume()` on every `ON_RESUME` (which also makes the first check), and `onAllow` starts `permissionSettings()` when non-null.
 - [ ] **Step 5:** Run `.\gradlew test assembleRelease`. Expected: PASS.
 - [ ] **Step 6:** On the emulator `ShieldLauncherTV` only: install the debug build, open Updates; with no release published yet it shows "Up to date". Screenshot it beside the mockup's frame.
 - [ ] **Step 7:** Commit: "Show updates in the pack's Updates section".

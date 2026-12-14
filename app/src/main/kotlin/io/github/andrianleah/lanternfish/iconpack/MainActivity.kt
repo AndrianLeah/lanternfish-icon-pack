@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val version = installedVersion()
-        // Once per opening: the pack runs nothing in the background.
+        // It checks when the screen comes to the front (PackApp): the pack runs nothing in the background.
         val updater = Updater(
             GitHubReleases("LanternfishIconPack/$version"),
             Version.parse(version) ?: Version(0, 0, 0),
@@ -59,7 +59,6 @@ class MainActivity : ComponentActivity() {
             UpdateInstaller(this),
             lifecycleScope,
         )
-        updater.check()
         setContent { PackTheme { PackApp(version, updater) } }
     }
 }
@@ -89,9 +88,9 @@ internal fun PackApp(
     val sheetOpen = requesting && chosen.isNotEmpty()
     LaunchedEffect(sheetOpen) { if (!sheetOpen) requesting = false }
     val update = updater?.state?.collectAsState()?.value ?: UpdateState.NotChecked
-    // Back from Android's "Install unknown apps": allowed now, the download starts by itself.
+    // Each time the pack comes to the front: a check when the last is old, or a step back from the system's screens.
     LifecycleResumeEffect(updater) {
-        updater?.permissionMayHaveChanged()
+        updater?.onResume()
         onPauseOrDispose {}
     }
 

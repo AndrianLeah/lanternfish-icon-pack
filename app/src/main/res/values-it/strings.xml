@@ -38,7 +38,7 @@
     <string name="updates_downloading">Download di %1$s · %2$s di %3$s</string>
     <string name="updates_download_failed">Il download non è terminato</string>
     <string name="updates_allow">Consenti al pacchetto di installare app</string>
-    <string name="updates_allow_hint">Android lo chiede una volta. L’aggiornamento parte quando torni qui.</string>
+    <string name="updates_allow_hint">Android lo chiede una volta. Poi torna qui per installare.</string>
     <string name="updates_installing">Installazione di %1$s</string>
     <string name="updates_install_failed">L’aggiornamento non è stato installato</string>
     <string name="updates_check">Controlla aggiornamenti</string>

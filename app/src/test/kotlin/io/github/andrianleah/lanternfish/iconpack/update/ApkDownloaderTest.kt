@@ -66,6 +66,14 @@ class ApkDownloaderTest {
     }
 
     @Test
+    fun anyErrorFailsInsteadOfCrashing() = runBlocking {
+        // Not HTTP: opening it gives no HttpURLConnection, which threw past the IOException handler.
+        val release = Release(Version(1, 1, 0), emptyList(), File(dir, "elsewhere.apk").toURI().toString(), 600_000)
+        assertEquals(Download.Failed(0, 600_000), ApkDownloader(dir).download(release).toList().last())
+        assertEquals(emptyList<File>(), apks())
+    }
+
+    @Test
     fun cleanDeletesLeftoverApks() {
         File(dir, "x.apk").writeText("old")
         File(dir, "keep.txt").writeText("keep")

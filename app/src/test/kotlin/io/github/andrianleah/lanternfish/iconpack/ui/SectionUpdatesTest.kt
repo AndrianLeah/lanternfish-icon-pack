@@ -1,6 +1,11 @@
 package io.github.andrianleah.lanternfish.iconpack.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
@@ -110,5 +115,23 @@ class SectionUpdatesTest {
         rule.onNodeWithText("The download didn’t finish").assertIsDisplayed()
         press(PackTags.UPDATE_ACTION)
         assertEquals(1, installs)
+    }
+
+    @Test
+    fun focusMovesToCheckWhenTheFocusedButtonGoes() {
+        var state by mutableStateOf<UpdateState>(UpdateState.Available(release))
+        rule.setContent { PackTheme { SectionUpdates("1.0.0", state, onCheck = {}, onInstall = {}, onAllow = {}) } }
+        rule.onNodeWithTag(PackTags.UPDATE_ACTION).requestFocus()
+        rule.waitForIdle()
+        rule.onNodeWithTag(PackTags.UPDATE_ACTION).assertIsFocused()
+        state = UpdateState.Downloading(release, 0, 1_500_000)
+        rule.waitForIdle()
+        rule.onNodeWithTag(PackTags.CHECK).assertIsFocused()
+    }
+
+    @Test
+    fun needsPermissionHintSaysToComeBack() {
+        show(UpdateState.NeedsPermission(release))
+        rule.onNodeWithText("Android asks once. Then come back here to install.").assertIsDisplayed()
     }
 }
