@@ -21,18 +21,18 @@ Shapes of different proportions get different sizes, so that they carry the same
 | Circle | Ø 20, on the keyline | 314 | `ui_info`, `ui_remove`, `spotify`, `xtra`, `artemis`, and `analiti` with its bars' square corner (hull 335); the `ui_settings` gear is 18.7 × 19.2 to its tooth tips |
 | Square | 18 × 18 (3–21), radius up to 3 | 316 | `lanternfish` 18; `ui_apps` 18.4; `downloader`'s D 18.3 × 17.8 |
 | Square, large radius | 18.5 × 18.5 when the radius is 5 or more, since the corners lose area | 321 | none yet |
-| Portrait | 20 tall; 16 wide when solid, up to 18 when the outline narrows (a cone, a triangle, a bubble with a tail) | 176–274 | `twitch` 17.1, `vlc` 17.7, `play_store` 18.0, `ui_trash` 17 × 19.8, `button_mapper` 11 (the remote), `just_player`'s triangle 15.7 |
+| Portrait | 20 tall; 16 wide when solid, up to 18 when the outline narrows (a cone, a triangle, a bubble with a tail) | 176–274 | `twitch` 17.1, `vlc` 17.7, `play_store` 18.0, `ui_trash` 17 × 19.3, `button_mapper` 11 (the remote), `just_player`'s triangle 15.7 |
 | Landscape | 19–20 wide, 14–17 tall | 221–314 | `ui_image` 19 × 17, `smarttube` 20 × 12.7 plus its stand (20 × 15.7), `youtube` 20 × 14.1, `geforce_now` 20 × 13.2 |
 | Diagonal (diamond, star, sparkle) | tips on or near the keyline, 19–20 | 180–265 | `stremio` 20, `ui_star` 19.7 × 18.8, `ui_sparkle` 19 |
-| Open line glyph | 17.6–19 | 173–253 | `ui_plus` 17.6, `ui_move` 18.8 × 18, `prime_video` 18.2 × 18.5 |
+| Open line glyph | 18–19 on the longer side | 113–253 | `ui_plus` 18, `ui_chevron` 10.3 × 18, `ui_move` 18.8 × 18, `prime_video` 18.2 × 18.5 |
 
 - Pick the shape by the object's outline, then size it from the table. A square never fills 20 × 20: it would look bigger than the circles.
-- The longer side is at least 18. Below that an icon looks small next to the others, and `build_drawables.py` warns. Interface glyphs that only appear beside text, like `ui_chevron` (9.1 × 15.6), are the one exception.
+- The longer side is at least 18. Below that an icon looks small next to the others, and `build_drawables.py` warns.
 
 ## 3. Optical centring
 
-- Centre the bounding box on 12, 12. Most of the set is centred exactly, and every icon within 0.5 except `ui_chevron`.
-- A shape whose mass sits at one end moves its box up to 0.5 the other way, so the mass comes nearer the centre without the box drifting far: `ui_trash` sits 0.4 high and `ui_star` 0.3 high, because their mass sits low in their box (the body, the star's centre at 12.6); `just_player`'s triangle sits 0.5 right, its mass being at its flat side.
+- Centre the bounding box on 12, 12. Most of the set is centred exactly, and every icon within 0.5.
+- A shape whose mass sits at one end moves its box up to 0.5 the other way, so the mass comes nearer the centre without the box drifting far: `ui_trash` sits 0.35 high and `ui_star` 0.3 high, because their mass sits low in their box (the body, the star's centre at 12.6); `just_player`'s triangle sits 0.5 right, its mass being at its flat side.
 - A play triangle inside a shape is centred on its centroid, not its box: so the box sits about a sixth of the triangle's width right of the container's centre.
 
 ## 4. Strokes
@@ -56,7 +56,7 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 **Outer radii**
 
 - Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2, `lanternfish` tiles 2.6 on 8.2.
-- Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.7, `smarttube` 2.6 on 12.7, `button_mapper` 3.2 on 11.
+- Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.1, `smarttube` 2.6 on 12.7, `button_mapper` 3.2 on 11.
 - Bars and pills up to 3 thick, and long round bodies: fully round, the radius half the thickness. `ui_trash` lid 1.2 on 2.4, `smarttube` stand 0.7 on 1.4, the bars of `ui_info` and `ui_remove` 1.25 on 2.5.
 - Polygons rounded with `rounded()`: 1.0–1.1 for a polygon 15 or more across (`ui_star` 1.1, `ui_home` and the `prime_video` triangle 1.0), 0.7–0.8 for a play triangle 5–8 tall, 0.6 for small details (the mountains of `ui_image`). A shape drawn as one outline can have its outer corners rounded afterwards with `roundCorners()`: 0.5 for `downloader`.
 - Line ends and joins: half the stroke, 1.1–1.4.
@@ -76,7 +76,7 @@ At 30 px one unit is 1.25 px. Anti-aliasing blurs about a pixel, and on a TV the
 | What | Minimum | Measured in the drawn icons |
 |---|---|---|
 | Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 `lanternfish`, 1.6 the `smarttube` stand, 1.8 `ui_move` |
-| Cut-out (hole or slot), across its narrow side | 1.4 | 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar |
+| Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 the opening under `ui_trash`'s handle, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar |
 | Line or wall | 1.4 | 1.8 `button_mapper` between its keys, 1.4 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
 | Dot | Ø 2 | Ø 2.9 `ui_info`, Ø 3.4 `ui_image` sun |
 
@@ -149,11 +149,6 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 
 | Icon | Rule | As built |
 |---|---|---|
-| `ui_trash` (launcher) | Keyline (§1) | The flat top of the handle is at 1.7, 0.3 past the keyline and not a round overshoot. |
-| `ui_trash` (launcher) | Gap 1.4 (§6) | The gap between the lid and the body is 1.2. |
-| `ui_chevron` (launcher) | Centring (§3), size (§2) | Its box sits 0.75 right of centre and its longer side is 15.6; it is an interface glyph used beside text. |
-| `ui_plus` (launcher) | Size (§2) | Longer side 17.6, just under 18. |
-| `ui_home` (launcher) | Cuts through an edge (§5) | The door's rounded lower corners end inside the house, so two sharp lips stick 0.4 into the doorway at its foot. |
 | `ui_apps` | Square size (§2) | 18.4 × 18.4 (hull 336); a grid of nine tiles, so its ink (224) is still below the `lanternfish` square's (237). |
 
 ## Appendix: as-built measurements
@@ -179,14 +174,14 @@ Measured on 2026-12-14 from the SVGs of the first 28 icons. The 16 logos added l
 | `xtra` | pack | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 314 | 0.97 | – | Xtra's monochrome layer × 10/257.5: ring r 9.52, stroke 0.97, and its mark |
 | `youtube` | pack | 2.00–22.00 | 4.95–19.05 | 20.00 × 14.09 | +0.00, +0.00 | 265 | 4.12 | – | Simple Icons |
 | `ui_apps` | launcher | 2.80–21.20 | 2.80–21.20 | 18.40 × 18.40 | +0.00, +0.00 | 336 | 5.20 | 1.45 | nine squares 5.2, r 1.6; gaps 1.4 |
-| `ui_chevron` | launcher | 8.20–17.30 | 4.20–19.80 | 9.10 × 15.60 | +0.75, +0.00 | 88 | 2.60 | – | line 2.6 |
-| `ui_home` | launcher | 2.20–21.80 | 2.20–21.80 | 19.60 × 19.60 | +0.00, +0.00 | 311 | 7.80 | 3.22 | pentagon rounded 2 (r 1); door 4 × 8, r 1.4, cut |
+| `ui_chevron` | launcher | 6.85–17.15 | 3.00–21.00 | 10.30 × 18.00 | +0.00, +0.00 | 113 | 2.60 | – | line 2.6 |
+| `ui_home` | launcher | 2.20–21.80 | 2.20–21.80 | 19.60 × 19.60 | +0.00, +0.00 | 311 | 7.80 | 4.00 | pentagon rounded 2 (r 1); door 4 × 9.2, r 1.4, cut through the house's foot |
 | `ui_image` | launcher | 2.50–21.50 | 3.50–20.50 | 19.00 × 17.00 | +0.00, +0.00 | 314 | 2.60 | 3.34 | frame 19 × 17, r 3.2; mountains rounded 1.2 (r 0.6) and sun Ø 3.4, cut |
 | `ui_info` | launcher | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 314 | 1.71 | 2.48 | circle Ø 20; bar 2.5 × 7.2, r 1.25, and dot Ø 2.9, cut |
 | `ui_move` | launcher | 2.60–21.40 | 3.00–21.00 | 18.80 × 18.00 | +0.00, +0.00 | 253 | 2.40 | 1.79 | two arrows 2.4 |
-| `ui_plus` | launcher | 3.20–20.80 | 3.20–20.80 | 17.60 × 17.60 | +0.00, +0.00 | 173 | 2.60 | – | lines 2.6 |
+| `ui_plus` | launcher | 3.00–21.00 | 3.00–21.00 | 18.00 × 18.00 | +0.00, +0.00 | 181 | 2.60 | – | lines 2.6 |
 | `ui_remove` | launcher | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 314 | 4.52 | 2.50 | circle Ø 20; bar 11 × 2.5, r 1.25, cut |
 | `ui_settings` | launcher | 2.66–21.34 | 2.40–21.60 | 18.68 × 19.20 | +0.00, +0.00 | 287 | 3.59 | 7.20 | Material gear |
 | `ui_sparkle` | launcher | 2.50–21.50 | 2.50–21.50 | 19.00 × 19.00 | +0.00, +0.00 | 180 | 0.25 at its cusps | – | four cusps, filled |
 | `ui_star` | launcher | 2.15–21.85 | 2.30–21.15 | 19.70 × 18.84 | +0.00, -0.28 | 265 | 6.55 | – | star radii 9.2 and 4.3 on 12, 12.6, rounded 2.2 (r 1.1) |
-| `ui_trash` | launcher | 3.50–20.50 | 1.70–21.50 | 17.00 × 19.80 | +0.00, -0.40 | 271 | 1.80 | 1.20 | lid 17 × 2.4, r 1.2; body 13 × 12.7, r 2.6; handle 1.8; slots 1.8 × 7.2, r 0.9, cut |
+| `ui_trash` | launcher | 3.50–20.50 | 2.00–21.30 | 17.00 × 19.30 | +0.00, -0.35 | 265 | 1.80 | 1.40 under the handle | lid 17 × 2.4, r 1.2; body 13 × 12.1, r 2.6, 1.6 below the lid; handle 1.8, its top on the keyline; slots 1.8 × 7.2, r 0.9, cut |
