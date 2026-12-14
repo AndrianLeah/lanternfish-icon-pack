@@ -1,0 +1,72 @@
+package io.github.andrianleah.lanternfish.iconpack.ui
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import io.nayuki.qrcodegen.QrSegment
+import kotlin.math.floor
+import kotlin.math.max
+import io.nayuki.qrcodegen.QrCode as QrEncoder
+
+/** The light margin around a code, in modules, as the QR standard asks. */
+private const val QUIET_ZONE = 4
+
+/**
+ * [text] as a QR code at error correction level M, its quiet zone included: one array per row, true for a dark
+ * module. Throws an [IllegalArgumentException] when the text is too long for the largest code.
+ */
+fun qrMatrix(text: String): List<BooleanArray> {
+    // Exactly M: left to itself, the encoder raises the level whenever the code's size allows it.
+    val code = QrEncoder.encodeSegments(
+        QrSegment.makeSegments(text),
+        QrEncoder.Ecc.MEDIUM,
+        QrEncoder.MIN_VERSION,
+        QrEncoder.MAX_VERSION,
+        -1,
+        false,
+    )
+    val size = code.size + 2 * QUIET_ZONE
+    // Out of the code's bounds, getModule answers light: the quiet zone.
+    return List(size) { y -> BooleanArray(size) { x -> code.getModule(x - QUIET_ZONE, y - QUIET_ZONE) } }
+}
+
+/**
+ * The mockup's QR card: [matrix], quiet zone included, centred on a light card with rounded corners, its modules
+ * black. Every module is the same whole number of pixels, as large as the card allows: readers lose their way in a
+ * code whose modules alternate between two widths.
+ */
+@Composable
+internal fun QrCode(matrix: List<BooleanArray>, description: String, modifier: Modifier = Modifier) {
+    Canvas(
+        modifier
+            .clip(RoundedCornerShape(24.dp))
+            .background(PackColors.ContentPrimary)
+            .semantics { contentDescription = description },
+    ) {
+        val count = matrix.size
+        val module = max(1f, floor(size.minDimension / count))
+        val origin = floor((size.minDimension - module * count) / 2)
+        matrix.forEachIndexed { y, row ->
+            // One rectangle per run of dark modules on the row.
+            var x = 0
+            while (x < count) {
+                if (!row[x]) {
+                    x++
+                    continue
+                }
+                val start = x
+                while (x < count && row[x]) x++
+                drawRect(Color.Black, Offset(origin + start * module, origin + y * module), Size((x - start) * module, module))
+            }
+        }
+    }
+}

@@ -1,0 +1,23 @@
+# The pack's screen opens this form already filled in: its QR code links to
+# issues/new?template=icon-request.yml&title=…&apps=…, and GitHub fills each field from the parameter named after its id.
+# Keep the ids and the title prefix in step with app/src/main/kotlin/…/data/IconRequest.kt.
+name: Icon request
+description: Ask for icons for apps the pack has none for yet.
+title: "Icon: "
+labels: ["icon request"]
+body:
+  - type: textarea
+    id: apps
+    attributes:
+      label: Apps
+      description: One line per app, its name and then the package and activity a launcher opens. The pack's To draw screen fills this in.
+      placeholder: Kodi — org.xbmc.kodi/org.xbmc.kodi.Splash
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Notes
+      description: Anything else that helps, such as where to find the app's logo.
+    validations:
+      required: false

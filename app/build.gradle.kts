@@ -44,12 +44,17 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.coroutines.android)
+    // The QR code of an icon request: Nayuki's QR Code generator, MIT.
+    implementation(libs.qrcodegen)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
+    // Tests only: ZXing reads the QR codes back (Apache-2.0), SnakeYAML reads the issue form (Apache-2.0).
+    testImplementation(libs.zxing.core)
+    testImplementation(libs.snakeyaml)
     // Declares the empty activity the screen tests host their content in.
     debugImplementation(libs.compose.ui.test.manifest)
 }

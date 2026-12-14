@@ -29,9 +29,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -64,6 +66,10 @@ enum class PackSection { ICONS, TO_DRAW, UPDATES, INFO }
 internal object PackTags {
     const val SCREEN_TITLE = "pack.screenTitle"
     const val TITLE = "pack.title"
+    const val REQUEST = "pack.request"
+    const val REQUEST_SHEET = "pack.requestSheet"
+    const val QR = "pack.qr"
+    const val CLOSE = "pack.close"
     fun section(section: PackSection) = "pack.section.${section.name}"
 
     /** An Icons tile, by its icon's stem. */
@@ -83,7 +89,7 @@ private val SidebarSections = listOf(
 )
 
 /** Focus moves made with the D-pad, as opposed to programmatic requests. */
-private val DpadDirections = setOf(
+internal val DpadDirections = setOf(
     FocusDirection.Up,
     FocusDirection.Down,
     FocusDirection.Left,
@@ -101,21 +107,35 @@ private class SidebarFocus {
     var section: PackSection? = null
 }
 
+/** What a section's panel may ask of the screen around it. */
+class PanelScope internal constructor(private val toSidebar: () -> Unit) {
+    /** Moves focus to the open section's sidebar item: for a panel whose focused item left, with none to replace it. */
+    fun focusSidebar() = toSidebar()
+}
+
 /**
  * The pack's screen, laid out and driven like Lanternfish's settings: the title, the sections on the left, the
  * open one's panel on the right. It opens on [section]'s sidebar item, and moving focus there switches the section;
  * → enters the panel at its first item and ← comes back to the open section. Back from the panel returns to the
  * sidebar, and from the sidebar it goes on to the activity, which closes the pack.
  *
- * [content] draws the panel of the section it is given, usually with [PackPanel].
+ * [content] draws the panel of the section it is given, usually with [PackPanel]. [overlay] draws over the whole
+ * screen, such as a sheet; Back reaches the activity's handlers from there too, the newest first.
  */
 @Composable
-fun PackScreen(section: PackSection, onSection: (PackSection) -> Unit, content: @Composable (PackSection) -> Unit) {
+fun PackScreen(
+    section: PackSection,
+    onSection: (PackSection) -> Unit,
+    overlay: @Composable () -> Unit = {},
+    content: @Composable PanelScope.(PackSection) -> Unit,
+) {
     val sidebar = remember { PackSection.entries.associateWith { FocusRequester() } }
     val panel = remember { FocusRequester() }
     var inPanel by remember { mutableStateOf(false) }
     val sidebarFocus = remember { SidebarFocus() }
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    val currentSection by rememberUpdatedState(section)
+    val panelScope = remember { PanelScope { sidebar.getValue(currentSection).requestFocus() } }
 
     // On opening, and when the section comes from outside; moving focus in the sidebar is already there.
     LaunchedEffect(section) {
@@ -193,8 +213,10 @@ fun PackScreen(section: PackSection, onSection: (PackSection) -> Unit, content: 
                 // Requesting the group itself enters it at its top-left item: a grid's first tile, a list's first row.
                 .screenGroup(enter = { panel.requestFocus() }, exitsTo = FocusDirection.Left),
         ) {
-            content(section)
+            panelScope.content(section)
         }
+
+        overlay()
     }
 }
 
@@ -259,7 +281,7 @@ private fun SidebarItem(
 
 /**
  * The tv-material Surface with Lanternfish's rules: no scale, border or glow on focus, and one fill and content
- * colour per state that the caller works out from its own focus state.
+ * colour per state that the caller works out from its own focus state, disabled or not.
  */
 @Composable
 internal fun FlatSurface(
@@ -269,6 +291,7 @@ internal fun FlatSurface(
     content: Color,
     interactionSource: MutableInteractionSource,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     body: @Composable BoxScope.() -> Unit,
 ) {
     val fill by animateColorAsState(container, tween(COLOR_FADE_MS), label = "fill")
@@ -276,6 +299,8 @@ internal fun FlatSurface(
     Surface(
         onClick = onClick,
         modifier = modifier,
+        // Disabled, it can still take focus, as on any TV, but OK does nothing.
+        enabled = enabled,
         shape = ClickableSurfaceDefaults.shape(shape, shape, shape, shape, shape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = fill,
@@ -284,11 +309,57 @@ internal fun FlatSurface(
             focusedContentColor = ink,
             pressedContainerColor = fill,
             pressedContentColor = ink,
+            disabledContainerColor = fill,
+            disabledContentColor = ink,
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-        border = ClickableSurfaceDefaults.border(border = Border.None, focusedBorder = Border.None, pressedBorder = Border.None),
+        border = ClickableSurfaceDefaults.border(
+            border = Border.None,
+            focusedBorder = Border.None,
+            pressedBorder = Border.None,
+            disabledBorder = Border.None,
+            focusedDisabledBorder = Border.None,
+        ),
         glow = ClickableSurfaceDefaults.glow(Glow.None, Glow.None, Glow.None),
         interactionSource = interactionSource,
         content = body,
     )
+}
+
+/** How much of a disabled button shows. */
+private const val DISABLED_ALPHA = 0.4f
+
+/**
+ * The mockup's Button: a pill with a label, grey at rest and light when focused or [highlighted], as the button
+ * whose sheet is open. Disabled, it fades but can still take focus.
+ */
+@Composable
+internal fun PillButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    highlighted: Boolean = false,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    val lit = focused || highlighted
+    val ink = stateOnMenu(lit)
+    FlatSurface(
+        onClick = onClick,
+        shape = RoundedCornerShape(34.dp),
+        container = if (lit) PackColors.FocusSurface else PackColors.SurfaceShape,
+        content = ink,
+        interactionSource = interaction,
+        enabled = enabled,
+        modifier = modifier.height(68.dp).alpha(if (enabled) 1f else DISABLED_ALPHA),
+    ) {
+        Text(
+            label,
+            style = PackType.Toolbar,
+            color = ink,
+            maxLines = 1,
+            modifier = Modifier.align(Alignment.Center).padding(horizontal = 36.dp),
+        )
+    }
 }

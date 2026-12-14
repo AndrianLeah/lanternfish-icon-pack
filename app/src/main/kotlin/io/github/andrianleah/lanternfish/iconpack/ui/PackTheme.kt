@@ -28,6 +28,7 @@ import kotlin.math.min
 internal object PackColors {
     val Background = Color(0xFF000000)
     val SurfaceContainer = Color(0xFF121214)
+    val SurfaceContainerHigh = Color(0xFF141416)
     val SurfaceShape = Color(0xFF26262A)
     val ContentPrimary = Color(0xFFEDEDF0)
     val ContentSecondary = Color(0xFF8E8E96)
@@ -52,7 +53,10 @@ internal fun stateOnMenu(focused: Boolean) = pick(focused, PackColors.ContentPri
 
 /** Lanternfish's type: Bricolage Grotesque for titles, Rethink Sans for the rest. Fonts under the OFL. */
 internal object PackType {
-    private val RethinkSans = FontFamily(Font(R.font.rethink_sans_medium, FontWeight.Medium))
+    private val RethinkSans = FontFamily(
+        Font(R.font.rethink_sans_medium, FontWeight.Medium),
+        Font(R.font.rethink_sans_semibold, FontWeight.SemiBold),
+    )
 
     /** One variable font; each style gets its own family so weight and optical size are fixed. */
     private fun bricolage(weight: Int, size: Float) = FontFamily(
@@ -86,6 +90,7 @@ internal object PackType {
     val SectionTitle = display(700, 44f, TextUnit.Unspecified, -1f)
     val Secondary = text(FontWeight.Medium, 24f)
     val Menu = text(FontWeight.Medium, 26f)
+    val Toolbar = text(FontWeight.SemiBold, 23f)
     val Tile = text(FontWeight.Medium, 22f)
 }
 

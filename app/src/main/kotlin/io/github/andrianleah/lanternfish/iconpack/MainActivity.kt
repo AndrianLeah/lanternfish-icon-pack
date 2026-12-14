@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +27,7 @@ import io.github.andrianleah.lanternfish.iconpack.data.missingApps
 import io.github.andrianleah.lanternfish.iconpack.ui.PackScreen
 import io.github.andrianleah.lanternfish.iconpack.ui.PackSection
 import io.github.andrianleah.lanternfish.iconpack.ui.PackTheme
+import io.github.andrianleah.lanternfish.iconpack.ui.RequestSheet
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionIcons
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionInfo
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionToDraw
@@ -42,21 +45,42 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** The screen with each section's panel; it opens on Icons. */
+/**
+ * The screen with each section's panel; it opens on Icons. [installedApps] reads the apps the TV can launch, the
+ * system's own list unless a test says otherwise.
+ */
 @Composable
-internal fun PackApp(version: String) {
+internal fun PackApp(version: String, installedApps: (PackageManager) -> List<LaunchableApp> = InstalledApps::query) {
     var section by rememberSaveable { mutableStateOf(PackSection.ICONS) }
     val context = LocalContext.current
     val index = remember(context) { PackIndex.read(context) }
-    val missing = rememberMissingApps(index)
+    val missing = rememberMissingApps(index, installedApps)
     val checked = rememberCheckedApps()
     LaunchedEffect(missing) {
         if (missing != null) checked.keepOnly(missing.mapTo(HashSet()) { it.packageName })
     }
-    PackScreen(section, onSection = { section = it }) { shown ->
+    // What a request names: the checked apps, in the list's order. The sheet closes when none is left.
+    val chosen = missing.orEmpty().filter { it.packageName in checked.checked }
+    var requesting by remember { mutableStateOf(false) }
+    val sheetOpen = requesting && chosen.isNotEmpty()
+    LaunchedEffect(sheetOpen) { if (!sheetOpen) requesting = false }
+
+    PackScreen(
+        section,
+        onSection = { section = it },
+        overlay = { if (sheetOpen) RequestSheet(chosen, onClose = { requesting = false }) },
+    ) { shown ->
         when (shown) {
             PackSection.ICONS -> SectionIcons(index.icons)
-            PackSection.TO_DRAW -> SectionToDraw(missing, checked.checked, checked::toggle)
+            PackSection.TO_DRAW -> SectionToDraw(
+                apps = missing,
+                checked = checked.checked,
+                onToggle = checked::toggle,
+                refused = checked.refused,
+                requesting = sheetOpen,
+                onRequest = { requesting = chosen.isNotEmpty() },
+                focusSidebar = { focusSidebar() },
+            )
             PackSection.UPDATES -> SectionUpdates(version)
             PackSection.INFO -> SectionInfo(version)
         }
@@ -65,21 +89,28 @@ internal fun PackApp(version: String) {
 
 /**
  * The installed apps still to draw, read off the main thread each time the pack comes to the front, so an app
- * installed meanwhile shows up; null until the first reading ends.
+ * installed meanwhile shows up; null until the first reading ends. A reading that fails, as when the system's package
+ * service dies, keeps the last list.
  */
 @Composable
-private fun rememberMissingApps(index: PackIndex): List<LaunchableApp>? {
+private fun rememberMissingApps(index: PackIndex, installedApps: (PackageManager) -> List<LaunchableApp>): List<LaunchableApp>? {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val read by rememberUpdatedState(installedApps)
     val apps by produceState<List<LaunchableApp>?>(null, context, lifecycle, index) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            value = withContext(Dispatchers.IO) {
-                missingApps(InstalledApps.query(context.packageManager), index.covered, context.packageName)
+            val missing = withContext(Dispatchers.IO) {
+                runCatching { missingApps(read(context.packageManager), index.covered, context.packageName) }
+                    .onFailure { Log.w(TAG, "Couldn't read the installed apps", it) }
+                    .getOrNull()
             }
+            if (missing != null) value = missing
         }
     }
     return apps
 }
+
+private const val TAG = "LanternfishIconPack"
 
 /** The installed pack's `versionName`, as About and Updates show it. */
 internal fun Context.installedVersion(): String {

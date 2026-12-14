@@ -123,20 +123,40 @@ class PackContentsTest {
         assertTrue("QUERY_ALL_PACKAGES requested", "android.permission.QUERY_ALL_PACKAGES" !in permissions)
     }
 
-    /** English is the default and Italian the translation: the same strings, nothing missing on either side. */
+    /**
+     * English is the default and Italian the translation: the same strings and plurals, nothing missing on either
+     * side. A plural's quantities follow each language's own rules, so only `one` and `other` are required of both.
+     */
     @Test
     fun everyStringHasAnItalianTranslation() {
+        fun resources(folder: String) = parse(File(main, "res/$folder/strings.xml")).documentElement
         fun strings(folder: String): Map<String, String> =
-            parse(File(main, "res/$folder/strings.xml")).documentElement.children("string")
-                .associate { it.getAttribute("name") to it.textContent }
+            resources(folder).children("string").associate { it.getAttribute("name") to it.textContent }
+        fun plurals(folder: String): Map<String, Map<String, String>> =
+            resources(folder).children("plurals").associate { plural ->
+                plural.getAttribute("name") to plural.children("item").associate { it.getAttribute("quantity") to it.textContent }
+            }
+        val placeholders = { text: String -> Regex("%\\d+\\$[a-z]").findAll(text).map { it.value }.toSortedSet() }
+
         val english = strings("values")
         val italian = strings("values-it")
         assertTrue("values/strings.xml has no strings", english.isNotEmpty())
         assertEquals(english.keys, italian.keys)
-        val placeholders = { text: String -> Regex("%\\d+\\$[a-z]").findAll(text).map { it.value }.toSortedSet() }
         for ((name, text) in italian) {
             assertTrue("$name is empty in Italian", text.isNotBlank())
             assertEquals("$name placeholders", placeholders(english.getValue(name)), placeholders(text))
+        }
+
+        val englishPlurals = plurals("values")
+        val italianPlurals = plurals("values-it")
+        assertEquals(englishPlurals.keys, italianPlurals.keys)
+        for ((name, items) in englishPlurals + italianPlurals.mapKeys { "it:${it.key}" }) {
+            assertTrue("$name lacks one or other", items.keys.containsAll(setOf("one", "other")))
+            val other = englishPlurals.getValue(name.removePrefix("it:")).getValue("other")
+            for ((quantity, text) in items) {
+                assertTrue("$name $quantity is empty", text.isNotBlank())
+                assertEquals("$name $quantity placeholders", placeholders(other), placeholders(text))
+            }
         }
     }
 

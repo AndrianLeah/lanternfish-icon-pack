@@ -15,6 +15,16 @@
     <!-- To draw -->
     <string name="to_draw_description">Choose the apps and scan the code with your phone: the request opens on GitHub.</string>
     <string name="to_draw_empty">All your apps have an icon.</string>
+    <string name="request">Request</string>
+    <string name="request_cap">At most %1$d apps per request</string>
+    <plurals name="request_title">
+        <item quantity="one">Request %1$d icon</item>
+        <item quantity="other">Request %1$d icons</item>
+    </plurals>
+    <string name="request_scan">Scan with your phone: GitHub opens the request already filled in. You need a GitHub account.</string>
+    <string name="request_qr">QR code of the request on GitHub</string>
+    <string name="request_close">Close</string>
+    <string name="request_too_long">This request is too long for one code: choose fewer apps.</string>
 
     <!-- Updates -->
     <string name="updates_description">New versions come from the releases on GitHub.</string>

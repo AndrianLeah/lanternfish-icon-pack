@@ -15,6 +15,18 @@
     <!-- To draw -->
     <string name="to_draw_description">Scegli le app e inquadra il codice con il telefono: si apre la richiesta su GitHub.</string>
     <string name="to_draw_empty">Tutte le tue app hanno un’icona.</string>
+    <string name="request">Richiedi</string>
+    <string name="request_cap">Al massimo %1$d app per richiesta</string>
+    <!-- Italian also has a "many" form, used for millions; its wording is the same as "other". -->
+    <plurals name="request_title">
+        <item quantity="one">Richiedi %1$d icona</item>
+        <item quantity="many">Richiedi %1$d icone</item>
+        <item quantity="other">Richiedi %1$d icone</item>
+    </plurals>
+    <string name="request_scan">Inquadra con il telefono: GitHub apre la richiesta già compilata. Serve un account GitHub.</string>
+    <string name="request_qr">Codice QR della richiesta su GitHub</string>
+    <string name="request_close">Chiudi</string>
+    <string name="request_too_long">La richiesta è troppo lunga per un solo codice: scegli meno app.</string>
 
     <!-- Updates -->
     <string name="updates_description">Le nuove versioni arrivano dalle release su GitHub.</string>
