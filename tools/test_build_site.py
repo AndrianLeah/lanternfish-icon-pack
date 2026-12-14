@@ -132,6 +132,9 @@ class Build(unittest.TestCase):
         js = next(self.out.glob("app.*.js")).read_text(encoding="utf-8")
         self.assertIn("&title=${encodeURIComponent(`Icon: ${raw}`)}&apps=", js)
 
+    def test_download_button_gets_the_latest_apk(self):
+        self.assertIn('href="https://github.com/AndrianLeah/lanternfish-icon-pack/releases/latest/download/lanternfish-icon-pack.apk"', self.html)
+
     def test_mosaic_uses_pack_icons(self):
         names = {i["icon"] for i in self.icons}
         self.assertEqual(9, len(build_site.MOSAIC))

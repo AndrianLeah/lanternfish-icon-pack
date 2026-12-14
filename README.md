@@ -23,7 +23,7 @@
 
 Open the pack on the TV, go to **To draw**, check up to 10 apps and press **Request**: a QR code opens the request on your phone, already filled in. No phone at hand? [Open the form](https://github.com/AndrianLeah/lanternfish-icon-pack/issues/new?template=icon-request.yml) and add the app's name and package.
 
-The pack never goes online: it has no internet permission and sees your apps only through their launcher entries.
+The pack goes online only to check GitHub for a new version and to download it; it sees your apps only through their launcher entries.
 
 ## About
 
