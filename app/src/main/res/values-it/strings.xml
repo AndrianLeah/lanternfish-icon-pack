@@ -31,6 +31,20 @@
     <!-- Updates -->
     <string name="updates_description">Le nuove versioni arrivano dalle release su GitHub.</string>
     <string name="updates_installed">Versione installata %1$s</string>
+    <string name="updates_up_to_date">Aggiornato</string>
+    <string name="updates_checking">Controllo su GitHub…</string>
+    <string name="updates_check_failed">GitHub non risponde</string>
+    <string name="updates_available">%1$s disponibile</string>
+    <string name="updates_downloading">Download di %1$s · %2$s di %3$s</string>
+    <string name="updates_download_failed">Il download non è terminato</string>
+    <string name="updates_allow">Consenti al pacchetto di installare app</string>
+    <string name="updates_allow_hint">Android lo chiede una volta. L’aggiornamento parte quando torni qui.</string>
+    <string name="updates_installing">Installazione di %1$s</string>
+    <string name="updates_install_failed">L’aggiornamento non è stato installato</string>
+    <string name="updates_check">Controlla aggiornamenti</string>
+    <string name="updates_try_again">Riprova</string>
+    <string name="updates_install">Installa</string>
+    <string name="updates_allow_button">Consenti</string>
 
     <!-- About -->
     <string name="info_description">Il pacchetto, la licenza e il codice.</string>

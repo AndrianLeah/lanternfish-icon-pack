@@ -29,6 +29,20 @@
     <!-- Updates -->
     <string name="updates_description">New versions come from the releases on GitHub.</string>
     <string name="updates_installed">Installed version %1$s</string>
+    <string name="updates_up_to_date">Up to date</string>
+    <string name="updates_checking">Checking GitHub…</string>
+    <string name="updates_check_failed">Couldn’t reach GitHub</string>
+    <string name="updates_available">%1$s available</string>
+    <string name="updates_downloading">Downloading %1$s · %2$s of %3$s</string>
+    <string name="updates_download_failed">The download didn’t finish</string>
+    <string name="updates_allow">Allow the pack to install apps</string>
+    <string name="updates_allow_hint">Android asks once. The update starts when you come back.</string>
+    <string name="updates_installing">Installing %1$s</string>
+    <string name="updates_install_failed">The update didn’t install</string>
+    <string name="updates_check">Check for updates</string>
+    <string name="updates_try_again">Try again</string>
+    <string name="updates_install">Install</string>
+    <string name="updates_allow_button">Allow</string>
 
     <!-- About -->
     <string name="info_description">The pack, its licence and its source.</string>

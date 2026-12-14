@@ -20,9 +20,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,7 +72,13 @@ internal object PackTags {
     const val REQUEST_SHEET = "pack.requestSheet"
     const val QR = "pack.qr"
     const val CLOSE = "pack.close"
+    const val CHECK = "pack.updates.check"
+    const val UPDATE_ACTION = "pack.updates.action"
+    const val PROGRESS = "pack.updates.progress"
     fun section(section: PackSection) = "pack.section.${section.name}"
+
+    /** The dot after a sidebar item's label, as on Updates when a newer version is out. */
+    fun badge(section: PackSection) = "pack.badge.${section.name}"
 
     /** An Icons tile, by its icon's stem. */
     fun icon(stem: String) = "pack.icon.$stem"
@@ -120,13 +128,15 @@ class PanelScope internal constructor(private val toSidebar: () -> Unit) {
  * sidebar, and from the sidebar it goes on to the activity, which closes the pack.
  *
  * [content] draws the panel of the section it is given, usually with [PackPanel]. [overlay] draws over the whole
- * screen, such as a sheet; Back reaches the activity's handlers from there too, the newest first.
+ * screen, such as a sheet; Back reaches the activity's handlers from there too, the newest first. The sections in
+ * [badges] show a dot after their label.
  */
 @Composable
 fun PackScreen(
     section: PackSection,
     onSection: (PackSection) -> Unit,
     overlay: @Composable () -> Unit = {},
+    badges: Set<PackSection> = emptySet(),
     content: @Composable PanelScope.(PackSection) -> Unit,
 ) {
     val sidebar = remember { PackSection.entries.associateWith { FocusRequester() } }
@@ -188,6 +198,8 @@ fun PackScreen(
                     icon = ImageVector.vectorResource(entry.icon),
                     label = stringResource(entry.label),
                     selected = entry.section == section,
+                    badge = entry.section in badges,
+                    section = entry.section,
                     onClick = { panel.requestFocus() },
                     modifier = Modifier
                         .focusRequester(sidebar.getValue(entry.section))
@@ -249,6 +261,8 @@ private fun SidebarItem(
     icon: ImageVector,
     label: String,
     selected: Boolean,
+    badge: Boolean,
+    section: PackSection,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -275,6 +289,16 @@ private fun SidebarItem(
         ) {
             Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(32.dp))
             Text(label, style = PackType.Menu, color = ink, maxLines = 1)
+            if (badge) {
+                // 12 after the label: the row's 18 spacing, less 6.
+                Box(
+                    Modifier
+                        .offset(x = (-6).dp)
+                        .size(10.dp)
+                        .background(ink, CircleShape)
+                        .testTag(PackTags.badge(section)),
+                )
+            }
         }
     }
 }
@@ -327,7 +351,7 @@ internal fun FlatSurface(
 }
 
 /** How much of a disabled button shows. */
-private const val DISABLED_ALPHA = 0.4f
+internal const val DISABLED_ALPHA = 0.4f
 
 /**
  * The mockup's Button: a pill with a label, grey at rest and light when focused or [highlighted], as the button

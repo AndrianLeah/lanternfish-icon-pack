@@ -9,6 +9,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -18,6 +19,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.andrianleah.lanternfish.iconpack.data.InstalledApps
@@ -33,6 +36,13 @@ import io.github.andrianleah.lanternfish.iconpack.ui.SectionInfo
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionToDraw
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionUpdates
 import io.github.andrianleah.lanternfish.iconpack.ui.rememberCheckedApps
+import io.github.andrianleah.lanternfish.iconpack.update.ApkDownloader
+import io.github.andrianleah.lanternfish.iconpack.update.GitHubReleases
+import io.github.andrianleah.lanternfish.iconpack.update.UpdateInstaller
+import io.github.andrianleah.lanternfish.iconpack.update.UpdateState
+import io.github.andrianleah.lanternfish.iconpack.update.Updater
+import io.github.andrianleah.lanternfish.iconpack.update.Version
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -41,16 +51,30 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val version = installedVersion()
-        setContent { PackTheme { PackApp(version) } }
+        // Once per opening: the pack runs nothing in the background.
+        val updater = Updater(
+            GitHubReleases("LanternfishIconPack/$version"),
+            Version.parse(version) ?: Version(0, 0, 0),
+            ApkDownloader(File(cacheDir, "updates")),
+            UpdateInstaller(this),
+            lifecycleScope,
+        )
+        updater.check()
+        setContent { PackTheme { PackApp(version, updater) } }
     }
 }
 
 /**
- * The screen with each section's panel; it opens on Icons. [installedApps] reads the apps the TV can launch, the
- * system's own list unless a test says otherwise.
+ * The screen with each section's panel; it opens on Icons. [updater] drives Updates (none in tests that don't need it:
+ * the section then shows the version only). [installedApps] reads the apps the TV can launch, the system's own list
+ * unless a test says otherwise.
  */
 @Composable
-internal fun PackApp(version: String, installedApps: (PackageManager) -> List<LaunchableApp> = InstalledApps::query) {
+internal fun PackApp(
+    version: String,
+    updater: Updater? = null,
+    installedApps: (PackageManager) -> List<LaunchableApp> = InstalledApps::query,
+) {
     var section by rememberSaveable { mutableStateOf(PackSection.ICONS) }
     val context = LocalContext.current
     val index = remember(context) { PackIndex.read(context) }
@@ -64,11 +88,18 @@ internal fun PackApp(version: String, installedApps: (PackageManager) -> List<La
     var requesting by remember { mutableStateOf(false) }
     val sheetOpen = requesting && chosen.isNotEmpty()
     LaunchedEffect(sheetOpen) { if (!sheetOpen) requesting = false }
+    val update = updater?.state?.collectAsState()?.value ?: UpdateState.NotChecked
+    // Back from Android's "Install unknown apps": allowed now, the download starts by itself.
+    LifecycleResumeEffect(updater) {
+        updater?.permissionMayHaveChanged()
+        onPauseOrDispose {}
+    }
 
     PackScreen(
         section,
         onSection = { section = it },
         overlay = { if (sheetOpen) RequestSheet(chosen, onClose = { requesting = false }) },
+        badges = if (update.hasRelease()) setOf(PackSection.UPDATES) else emptySet(),
     ) { shown ->
         when (shown) {
             PackSection.ICONS -> SectionIcons(index.icons)
@@ -81,7 +112,17 @@ internal fun PackApp(version: String, installedApps: (PackageManager) -> List<La
                 onRequest = { requesting = chosen.isNotEmpty() },
                 focusSidebar = { focusSidebar() },
             )
-            PackSection.UPDATES -> SectionUpdates(version)
+            PackSection.UPDATES -> SectionUpdates(
+                version,
+                update,
+                onCheck = { updater?.check() },
+                onInstall = { updater?.install() },
+                onAllow = {
+                    updater?.permissionSettings()?.let { settings ->
+                        runCatching { context.startActivity(settings) }.onFailure { Log.w(TAG, "Couldn't open the install setting", it) }
+                    }
+                },
+            )
             PackSection.INFO -> SectionInfo(version)
         }
     }
@@ -111,6 +152,13 @@ private fun rememberMissingApps(index: PackIndex, installedApps: (PackageManager
 }
 
 private const val TAG = "LanternfishIconPack"
+
+/** A newer version is out and not installed yet: Updates shows its dot. */
+private fun UpdateState.hasRelease(): Boolean = when (this) {
+    is UpdateState.Available, is UpdateState.Downloading, is UpdateState.DownloadFailed,
+    is UpdateState.NeedsPermission, is UpdateState.Installing, is UpdateState.InstallFailed -> true
+    else -> false
+}
 
 /** The installed pack's `versionName`, as About and Updates show it. */
 internal fun Context.installedVersion(): String {

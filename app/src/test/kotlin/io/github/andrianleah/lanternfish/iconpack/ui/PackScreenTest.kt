@@ -214,4 +214,12 @@ class PackScreenTest {
         title("Informazioni")
         row("Licenza", "GPL-3.0")
     }
+
+    @Test
+    fun availableUpdatePutsADotOnUpdates() {
+        rule.setContent { PackTheme { PackScreen(PackSection.ICONS, onSection = {}, badges = setOf(PackSection.UPDATES)) {} } }
+        rule.waitForIdle()
+        rule.onNodeWithTag(PackTags.badge(PackSection.UPDATES), useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithTag(PackTags.badge(PackSection.ICONS), useUnmergedTree = true).assertDoesNotExist()
+    }
 }
