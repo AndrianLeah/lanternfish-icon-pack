@@ -339,7 +339,7 @@ private fun AppIcon(app: LaunchableApp, icons: AppIcons, focused: Boolean) {
 
 /** As Lanternfish's monogram: the first letter or digit, upper case. */
 private fun initial(label: String): String =
-    label.firstOrNull { it.isLetterOrDigit() }?.toString()?.uppercase(Locale.ITALIAN) ?: "?"
+    label.firstOrNull { it.isLetterOrDigit() }?.toString()?.uppercase(Locale.getDefault()) ?: "?"
 
 /** The mockup's check box: a rounded square outline, filled and ticked when checked, in the row's colours. */
 @Composable

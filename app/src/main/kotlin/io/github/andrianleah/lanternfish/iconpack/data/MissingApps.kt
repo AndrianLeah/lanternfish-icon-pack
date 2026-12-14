@@ -14,5 +14,5 @@ fun missingApps(installed: List<LaunchableApp>, covered: Set<String>, ownPackage
         .filter { it.packageName != ownPackage && it.packageName !in covered }
         .sortedWith(compareBy(nameOrder()) { it.label })
 
-/** Lanternfish's order for names: Italian, with case and accents left out. */
-internal fun nameOrder(): Collator = Collator.getInstance(Locale.ITALIAN).apply { strength = Collator.PRIMARY }
+/** The order for names in the device's language, with case and accents left out. */
+internal fun nameOrder(): Collator = Collator.getInstance(Locale.getDefault()).apply { strength = Collator.PRIMARY }
