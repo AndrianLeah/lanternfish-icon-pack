@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <item component="ComponentInfo{app.smarttube.fdroid/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{ar.tvplayer.tv/ar.tvplayer.tv.ui.MainActivity}" drawable="tivimate"/>
     <item component="ComponentInfo{ch.protonvpn.android/ch.protonvpn.android.RoutingActivity}" drawable="protonvpn"/>
     <item component="ComponentInfo{ch.protonvpn.android/com.protonvpn.android.ui.onboarding.SplashActivity}" drawable="protonvpn"/>
@@ -40,6 +41,7 @@
     <item component="ComponentInfo{com.ionitech.airscreen/}" drawable="airscreen"/>
     <item component="ComponentInfo{com.limelight/com.limelight.PcView}" drawable="moonlight"/>
     <item component="ComponentInfo{com.limelight.noir/com.limelight.PcView}" drawable="artemis"/>
+    <item component="ComponentInfo{com.liskovsoft.smarttubetv.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{com.lonelycatgames.Xplore/com.lonelycatgames.Xplore.Browser}" drawable="xplore"/>
     <item component="ComponentInfo{com.mubi/com.mubi.ui.MainActivity}" drawable="mubi"/>
     <item component="ComponentInfo{com.netflix.ninja/com.netflix.ninja.MainActivity}" drawable="netflix"/>
@@ -66,6 +68,7 @@
     <item component="ComponentInfo{com.surfshark.vpnclient.android/com.surfshark.vpnclient.android.StartActivity}" drawable="surfshark"/>
     <item component="ComponentInfo{com.tailscale.ipn/com.tailscale.ipn.IPNActivity}" drawable="tailscale"/>
     <item component="ComponentInfo{com.tailscale.ipn/com.tailscale.ipn.MainActivity}" drawable="tailscale"/>
+    <item component="ComponentInfo{com.teamsmart.videomanager.tv/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{com.teamviewer.quicksupport.market/com.teamviewer.quicksupport.ui.QSActivity}" drawable="teamviewer_qs"/>
     <item component="ComponentInfo{com.ted.android.tv/}" drawable="ted"/>
     <item component="ComponentInfo{com.tubitv/com.tubitv.activities.MainActivity}" drawable="tubi"/>
@@ -73,6 +76,7 @@
     <item component="ComponentInfo{com.valvesoftware.steamlink/com.valvesoftware.steamlink.SteamShellActivity}" drawable="steam_link"/>
     <item component="ComponentInfo{com.wbd.stream/com.wbd.stream.MainActivity}" drawable="hbo_max"/>
     <item component="ComponentInfo{com.yablio.sendfilestotv/com.yablio.sendfilestotv.ui.MainActivity}" drawable="send_files_to_tv"/>
+    <item component="ComponentInfo{deezer.android.app/deezer.android.app.DZMidlet}" drawable="deezer"/>
     <item component="ComponentInfo{deezer.android.tv/}" drawable="deezer"/>
     <item component="ComponentInfo{io.github.andrianleah.lanternfish/io.github.andrianleah.lanternfish.MainActivity}" drawable="lanternfish"/>
     <item component="ComponentInfo{io.github.andrianleah.xtratv/io.github.andrianleah.xtratv.MainActivity}" drawable="xtra_tv"/>
@@ -87,7 +91,7 @@
     <item component="ComponentInfo{it.telecomitalia.cubovision/}" drawable="timvision"/>
     <item component="ComponentInfo{org.jellyfin.androidtv/org.jellyfin.androidtv.ui.startup.StartupActivity}" drawable="jellyfin"/>
     <item component="ComponentInfo{org.smarttube.beta/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
-    <item component="ComponentInfo{org.smarttube.stable/}" drawable="smarttube"/>
+    <item component="ComponentInfo{org.smarttube.stable/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity}" drawable="smarttube"/>
     <item component="ComponentInfo{org.videolan.vlc/org.videolan.vlc.StartActivity}" drawable="vlc"/>
     <item component="ComponentInfo{org.xbmc.kodi/org.xbmc.kodi.Splash}" drawable="kodi"/>
     <item component="ComponentInfo{radiotime.player/tunein.player.pro.Splash}" drawable="tunein"/>

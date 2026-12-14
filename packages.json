@@ -81,7 +81,33 @@
     "icon": "smarttube",
     "name": "SmartTube",
     "category": "Video",
-    "components": []
+    "components": [
+      "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+    ]
+  },
+  "app.smarttube.fdroid": {
+    "icon": "smarttube",
+    "name": "SmartTube",
+    "category": "Video",
+    "components": [
+      "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+    ]
+  },
+  "com.teamsmart.videomanager.tv": {
+    "icon": "smarttube",
+    "name": "SmartTube",
+    "category": "Video",
+    "components": [
+      "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+    ]
+  },
+  "com.liskovsoft.smarttubetv.beta": {
+    "icon": "smarttube",
+    "name": "SmartTube",
+    "category": "Video",
+    "components": [
+      "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+    ]
   },
   "com.github.andreyasadchy.xtra": {
     "icon": "xtra",
@@ -226,6 +252,14 @@
     "name": "Deezer",
     "category": "Music",
     "components": []
+  },
+  "deezer.android.app": {
+    "icon": "deezer",
+    "name": "Deezer",
+    "category": "Music",
+    "components": [
+      "deezer.android.app.DZMidlet"
+    ]
   },
   "com.aspiro.tidal": {
     "icon": "tidal",
