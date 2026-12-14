@@ -11,6 +11,15 @@ The app icons of the Lanternfish Launcher as a standalone Android icon pack: fil
 - `tools/preview.py` — writes `preview.html` (git-ignored), every icon at 30, 56 and 104 px on dark tiles.
 - `.github/ISSUE_TEMPLATE/icon-request.yml` — the icon request form. The pack's To draw section shows a QR code that opens it on GitHub with the chosen apps filled in.
 
+## The screen and requests
+
+Open the pack from the TV's app row, or from Lanternfish's Settings › Icone (the "Apri" row; Lanternfish hides the pack from its own app grids). It has four sections, in English or Italian after the TV's language:
+
+- **Icons**: every icon of the pack with its name.
+- **To draw**: the installed apps that have no icon here. Check up to 10 of them and press Request: a side sheet shows a QR code. Scanning it with a phone opens a new issue on GitHub, built from the `icon-request.yml` form and already filled in with the apps (`Label — package/activity`, one per line). Sending it needs a GitHub account. The pack has no `INTERNET` permission and sees apps only through `<queries>` for launcher activities, with no `QUERY_ALL_PACKAGES`. Left out of the list: never-updated system apps, the pack itself and every package in `appfilter.xml`.
+- **Updates**: the installed version; new versions come from the releases on GitHub.
+- **About**: version, licence, credits and the repository.
+
 ## Rules
 
 [ICON-GUIDELINES.md](ICON-GUIDELINES.md) holds the construction rules every icon follows: canvas and keyline, keyline shapes, centring, strokes, corners, minimum sizes, fill, brand logos, naming, the drawing process and a review checklist. `build_drawables.py` enforces the measurable ones.
@@ -32,7 +41,14 @@ From this folder, with JDK 21, the Android SDK (`sdk.dir` in a git-ignored `loca
 ./gradlew test assembleDebug      # Linux and macOS
 ```
 
-The APK is `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the debug key; install it with `adb install -r`.
+To install the pack, build and install the release APK:
+
+```
+.\gradlew assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+The release build is shrunk with R8 (resource shrinking stays off: `appfilter.xml` names the drawables as plain strings) and signed with the debug key, so it installs over a debug build. Do not install the debug APK (`app/build/outputs/apk/debug/app-debug.apk`) on a TV: it exports an empty activity that only the screen's tests need.
 
 ## Adding an icon
 
