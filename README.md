@@ -37,14 +37,16 @@ This pack fills the gap:
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/downloader.svg"><img src="svg/downloader.svg" width="40" height="40" alt="Downloader"></picture><br><sub>Downloader</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/geforce_now.svg"><img src="svg/geforce_now.svg" width="40" height="40" alt="GeForce NOW"></picture><br><sub>GeForce NOW</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/just_player.svg"><img src="svg/just_player.svg" width="40" height="40" alt="Just Player"></picture><br><sub>Just Player</sub></td>
-    <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/lanternfish.svg"><img src="svg/lanternfish.svg" width="40" height="40" alt="Lanternfish"></picture><br><sub>Lanternfish</sub></td>
-    <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/play_store.svg"><img src="svg/play_store.svg" width="40" height="40" alt="Play Store"></picture><br><sub>Play Store</sub></td>
   </tr>
   <tr>
+    <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/lanternfish.svg"><img src="svg/lanternfish.svg" width="40" height="40" alt="Lanternfish"></picture><br><sub>Lanternfish</sub></td>
+    <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/play_store.svg"><img src="svg/play_store.svg" width="40" height="40" alt="Play Store"></picture><br><sub>Play Store</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/prime_video.svg"><img src="svg/prime_video.svg" width="40" height="40" alt="Prime Video"></picture><br><sub>Prime Video</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/smarttube.svg"><img src="svg/smarttube.svg" width="40" height="40" alt="SmartTube"></picture><br><sub>SmartTube</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/spotify.svg"><img src="svg/spotify.svg" width="40" height="40" alt="Spotify"></picture><br><sub>Spotify</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/stremio.svg"><img src="svg/stremio.svg" width="40" height="40" alt="Stremio"></picture><br><sub>Stremio</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/twitch.svg"><img src="svg/twitch.svg" width="40" height="40" alt="Twitch"></picture><br><sub>Twitch</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/vlc.svg"><img src="svg/vlc.svg" width="40" height="40" alt="VLC"></picture><br><sub>VLC</sub></td>
     <td align="center" width="96"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/xtra.svg"><img src="svg/xtra.svg" width="40" height="40" alt="Xtra"></picture><br><sub>Xtra</sub></td>

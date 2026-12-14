@@ -377,10 +377,11 @@ class BuildTest(unittest.TestCase):
         self.assertEqual("evenodd", paths[0].get("fill-rule"))
         self.assertEqual("0 0 24 24", root.get("viewBox"))
 
-    def test_readmeGridShowsEachIconByNameInRowsOfEight(self):
+    def test_readmeGridShowsEachIconByNameInRowsOfSix(self):
         names = {f"i{n:02}": f"App {n:02}" for n in range(10)}
         grid = readme_grid(names)
         self.assertEqual(2, grid.count("<tr>"))
+        self.assertEqual(6, grid.split("</tr>")[0].count("<td "))
         self.assertEqual(10, grid.count("<td "))
         self.assertIn('srcset="docs/icons/i00.svg"><img src="svg/i00.svg"', grid)
         self.assertLess(grid.index("App 00"), grid.index("App 09"))

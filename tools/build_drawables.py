@@ -286,7 +286,7 @@ def svg_white(svg_text: str) -> str:
 
 
 README_START, README_END = "<!-- icons:start -->", "<!-- icons:end -->"
-README_COLUMNS = 8
+README_COLUMNS = 6
 
 
 def readme_grid(names: dict) -> str:
