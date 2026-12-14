@@ -1,4 +1,4 @@
-// Builds the Shield launcher icon set in the open VectorCraft document: one 24 x 24 artboard per icon
+// Builds the Lanternfish icon set in the open VectorCraft document: one 24 x 24 artboard per icon
 // (6 per row, 48 pt apart), every icon a single filled black shape on a 2 px keyline (content in 2..22).
 // Strokes are drawn with round caps and joins, outlined and united, so corners and ends stay round.
 // Brand logos come from Simple Icons (CC0), system icons follow Material's shapes (Apache 2.0),

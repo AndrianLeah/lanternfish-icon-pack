@@ -1,9 +1,9 @@
 # Lanternfish Icon Pack
 
-The app icons of the Lanternfish Launcher as a standalone Android icon pack: filled, monochrome, one shape per icon on a 24 × 24 grid. In Lanternfish the glyphs are tinted; in Nova, ADW and other launchers that read Nova/ADW icon packs they show as plain white glyphs. The pack has no launcher entry of its own: it installs, and the launchers find it. The launcher's own interface icons and its app icon are not here; they live in `design/icons` in the launcher repository.
+The app icons of the Lanternfish Launcher as a standalone Android icon pack: filled, monochrome, one shape per icon on a 24 × 24 grid. In Lanternfish the glyphs are tinted; in Nova, ADW and other launchers that read Nova/ADW icon packs they show as plain white glyphs, for the apps whose launch activities are listed (see below). The pack has no launcher entry of its own: it installs, and the launchers find it. The launcher's own interface icons and its app icon are not here; they live in `design/icons` in the launcher repository.
 
 - `svg/` — one file per icon.
-- `packages.json` — which icon each app package uses, as `{"icon": name, "components": [...]}`. An app that isn't listed gets an icon from an installed icon pack, otherwise the first letter of its name in a disc.
+- `packages.json` — which icon each app package uses, as `{"icon": name, "components": [...]}`. An app that isn't listed gets no icon from this pack: Lanternfish then draws the fallback chosen in its settings (the first letter of the app's name, or the app's own icon).
 - `app/` — the Android app: manifest, `ThemeActivity`, the generated drawables and `appfilter.xml`, and a test of the pack's contents.
 - `source/icons.vectorcraft` — the drawings, one artboard per icon, named like its SVG. The same file also holds the launcher's interface icons (`ui_*`, `launcher`); the artboards of the pack are the others.
 - `source/build-icons.js` — the script that draws them (VectorCraft `script.run`).
@@ -17,14 +17,19 @@ The app icons of the Lanternfish Launcher as a standalone Android icon pack: fil
 
 ## The `components` list
 
-Each entry in `packages.json` lists the launch activities of the app. An empty list means the whole package: Lanternfish matches it by package name, while other launchers need the real launch activities, which will be added later. An empty list is written to `appfilter.xml` as `ComponentInfo{package/}`.
+Each entry in `packages.json` lists the launch activities of the app, as fully qualified class names without the `package/` prefix (`com.example.app.MainActivity`). `build_drawables.py` rejects anything else, and duplicates. Other launchers match an icon by the exact activity, so these are filled for the apps installed on the Shield. Twitch and SmartTube (stable) have an empty list: that is written to `appfilter.xml` as `ComponentInfo{package/}`, a package-level entry that only Lanternfish understands, so other launchers show no icon for them.
+
+## Marker
+
+The manifest's `<application>` carries `<meta-data android:name="io.github.andrianleah.lanternfish.ICON_GLYPHS" android:value="true"/>`. It tells Lanternfish that this pack's drawables are white glyphs it may tint, and that its own system icons (the settings app) apply alongside them. A pack without the marker is drawn as pictures, untinted. Forks and other glyph packs can set it too.
 
 ## Building
 
-From this folder, with JDK 21 and the Android SDK (`sdk.dir` in a git-ignored `local.properties`):
+From this folder, with JDK 21, the Android SDK (`sdk.dir` in a git-ignored `local.properties`) and Python 3.11 or later for the tools:
 
 ```
-.\gradlew test assembleDebug
+.\gradlew test assembleDebug     # Windows
+./gradlew test assembleDebug      # Linux and macOS
 ```
 
 The APK is `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the debug key; install it with `adb install -r`.
