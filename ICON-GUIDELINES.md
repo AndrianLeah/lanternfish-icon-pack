@@ -19,7 +19,7 @@ Shapes of different proportions get different sizes, so that they carry the same
 | Shape | Size (w × h) | Hull | In the set |
 |---|---|---|---|
 | Circle | Ø 20, on the keyline | 314 | `ui_info`, `ui_remove`, `spotify`, `xtra`, `artemis`, and `analiti` with its bars' square corner (hull 335); the `ui_settings` gear is 18.7 × 19.2 to its tooth tips |
-| Square | 18 × 18 (3–21), radius up to 3 | 316 | `lanternfish` 18; `ui_apps` 18.4; `downloader`'s D 18.3 × 17.8 |
+| Square | 18 × 18 (3–21), radius up to 3 | 316 | `ui_apps` 18.4; `downloader`'s D 18.3 × 17.8 |
 | Square, large radius | 18.5 × 18.5 when the radius is 5 or more, since the corners lose area | 321 | none yet |
 | Portrait | 20 tall; 16 wide when solid, up to 18 when the outline narrows (a cone, a triangle, a bubble with a tail) | 176–274 | `twitch` 17.1, `vlc` 17.7, `play_store` 18.0, `ui_trash` 17 × 19.3, `button_mapper` 11 (the remote), `just_player`'s triangle 15.7 |
 | Landscape | 19–20 wide, 14–17 tall | 221–314 | `ui_image` 19 × 17, `smarttube` 20 × 12.7 plus its stand (20 × 15.7), `youtube` 20 × 14.1, `geforce_now` 20 × 13.2 |
@@ -55,7 +55,7 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 
 **Outer radii**
 
-- Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2, `lanternfish` tiles 2.6 on 8.2.
+- Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2.
 - Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.1, `smarttube` 2.6 on 12.7, `button_mapper` 3.2 on 11.
 - Bars and pills up to 3 thick, and long round bodies: fully round, the radius half the thickness. `ui_trash` lid 1.2 on 2.4, `smarttube` stand 0.7 on 1.4, the bars of `ui_info` and `ui_remove` 1.25 on 2.5.
 - Polygons rounded with `rounded()`: 1.0–1.1 for a polygon 15 or more across (`ui_star` 1.1, `ui_home` and the `prime_video` triangle 1.0), 0.7–0.8 for a play triangle 5–8 tall, 0.6 for small details (the mountains of `ui_image`). A shape drawn as one outline can have its outer corners rounded afterwards with `roundCorners()`: 0.5 for `downloader`.
@@ -75,8 +75,8 @@ At 30 px one unit is 1.25 px. Anti-aliasing blurs about a pixel, and on a TV the
 
 | What | Minimum | Measured in the drawn icons |
 |---|---|---|
-| Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 `lanternfish`, 1.6 the `smarttube` stand, 1.8 `ui_move` |
-| Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 the opening under `ui_trash`'s handle, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar |
+| Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 the `smarttube` stand, 1.8 `ui_move` |
+| Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 the opening under `ui_trash`'s handle, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.6 the ring round the `lanternfish` eye, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar |
 | Line or wall | 1.4 | 1.8 `button_mapper` between its keys, 1.4 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
 | Dot | Ø 2 | Ø 2.9 `ui_info`, Ø 3.4 `ui_image` sun |
 
@@ -149,7 +149,8 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 
 | Icon | Rule | As built |
 |---|---|---|
-| `ui_apps` | Square size (§2) | 18.4 × 18.4 (hull 336); a grid of nine tiles, so its ink (224) is still below the `lanternfish` square's (237). |
+| `ui_apps` | Square size (§2) | 18.4 × 18.4 (hull 336); a grid of nine tiles, so its ink (224) is still well below a solid 18 square's. |
+| `lanternfish` | Line weights (§4) | The lure is a 2.0 line, between the table's weights: it follows Andrian's sketch of the anglerfish. |
 
 ## Appendix: as-built measurements
 
@@ -163,7 +164,7 @@ Measured on 2026-12-14 from the SVGs of the first 28 icons. The 16 logos added l
 | `downloader` | pack | 3.24–21.50 | 3.12–20.88 | 18.26 × 17.76 | +0.37, +0.00 | 272 | 1.40 | 1.50 | D 16.3 × 17.8 with its counter cut; arrowhead 10.8 wide, 0.35 above the app's; gap under it 1.5, cut; corners r 0.5 |
 | `geforce_now` | pack | 2.00–22.00 | 5.39–18.61 | 20.00 × 13.23 | +0.00, +0.00 | 221 | 0.95 | 0.86 | Simple Icons |
 | `just_player` | pack | 4.64–20.36 | 2.00–22.00 | 15.71 × 20.00 | +0.50, +0.00 | 157 | – | – | Material's play triangle, its monochrome layer, 20 tall |
-| `lanternfish` | pack | 3.00–21.00 | 3.00–21.00 | 18.00 × 18.00 | +0.00, +0.00 | 316 | – | 1.60 | three squares 8.2, r 2.6, and a circle Ø 8.2; gaps 1.6 |
+| `lanternfish` | pack | 1.89–22.02 | 1.99–21.90 | 20.12 × 19.91 | -0.04, -0.05 | 321 | 2.00 | 1.60 | anglerfish: the body one outline (belly r 8.8, head flat at 8.1, mouth's back at 15.1, jaw at slope -0.56; corners r 0.9, mouth 0.7); tail rounded 1.7 (tips 0.85); lure a 2.0 line arched r 5.1 to a light Ø 5.2; eye a 1.6 ring cut round a pupil Ø 2.2; only round ends pass the keyline, by 0.11 at most |
 | `play_store` | pack | 3.02–20.98 | 2.00–22.00 | 17.96 × 20.00 | +0.00, +0.00 | 206 | 0.24 at its tips, 1.0 elsewhere | 1.22 | Simple Icons |
 | `prime_video` | pack | 2.70–20.90 | 2.60–21.08 | 18.20 × 18.48 | -0.20, -0.16 | 222 | 2.19 | 0.52 where the arrowhead meets the smile | triangle rounded 2 (r 1); smile and arrowhead 2.2 |
 | `smarttube` | pack | 2.00–22.00 | 4.15–19.85 | 20.00 × 15.70 | +0.00, +0.00 | 293 | 1.40 | 1.60 | screen 20 × 12.7, r 2.6; S 1.6, cut; stand 12.9 × 1.4, 1.6 below |
