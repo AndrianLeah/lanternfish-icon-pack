@@ -126,7 +126,7 @@ class PackScreenTest {
         row("Lanternfish Icon Pack", "Version 1.0")
         row("Licence", "GPL-3.0")
         row("Brand icons", "Simple Icons, CC0 1.0")
-        rule.onNodeWithText("Trademarks remain their owners’.").assertIsDisplayed()
+        rule.onNodeWithText("Trademarks belong to their owners.").assertIsDisplayed()
         row("Source code and requests", "github.com/AndrianLeah/lanternfish-icon-pack")
     }
 

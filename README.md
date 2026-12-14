@@ -61,6 +61,6 @@ The release build is shrunk with R8 (resource shrinking stays off: `appfilter.xm
 
 ## Credits and licence
 
-Brand logos come from [Simple Icons](https://simpleicons.org) (CC0 1.0). The logos remain the trademarks of their owners. The licence of this pack will be chosen before the repository is published.
+Brand logos come from [Simple Icons](https://simpleicons.org) (CC0 1.0). The logos remain the trademarks of their owners. The pack is licensed under GPL-3.0; the `LICENSE` file is added when the repository is published.
 
 Other sources: system icons follow [Material Symbols](https://fonts.google.com/icons) (Apache 2.0); the others are drawn here. The screen's fonts, Bricolage Grotesque and Rethink Sans, are under the SIL Open Font License 1.1, whose text ships in the app as `assets/licenses/OFL.txt`. The QR code of an icon request is drawn with Project Nayuki's QR Code generator library (MIT), whose notice ships as `assets/licenses/qrcodegen.txt`.
