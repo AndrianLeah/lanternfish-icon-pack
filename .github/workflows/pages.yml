@@ -1,0 +1,49 @@
+# Builds the landing page (tools/build_site.py) and deploys it to GitHub Pages:
+# https://andrianleah.github.io/lanternfish-icon-pack/
+name: Landing page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "svg/**"
+      - "packages.json"
+      - "site/**"
+      - "docs/images/social-preview.webp"
+      - "tools/build_site.py"
+      - "tools/build_drawables.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Test the page builder
+        run: python -I -m unittest discover -s tools -p "test_build_site.py"
+      - name: Build the page
+        run: python -I tools/build_site.py --out _site
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

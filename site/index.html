@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfish Icon Pack: every app’s own icon, in one colour</title>
+<meta name="description" content="An icon pack for Android TV: $count apps, each drawn as its own icon in one colour, like the themed icons on a Pixel phone. Free and open source.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lanternfish Icon Pack">
+<meta property="og:description" content="Every app’s own icon, in one colour, for your Android TV.">
+<meta property="og:url" content="$site_url">
+<meta property="og:image" content="${site_url}social-preview.webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/$font" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="$css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="$js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">$sprite</svg>
+<div class="page">
+<header class="top">
+  <a class="brand" href="./"><span class="logo"><svg class="glyph" aria-hidden="true"><use href="#i-lanternfish"/></svg></span>Lanternfish Icon Pack</a>
+  <a class="btn outlined" href="$repo">GitHub</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="copy">
+      <h1>Every app’s own icon,<br>in one colour.</h1>
+      <p class="lead">The themed icons a Pixel phone shows, for the Android TV apps that never shipped one. Lanternfish Launcher tints them; Nova, ADW and other launchers that read icon packs show them in white.</p>
+      <div class="actions">
+        <a class="btn filled" href="$repo/releases"><span>Download<span class="wide"> the</span> APK</span></a>
+        <a class="btn tonal" href="$request">Request an icon</a>
+      </div>
+    </div>
+    <div class="mosaic" aria-hidden="true">$mosaic</div>
+  </section>
+  <div class="controls">
+    <div class="search">
+      <svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4C14.09 4 17 6.91 17 10.5S14.09 17 10.5 17 4 14.09 4 10.5 6.91 4 10.5 4ZM15.2 15.2 20 20"/></svg>
+      <label class="sr-only" for="q">Search icons</label>
+      <input id="q" type="search" placeholder="Search $count icons by app or package" maxlength="100" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <button class="clear" type="button" aria-label="Clear the search" hidden><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></svg></button>
+    </div>
+    <div class="chips" role="group" aria-label="Categories">$chips</div>
+  </div>
+  <div class="icons">
+$sections
+    <section class="results" aria-labelledby="h-results" hidden><h2 id="h-results">Results <span class="count"></span></h2><ul class="grid"></ul></section>
+    <section class="empty" hidden>
+      <span class="badge"><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4C14.09 4 17 6.91 17 10.5S14.09 17 10.5 17 4 14.09 4 10.5 6.91 4 10.5 4ZM15.2 15.2 20 20"/></svg></span>
+      <h2 class="empty-title"></h2>
+      <p class="empty-hint"></p>
+      <a class="btn filled request" data-base="$request" href="$request"></a>
+      <button class="btn tonal show-all" type="button">Search all icons</button>
+    </section>
+    <p class="sr-only" id="status" aria-live="polite"></p>
+  </div>
+</main>
+<footer>
+  <p>Free software under GPL-3.0. Logos remain the trademarks of their owners.</p>
+  <a href="$repo">Source on GitHub</a>
+</footer>
+</div>
+</body>
+</html>

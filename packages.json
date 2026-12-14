@@ -2,6 +2,7 @@
   "com.stremio.one": {
     "icon": "stremio",
     "name": "Stremio",
+    "category": "Video",
     "components": [
       "com.stremio.tv.MainActivity"
     ]
@@ -9,11 +10,13 @@
   "tv.twitch.android.app": {
     "icon": "twitch",
     "name": "Twitch",
+    "category": "Video",
     "components": []
   },
   "com.google.android.youtube.tv": {
     "icon": "youtube",
     "name": "YouTube",
+    "category": "Video",
     "components": [
       "com.google.android.apps.youtube.tv.activity.ShellActivity"
     ]
@@ -21,6 +24,7 @@
   "com.spotify.tv.android": {
     "icon": "spotify",
     "name": "Spotify",
+    "category": "Music",
     "components": [
       "com.spotify.tv.android.SpotifyTVActivity"
     ]
@@ -28,6 +32,7 @@
   "org.videolan.vlc": {
     "icon": "vlc",
     "name": "VLC",
+    "category": "Players and servers",
     "components": [
       "org.videolan.vlc.StartActivity"
     ]
@@ -35,6 +40,7 @@
   "com.android.vending": {
     "icon": "play_store",
     "name": "Play Store",
+    "category": "Tools",
     "components": [
       "com.google.android.finsky.tvmainactivity.TvMainActivity"
     ]
@@ -42,6 +48,7 @@
   "com.nvidia.tegrazone3": {
     "icon": "geforce_now",
     "name": "GeForce NOW",
+    "category": "Games",
     "components": [
       "com.nvidia.geforcenow.LaunchActivity"
     ]
@@ -49,6 +56,7 @@
   "com.amazon.amazonvideo.livingroom": {
     "icon": "prime_video",
     "name": "Prime Video",
+    "category": "Video",
     "components": [
       "com.amazon.ignition.IgnitionActivity"
     ]
@@ -56,6 +64,7 @@
   "com.limelight.noir": {
     "icon": "artemis",
     "name": "Artemis",
+    "category": "Games",
     "components": [
       "com.limelight.PcView"
     ]
@@ -63,6 +72,7 @@
   "org.smarttube.beta": {
     "icon": "smarttube",
     "name": "SmartTube",
+    "category": "Video",
     "components": [
       "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
     ]
@@ -70,11 +80,13 @@
   "org.smarttube.stable": {
     "icon": "smarttube",
     "name": "SmartTube",
+    "category": "Video",
     "components": []
   },
   "com.github.andreyasadchy.xtra": {
     "icon": "xtra",
     "name": "Xtra",
+    "category": "Video",
     "components": [
       "com.github.andreyasadchy.xtra.ui.main.MainActivity"
     ]
@@ -82,6 +94,7 @@
   "com.analiti.fastest.android": {
     "icon": "analiti",
     "name": "Analiti",
+    "category": "Tools",
     "components": [
       "com.analiti.fastest.android.TVActivity",
       "com.analiti.fastest.android.NonTVAnalitiActivity"
@@ -90,6 +103,7 @@
   "com.tv.remote.button.mapper.remap": {
     "icon": "button_mapper",
     "name": "Button Mapper",
+    "category": "Tools",
     "components": [
       "com.tv.remote.button.mapper.remap.LauncherActivity"
     ]
@@ -97,6 +111,7 @@
   "com.esaba.downloader": {
     "icon": "downloader",
     "name": "Downloader",
+    "category": "Tools",
     "components": [
       "com.esaba.downloader.ui.main.MainActivity"
     ]
@@ -104,6 +119,7 @@
   "com.brouken.player": {
     "icon": "just_player",
     "name": "Just Player",
+    "category": "Players and servers",
     "components": [
       "com.brouken.player.PlayerActivity"
     ]
@@ -111,6 +127,7 @@
   "io.github.andrianleah.lanternfish": {
     "icon": "lanternfish",
     "name": "Lanternfish",
+    "category": "Tools",
     "components": [
       "io.github.andrianleah.lanternfish.MainActivity"
     ]
@@ -118,6 +135,7 @@
   "com.netflix.ninja": {
     "icon": "netflix",
     "name": "Netflix",
+    "category": "Video",
     "components": [
       "com.netflix.ninja.MainActivity"
     ]
@@ -125,6 +143,7 @@
   "com.apple.atve.androidtv.appletv": {
     "icon": "apple_tv",
     "name": "Apple TV",
+    "category": "Video",
     "components": [
       "com.apple.android.tv.MainActivity"
     ]
@@ -132,6 +151,7 @@
   "com.wbd.stream": {
     "icon": "hbo_max",
     "name": "HBO Max",
+    "category": "Video",
     "components": [
       "com.wbd.stream.MainActivity"
     ]
@@ -139,11 +159,13 @@
   "com.cbs.ott": {
     "icon": "paramount_plus",
     "name": "Paramount+",
+    "category": "Video",
     "components": []
   },
   "com.crunchyroll.crunchyroid": {
     "icon": "crunchyroll",
     "name": "Crunchyroll",
+    "category": "Video",
     "components": [
       "com.crunchyroll.crunchyroid.activities.SplashActivity",
       "com.crunchyroll.crunchyroid.ui.views.activities.SplashActivity"
@@ -152,6 +174,7 @@
   "com.dazn": {
     "icon": "dazn",
     "name": "DAZN",
+    "category": "Video",
     "components": [
       "com.dazn.splash.view.SplashScreenActivity"
     ]
@@ -159,16 +182,19 @@
   "com.google.android.youtube.tvkids": {
     "icon": "youtube_kids",
     "name": "YouTube Kids",
+    "category": "Video",
     "components": []
   },
   "com.plexapp.android": {
     "icon": "plex",
     "name": "Plex",
+    "category": "Players and servers",
     "components": []
   },
   "org.xbmc.kodi": {
     "icon": "kodi",
     "name": "Kodi",
+    "category": "Players and servers",
     "components": [
       "org.xbmc.kodi.Splash"
     ]
@@ -176,6 +202,7 @@
   "org.jellyfin.androidtv": {
     "icon": "jellyfin",
     "name": "Jellyfin",
+    "category": "Players and servers",
     "components": [
       "org.jellyfin.androidtv.ui.startup.StartupActivity"
     ]
@@ -183,6 +210,7 @@
   "tv.emby.embyatv": {
     "icon": "emby",
     "name": "Emby",
+    "category": "Players and servers",
     "components": [
       "tv.emby.embyatv.startup.StartupActivity"
     ]
@@ -190,21 +218,25 @@
   "com.google.android.youtube.tvmusic": {
     "icon": "youtube_music",
     "name": "YouTube Music",
+    "category": "Music",
     "components": []
   },
   "deezer.android.tv": {
     "icon": "deezer",
     "name": "Deezer",
+    "category": "Music",
     "components": []
   },
   "com.aspiro.tidal": {
     "icon": "tidal",
     "name": "TIDAL",
+    "category": "Music",
     "components": []
   },
   "com.valvesoftware.steamlink": {
     "icon": "steam_link",
     "name": "Steam Link",
+    "category": "Games",
     "components": [
       "com.valvesoftware.steamlink.SteamShellActivity"
     ]
@@ -212,6 +244,7 @@
   "com.retroarch": {
     "icon": "retroarch",
     "name": "RetroArch",
+    "category": "Games",
     "components": [
       "com.retroarch.browser.mainmenu.MainMenuActivity"
     ]
@@ -219,6 +252,7 @@
   "com.disney.disneyplus": {
     "icon": "disney_plus",
     "name": "Disney+",
+    "category": "Video",
     "components": [
       "com.bamtechmedia.dominguez.main.MainActivity"
     ]
@@ -226,6 +260,7 @@
   "tv.pluto.android": {
     "icon": "pluto_tv",
     "name": "Pluto TV",
+    "category": "Video",
     "components": [
       "tv.pluto.android.EntryPoint"
     ]
@@ -233,11 +268,13 @@
   "com.discovery.dplay": {
     "icon": "discovery_plus",
     "name": "discovery+",
+    "category": "Video",
     "components": []
   },
   "com.limelight": {
     "icon": "moonlight",
     "name": "Moonlight",
+    "category": "Games",
     "components": [
       "com.limelight.PcView"
     ]
@@ -245,16 +282,19 @@
   "it.rainet": {
     "icon": "raiplay",
     "name": "RaiPlay",
+    "category": "Video",
     "components": []
   },
   "it.fabbricadigitale.android.videomediaset": {
     "icon": "mediaset_infinity",
     "name": "Mediaset Infinity",
+    "category": "Video",
     "components": []
   },
   "com.nowtv.it": {
     "icon": "now",
     "name": "NOW",
+    "category": "Video",
     "components": [
       "com.nowtv.startup.StartupActivity"
     ]
@@ -262,6 +302,7 @@
   "com.phlox.tvwebbrowser": {
     "icon": "tv_bro",
     "name": "TV Bro",
+    "category": "Tools",
     "components": [
       "com.phlox.tvwebbrowser.activity.main.MainActivity"
     ]
@@ -269,6 +310,7 @@
   "com.lonelycatgames.Xplore": {
     "icon": "xplore",
     "name": "X-plore",
+    "category": "Tools",
     "components": [
       "com.lonelycatgames.Xplore.Browser"
     ]
@@ -276,6 +318,7 @@
   "com.yablio.sendfilestotv": {
     "icon": "send_files_to_tv",
     "name": "Send Files to TV",
+    "category": "Tools",
     "components": [
       "com.yablio.sendfilestotv.ui.MainActivity"
     ]

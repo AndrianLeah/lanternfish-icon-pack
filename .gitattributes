@@ -7,3 +7,4 @@
 *.vectorcraft filter=lfs diff=lfs merge=lfs -text
 *.figcraft filter=lfs diff=lfs merge=lfs -text
 *.pcraft filter=lfs diff=lfs merge=lfs -text
+*.woff binary
