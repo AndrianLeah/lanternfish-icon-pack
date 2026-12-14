@@ -1,53 +1,76 @@
-# Lanternfish Icon Pack
+<p align="center">
+  <img src="docs/images/banner.webp" alt="A tilted wall of the pack's icons, each glowing in its app's colour">
+</p>
 
-![Eight of the pack's icons on dark tiles, one of them lit](docs/images/banner.webp)
+<h1 align="center">Lanternfish Icon Pack</h1>
 
-One-colour app icons for Android TV. Each icon is the app's own icon in one colour, like the themed icons a Pixel phone shows. On a TV most apps ship no one-colour icon, so the pack provides them.
+<p align="center">
+  <strong>Every app's own icon, in one colour, for your Android TV.</strong><br>
+  The themed icons a Pixel phone shows, for the TV apps that never shipped one.
+</p>
 
-It was made for [Lanternfish Launcher](https://github.com/AndrianLeah/lanternfish-launcher), which tints the icons. Nova, ADW and other launchers that read Nova/ADW icon packs show them as white glyphs.
+<p align="center">
+  <a href="https://github.com/AndrianLeah/lanternfish-icon-pack/releases">Download</a> ·
+  <a href="#the-icons">The icons</a> ·
+  <a href="https://github.com/AndrianLeah/lanternfish-icon-pack/issues/new?template=icon-request.yml">Request an icon</a> ·
+  <a href="https://github.com/AndrianLeah/lanternfish-launcher">Lanternfish Launcher</a>
+</p>
 
-## Icons
+## Why
 
-Analiti, Artemis, Button Mapper, Downloader, GeForce NOW, Just Player, Play Store, Prime Video, SmartTube, Spotify, Stremio, Twitch, VLC, Xtra and YouTube, plus Lanternfish's own.
+On a phone, Android can show every icon in one colour, and the home screen suddenly looks calm and tidy. On a TV almost no app ships that one-colour icon, so you get a wall of logos in every colour and shape.
 
-Where an icon comes from:
+This pack fills the gap:
 
-- **Brand logos** come from [Simple Icons](https://simpleicons.org).
-- **The app's own one-colour icon:** used as the app draws it, for Xtra, Artemis and Just Player.
-- **Drawn here:** apps that ship no one-colour icon get one drawn after their app icon, by the rules in [ICON-GUIDELINES.md](ICON-GUIDELINES.md).
+- **The original, not a redesign.** Each icon is the app's own icon in one colour: the brand's logo, or the one-colour icon the app ships.
+- **Drawn here when it's missing.** An app that has none gets one drawn after its icon, by [one set of rules](ICON-GUIDELINES.md), so every icon looks like part of the same family.
+- **Colour comes back on focus.** In [Lanternfish Launcher](https://github.com/AndrianLeah/lanternfish-launcher) the icons are tinted with each app's colour. Nova, ADW and other launchers that read Nova/ADW packs show them in white.
 
-Your app isn't there? Request it (see below).
+## The icons
+
+<p align="center">
+  <img src="docs/images/icons-grid.webp" alt="The pack's 16 icons in two rows, each in its app's colour">
+</p>
+
+| YouTube | Twitch | Spotify | Stremio | Xtra | SmartTube | Prime Video | Play Store |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| GeForce NOW | VLC | Just Player | Artemis | Downloader | Analiti | Button Mapper | Lanternfish |
+
+Missing an app you use? [Ask for it](#missing-an-app). The pack grows with every request.
 
 ## Install
 
 1. Download the APK from [Releases](https://github.com/AndrianLeah/lanternfish-icon-pack/releases).
 2. Install it on the TV, with adb (`adb install lanternfish-icon-pack.apk`) or any file manager.
-3. Choose it in your launcher's icon pack setting. In Lanternfish it is the default: Settings › Icons.
+3. Pick it in your launcher's icon pack setting. In Lanternfish it is already the default.
 
-To build it yourself, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Rather build it yourself? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## The pack on the TV
+## On your TV
 
-![The Icons section: a grid of the pack's icons, each with its app's name](docs/images/icons.webp)
+The pack has a screen of its own, in English or Italian after the TV's language. Open it from the TV's app row, or in Lanternfish from Settings › Icons.
 
-The pack has a screen of its own. Open it from the TV's app row, or in Lanternfish from Settings › Icons. The screen follows the TV's language, English or Italian, and has four sections:
+<table>
+  <tr>
+    <td><img src="docs/images/icons.webp" alt="The Icons section: a grid of the pack's icons with their names"></td>
+    <td><img src="docs/images/about.webp" alt="The About section: version, licence and credits"></td>
+  </tr>
+</table>
 
-- **Icons:** every icon in the pack, with its app's name.
+- **Icons:** everything in the pack.
 - **To draw:** the apps on your TV that have no icon yet.
 - **Updates:** the installed version.
-- **About:** the licence and credits.
+- **About:** the licence and the credits.
 
-![The About section: version, licence, brand icons credit and the repository](docs/images/about.webp)
+## Missing an app?
 
-## Request an icon
+1. Open the pack and go to **To draw**.
+2. Check up to 10 apps, then press **Request**.
+3. Scan the QR code with your phone. GitHub opens an issue with the apps already filled in; you only press Submit.
 
-1. In **To draw**, check up to 10 apps.
-2. Press **Request**. A QR code appears.
-3. Scan it with your phone. GitHub opens a new issue with the apps already filled in; sending it needs a GitHub account.
+No phone at hand? [Open the request form](https://github.com/AndrianLeah/lanternfish-icon-pack/issues/new?template=icon-request.yml) and add the app's name and package.
 
-You can also [open the request form](https://github.com/AndrianLeah/lanternfish-icon-pack/issues/new?template=icon-request.yml) yourself and add the app's name and package.
-
-The pack has no internet permission. It sees the apps on the TV only through their launcher entries.
+The pack never goes online: it has no internet permission and sees your apps only through their launcher entries.
 
 ## Credits and licence
 
@@ -58,4 +81,4 @@ The pack has no internet permission. It sees the apps on the TV only through the
 - **Fonts:** Bricolage Grotesque and Rethink Sans (SIL Open Font License 1.1), whose text ships in the app as `assets/licenses/OFL.txt`.
 - **QR codes:** drawn with Project Nayuki's QR Code generator library (MIT), whose notice ships as `assets/licenses/qrcodegen.txt`.
 
-The pack is licensed under the [GNU GPL 3.0](LICENSE).
+Lanternfish Icon Pack is free software under the [GNU GPL 3.0](LICENSE).
