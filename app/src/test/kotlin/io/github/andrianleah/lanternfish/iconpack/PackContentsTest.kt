@@ -161,9 +161,15 @@ class PackContentsTest {
     }
 
     @Test
-    fun manifestRequestsNoPermissions() {
-        assertTrue("uses-permission declared", manifest.children("uses-permission").isEmpty())
+    fun manifestRequestsOnlyTheUpdatersPermissions() {
+        assertEquals(
+            setOf("android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES"),
+            manifest.children("uses-permission").map { it.attr("name") }.toSet(),
+        )
         assertTrue("uses-permission-sdk-23 declared", manifest.children("uses-permission-sdk-23").isEmpty())
+        val receiver = application.children("receiver").single()
+        assertEquals(".update.UpdateInstallReceiver", receiver.attr("name"))
+        assertEquals("false", receiver.attr("exported"))
     }
 
     @Test

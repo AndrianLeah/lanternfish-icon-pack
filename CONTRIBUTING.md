@@ -39,7 +39,7 @@ To install the pack, build and install the release APK:
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is shrunk with R8 (resource shrinking stays off: `appfilter.xml` names the drawables as plain strings) and signed with the debug key, so it installs over a debug build. Do not install the debug APK (`app/build/outputs/apk/debug/app-debug.apk`) on a TV: it exports an empty activity that only the screen's tests need.
+The release build is shrunk with R8 (resource shrinking stays off: `appfilter.xml` names the drawables as plain strings). It is signed with the release key when `LANTERNFISH_KEYSTORE` and `LANTERNFISH_STORE_PASSWORD` are set, as the release workflow does; without them it is signed with the debug key and the build warns that it is not for publishing, so a local release build installs over a debug build but not over a published one. `-Ppack.version=X.Y.Z` sets the version (default 1.0.0). How a version is published: [RELEASING.md](RELEASING.md). Do not install the debug APK (`app/build/outputs/apk/debug/app-debug.apk`) on a TV: it exports an empty activity that only the screen's tests need.
 
 ## Adding an icon
 

@@ -17,14 +17,21 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ApkPermissionsTest {
     @Test
-    fun apkRequestsOnlyItsOwnReceiverPermission() {
+    fun apkRequestsOnlyWhatTheUpdaterNeeds() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         @Suppress("DEPRECATION")
         val info = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
         val requested = info.requestedPermissions.orEmpty().toSet()
-        assertTrue("INTERNET requested", Manifest.permission.INTERNET !in requested)
         assertTrue("QUERY_ALL_PACKAGES requested", Manifest.permission.QUERY_ALL_PACKAGES !in requested)
-        // androidx.core's own, which only guards the app's receivers against other apps.
-        assertEquals(setOf("${context.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"), requested)
+        assertEquals(
+            setOf(
+                // The updater: GitHub's latest release, then Android's installer.
+                Manifest.permission.INTERNET,
+                Manifest.permission.REQUEST_INSTALL_PACKAGES,
+                // androidx.core's own, which only guards the app's receivers against other apps.
+                "${context.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            ),
+            requested,
+        )
     }
 }

@@ -123,7 +123,7 @@ class PackScreenTest {
         repeat(3) { press(Key.DirectionDown) }
         title("About")
         rule.onNodeWithText("The pack, its licence and its source.").assertIsDisplayed()
-        row("Lanternfish Icon Pack", "Version 1.0")
+        row("Lanternfish Icon Pack", "Version 1.0.0")
         row("Licence", "GPL-3.0")
         rule.onNodeWithText("Trademarks belong to their owners.").assertIsDisplayed()
         row("Source code and requests", "github.com/AndrianLeah/lanternfish-icon-pack")
@@ -135,7 +135,7 @@ class PackScreenTest {
         repeat(2) { press(Key.DirectionDown) }
         title("Updates")
         rule.onNodeWithText("New versions come from the releases on GitHub.").assertIsDisplayed()
-        rule.onNodeWithText("Installed version 1.0").assertIsDisplayed()
+        rule.onNodeWithText("Installed version 1.0.0").assertIsDisplayed()
     }
 
     @Test
