@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="icon_set">
+        <item>analiti</item>
+        <item>artemis</item>
+        <item>button_mapper</item>
+        <item>downloader</item>
+        <item>geforce_now</item>
+        <item>just_player</item>
+        <item>play_store</item>
+        <item>prime_video</item>
+        <item>smarttube</item>
+        <item>spotify</item>
+        <item>stremio</item>
+        <item>twitch</item>
+        <item>vlc</item>
+        <item>xtra</item>
+        <item>youtube</item>
+    </string-array>
+    <string-array name="icon_names">
+        <item>Analiti</item>
+        <item>Artemis</item>
+        <item>Button Mapper</item>
+        <item>Downloader</item>
+        <item>GeForce NOW</item>
+        <item>Just Player</item>
+        <item>Play Store</item>
+        <item>Prime Video</item>
+        <item>SmartTube</item>
+        <item>Spotify</item>
+        <item>Stremio</item>
+        <item>Twitch</item>
+        <item>VLC</item>
+        <item>Xtra</item>
+        <item>YouTube</item>
+    </string-array>
+</resources>

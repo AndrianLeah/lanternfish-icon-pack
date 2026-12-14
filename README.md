@@ -3,7 +3,7 @@
 The app icons of the Lanternfish Launcher as a standalone Android icon pack: filled, monochrome, one shape per icon on a 24 × 24 grid. In Lanternfish the glyphs are tinted; in Nova, ADW and other launchers that read Nova/ADW icon packs they show as plain white glyphs, for the apps whose launch activities are listed (see below). The pack has no launcher entry of its own: it installs, and the launchers find it. The launcher's own interface icons and its app icon are not here; they live in `design/icons` in the launcher repository.
 
 - `svg/` — one file per icon.
-- `packages.json` — which icon each app package uses, as `{"icon": name, "components": [...]}`. An app that isn't listed gets no icon from this pack: Lanternfish then draws the fallback chosen in its settings (the first letter of the app's name, or the app's own icon).
+- `packages.json` — which icon each app package uses, as `{"icon": name, "name": display name, "components": [...]}`; the name is what the pack screen shows, and `build_drawables.py` writes it to `values/icon_names.xml`. An app that isn't listed gets no icon from this pack: Lanternfish then draws the fallback chosen in its settings (the first letter of the app's name, or the app's own icon).
 - `app/` — the Android app: manifest, `ThemeActivity`, the generated drawables and `appfilter.xml`, and a test of the pack's contents.
 - `source/icons.vectorcraft` — the drawings, one artboard per icon, named like its SVG. The same file also holds the launcher's interface icons (`ui_*`, `launcher`); the artboards of the pack are the others.
 - `source/build-icons.js` — the script that draws them (VectorCraft `script.run`).

@@ -145,14 +145,18 @@ class SizeWarningTest(unittest.TestCase):
 
 class BuildTest(unittest.TestCase):
     def build(self, packages, extra_svgs=(), body=SQUARE):
+        """packages maps a package to (icon, components) or (icon, components, name)."""
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         svg_dir = tmp / "svg"
         svg_dir.mkdir()
-        for stem in {icon for icon, _ in packages.values() if icon != "nope"} | set(extra_svgs):
+        for stem in {v[0] for v in packages.values() if v[0] != "nope"} | set(extra_svgs):
             (svg_dir / f"{stem}.svg").write_text(svg(body), encoding="utf-8")
         packages_json = tmp / "packages.json"
         packages_json.write_text(
-            json.dumps({pkg: {"icon": icon, "components": comps} for pkg, (icon, comps) in packages.items()}),
+            json.dumps({
+                pkg: {"icon": v[0], "name": v[2] if len(v) > 2 else f"Name {v[0]}", "components": v[1]}
+                for pkg, v in packages.items()
+            }),
             encoding="utf-8",
         )
         res = tmp / "res"
@@ -201,11 +205,68 @@ class BuildTest(unittest.TestCase):
         self.assertIn("play_store.svg", str(ctx.exception.code))
         self.assertIn("keyline", str(ctx.exception.code))
 
+    def names(self, res):
+        root = ET.parse(res / "values/icon_names.xml").getroot()
+        return {a.get("name"): [i.text for i in a.iter("item")] for a in root.iter("string-array")}
+
+    def test_iconNamesListEveryIconOnce(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res = Path(tmp) / "res"
+            main(ROOT / "svg", ROOT / "packages.json", res)
+            arrays = self.names(res)
+        self.assertEqual(15, len(arrays["icon_set"]))
+        self.assertEqual(15, len(arrays["icon_names"]))
+        self.assertEqual(1, arrays["icon_set"].count("smarttube"))
+        self.assertEqual("SmartTube", arrays["icon_names"][arrays["icon_set"].index("smarttube")])
+
+    def test_namesFollowStemOrder(self):
+        res = self.build({
+            "com.a": ("zeta", [], "Zeta App"),
+            "com.b": ("alpha", [], "Alpha App"),
+            "com.c": ("mid", [], "Mid App"),
+        })
+        self.assertEqual(
+            {"icon_set": ["alpha", "mid", "zeta"], "icon_names": ["Alpha App", "Mid App", "Zeta App"]},
+            self.names(res),
+        )
+
+    def test_nameComesFromTheFirstPackageUsingTheIcon(self):
+        res = self.build({
+            "com.b": ("play_store", [], "Second"),
+            "com.a": ("play_store", [], "First"),
+        })
+        self.assertEqual(["First"], self.names(res)["icon_names"])
+
+    def test_namesAreEscapedForAndroid(self):
+        res = self.build({"com.a": ("play_store", [], "Tom & Jerry's <TV> \"x\"")})
+        self.assertEqual(["Tom & Jerry\\'s <TV> \\\"x\\\""], self.names(res)["icon_names"])
+
+    def test_onlyIconNamesIsWrittenInValues(self):
+        res = self.build({"com.a": ("play_store", [])})
+        self.assertEqual(["icon_names.xml"], sorted(p.name for p in (res / "values").iterdir()))
+
     def test_realPackHasNoWarnings(self):
         err = io.StringIO()
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
             main(ROOT / "svg", ROOT / "packages.json", Path(tmp) / "res")
         self.assertEqual("", err.getvalue())
+
+    def assertNameRejected(self, entry):
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (tmp / "svg").mkdir()
+        (tmp / "svg/play_store.svg").write_text(svg(SQUARE), encoding="utf-8")
+        (tmp / "packages.json").write_text(json.dumps({"com.a": entry}), encoding="utf-8")
+        with self.assertRaises(SystemExit) as ctx:
+            main(tmp / "svg", tmp / "packages.json", tmp / "res")
+        self.assertNotEqual(0, ctx.exception.code)
+        self.assertIn("name", str(ctx.exception.code))
+
+    def test_nameIsRequired(self):
+        self.assertNameRejected({"icon": "play_store", "components": []})
+        self.assertNameRejected({"icon": "play_store", "name": "", "components": []})
+        self.assertNameRejected({"icon": "play_store", "name": "   ", "components": []})
+        self.assertNameRejected({"icon": "play_store", "name": 7, "components": []})
+        self.assertNameRejected({"icon": "play_store", "name": "Two\nLines", "components": []})
 
     def test_unknownIconFails(self):
         with self.assertRaises(SystemExit) as ctx:
@@ -279,6 +340,16 @@ class BuildTest(unittest.TestCase):
                 (res / "xml/appfilter.xml").read_bytes(),
                 (committed / "xml/appfilter.xml").read_bytes(),
                 "xml/appfilter.xml is stale: run tools/build_drawables.py",
+            )
+
+    def test_committedNamesMatchAFreshBuild(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res = Path(tmp) / "res"
+            main(ROOT / "svg", ROOT / "packages.json", res)
+            self.assertEqual(
+                (res / "values/icon_names.xml").read_bytes(),
+                (ROOT / "app/src/main/res/values/icon_names.xml").read_bytes(),
+                "values/icon_names.xml is stale: run tools/build_drawables.py",
             )
 
 

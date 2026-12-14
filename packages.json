@@ -1,74 +1,87 @@
 {
   "com.stremio.one": {
     "icon": "stremio",
+    "name": "Stremio",
     "components": [
       "com.stremio.tv.MainActivity"
     ]
   },
   "tv.twitch.android.app": {
     "icon": "twitch",
+    "name": "Twitch",
     "components": []
   },
   "com.google.android.youtube.tv": {
     "icon": "youtube",
+    "name": "YouTube",
     "components": [
       "com.google.android.apps.youtube.tv.activity.ShellActivity"
     ]
   },
   "com.spotify.tv.android": {
     "icon": "spotify",
+    "name": "Spotify",
     "components": [
       "com.spotify.tv.android.SpotifyTVActivity"
     ]
   },
   "org.videolan.vlc": {
     "icon": "vlc",
+    "name": "VLC",
     "components": [
       "org.videolan.vlc.StartActivity"
     ]
   },
   "com.android.vending": {
     "icon": "play_store",
+    "name": "Play Store",
     "components": [
       "com.google.android.finsky.tvmainactivity.TvMainActivity"
     ]
   },
   "com.nvidia.tegrazone3": {
     "icon": "geforce_now",
+    "name": "GeForce NOW",
     "components": [
       "com.nvidia.geforcenow.LaunchActivity"
     ]
   },
   "com.amazon.amazonvideo.livingroom": {
     "icon": "prime_video",
+    "name": "Prime Video",
     "components": [
       "com.amazon.ignition.IgnitionActivity"
     ]
   },
   "com.limelight.noir": {
     "icon": "artemis",
+    "name": "Artemis",
     "components": [
       "com.limelight.PcView"
     ]
   },
   "org.smarttube.beta": {
     "icon": "smarttube",
+    "name": "SmartTube",
     "components": [
       "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
     ]
   },
   "org.smarttube.stable": {
     "icon": "smarttube",
+    "name": "SmartTube",
     "components": []
   },
   "com.github.andreyasadchy.xtra": {
     "icon": "xtra",
+    "name": "Xtra",
     "components": [
       "com.github.andreyasadchy.xtra.ui.main.MainActivity"
     ]
   },
   "com.analiti.fastest.android": {
     "icon": "analiti",
+    "name": "Analiti",
     "components": [
       "com.analiti.fastest.android.TVActivity",
       "com.analiti.fastest.android.NonTVAnalitiActivity"
@@ -76,18 +89,21 @@
   },
   "com.tv.remote.button.mapper.remap": {
     "icon": "button_mapper",
+    "name": "Button Mapper",
     "components": [
       "com.tv.remote.button.mapper.remap.LauncherActivity"
     ]
   },
   "com.esaba.downloader": {
     "icon": "downloader",
+    "name": "Downloader",
     "components": [
       "com.esaba.downloader.ui.main.MainActivity"
     ]
   },
   "com.brouken.player": {
     "icon": "just_player",
+    "name": "Just Player",
     "components": [
       "com.brouken.player.PlayerActivity"
     ]

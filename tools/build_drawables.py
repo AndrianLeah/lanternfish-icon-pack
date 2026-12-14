@@ -1,9 +1,10 @@
-"""Turn svg/*.svg into the pack's VectorDrawables and its appfilter.xml.
+"""Turn svg/*.svg into the pack's VectorDrawables, its appfilter.xml and the icons' display names.
 
 Run from the pack root, with no arguments: python -I tools/build_drawables.py
 It checks every SVG against the measurable rules of ICON-GUIDELINES.md (filled paths only, content inside
 the keyline) and stops at the first that breaks one; it warns about an icon that is unusually small.
-Then it rewrites app/src/main/res/drawable/ and app/src/main/res/xml/appfilter.xml.
+Then it rewrites app/src/main/res/drawable/, app/src/main/res/xml/appfilter.xml and
+app/src/main/res/values/icon_names.xml (the only file it owns in values/).
 """
 import json
 import math
@@ -12,7 +13,7 @@ import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from xml.sax.saxutils import quoteattr
+from xml.sax.saxutils import escape, quoteattr
 
 SVG_NS = "http://www.w3.org/2000/svg"
 ROOT = Path(__file__).resolve().parents[1]
@@ -251,6 +252,9 @@ def load_packages(packages_json: Path, names: set) -> dict:
     for pkg, entry in packages.items():
         if not isinstance(entry, dict) or not isinstance(entry.get("icon"), str):
             raise SystemExit(f"{packages_json}: {pkg} needs an object with an \"icon\"")
+        name = entry.get("name")
+        if not isinstance(name, str) or not name.strip() or "\n" in name or "\r" in name:
+            raise SystemExit(f"{packages_json}: {pkg} needs a \"name\": a non-empty string on one line")
         components = entry.get("components")
         if not isinstance(components, list) or not all(isinstance(c, str) for c in components):
             raise SystemExit(f"{packages_json}: {pkg} needs a \"components\" list of strings")
@@ -262,6 +266,20 @@ def load_packages(packages_json: Path, names: set) -> dict:
     if unused:
         raise SystemExit(f"SVGs no package uses: {', '.join(unused)}")
     return packages
+
+
+def android_string(text: str) -> str:
+    """Escape text for an Android string resource: XML characters, quotes and a leading @ or ?."""
+    escaped = escape(text.strip()).replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+    return "\\" + escaped if escaped[0] in "@?" else escaped
+
+
+def icon_names(packages: dict) -> dict:
+    """Each icon's display name, from the first package (in sorted order) that uses it."""
+    names = {}
+    for pkg in sorted(packages):
+        names.setdefault(packages[pkg]["icon"], packages[pkg]["name"])
+    return names
 
 
 def main(svg_dir: Path, packages_json: Path, res_dir: Path) -> None:
@@ -285,6 +303,8 @@ def main(svg_dir: Path, packages_json: Path, res_dir: Path) -> None:
     shutil.rmtree(drawable_dir, ignore_errors=True)
     drawable_dir.mkdir(parents=True)
     xml_dir.mkdir(parents=True, exist_ok=True)
+    values_dir = res_dir / "values"
+    values_dir.mkdir(parents=True, exist_ok=True)
     for name, vector in vectors.items():
         (drawable_dir / f"{name}.xml").write_text(vector, encoding="utf-8", newline="\n")
 
@@ -296,6 +316,15 @@ def main(svg_dir: Path, packages_json: Path, res_dir: Path) -> None:
             lines.append(f'    <item component={info} drawable="{entry["icon"]}"/>')
     lines += ["</resources>", ""]
     (xml_dir / "appfilter.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+    names = icon_names(packages)
+    stems = sorted(names)
+    lines = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>", '    <string-array name="icon_set">']
+    lines += [f"        <item>{stem}</item>" for stem in stems]
+    lines += ["    </string-array>", '    <string-array name="icon_names">']
+    lines += [f"        <item>{android_string(names[stem])}</item>" for stem in stems]
+    lines += ["    </string-array>", "</resources>", ""]
+    (values_dir / "icon_names.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
