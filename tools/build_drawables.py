@@ -1,4 +1,5 @@
-"""Turn svg/*.svg into the pack's VectorDrawables, its appfilter.xml and the icons' display names.
+"""Turn svg/*.svg into the pack's VectorDrawables, its appfilter.xml, the icons' display names, white copies of the
+SVGs in docs/icons and the README's icon grid.
 
 Run from the pack root, with no arguments: python -I tools/build_drawables.py
 It checks every SVG against the measurable rules of ICON-GUIDELINES.md (filled paths only, content inside
@@ -272,6 +273,47 @@ def load_packages(packages_json: Path, names: set) -> dict:
     return packages
 
 
+def svg_white(svg_text: str) -> str:
+    """The icon as a white SVG, for the README on a dark page: the same paths and fill rules, nothing else."""
+    root = ET.fromstring(svg_text)
+    root_evenodd = root.get("fill-rule") == "evenodd"
+    lines = [f'<svg xmlns="{SVG_NS}" width="24" height="24" viewBox="0 0 24 24">']
+    for path in root.iter(f"{{{SVG_NS}}}path"):
+        rule = ' fill-rule="evenodd"' if root_evenodd or path.get("fill-rule") == "evenodd" else ""
+        lines.append(f'  <path fill="#FFFFFF"{rule} d={quoteattr(path.get("d", ""))}/>')
+    lines.append("</svg>\n")
+    return "\n".join(lines)
+
+
+README_START, README_END = "<!-- icons:start -->", "<!-- icons:end -->"
+README_COLUMNS = 8
+
+
+def readme_grid(names: dict) -> str:
+    """The README's grid of icons, by name: each cell shows svg/<icon>.svg, or its white copy on a dark page."""
+    stems = sorted(names, key=lambda stem: names[stem].casefold())
+    rows = []
+    for start in range(0, len(stems), README_COLUMNS):
+        cells = []
+        for stem in stems[start:start + README_COLUMNS]:
+            name = escape(names[stem])
+            cells.append(
+                f'    <td align="center" width="96"><picture>'
+                f'<source media="(prefers-color-scheme: dark)" srcset="docs/icons/{stem}.svg">'
+                f'<img src="svg/{stem}.svg" width="40" height="40" alt="{name}"></picture><br><sub>{name}</sub></td>'
+            )
+        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
+
+
+def with_grid(readme: str, grid: str) -> str:
+    """The README with the text between its icons markers replaced by the grid."""
+    start, end = readme.find(README_START), readme.find(README_END)
+    if start == -1 or end < start:
+        raise ValueError(f"README needs {README_START} and {README_END} around the icon grid")
+    return readme[:start + len(README_START)] + "\n" + grid + "\n" + readme[end:]
+
+
 def android_string(text: str) -> str:
     """Escape text for an Android string resource: XML characters, quotes and a leading @ or ?."""
     escaped = escape(text.strip()).replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
@@ -286,7 +328,9 @@ def icon_names(packages: dict) -> dict:
     return names
 
 
-def main(svg_dir: Path, packages_json: Path, res_dir: Path) -> None:
+def main(svg_dir: Path, packages_json: Path, res_dir: Path, icons_dir: Path = None, readme: Path = None) -> None:
+    """Writes the drawables, appfilter.xml and the icon names; with icons_dir and readme, also the white SVG copies
+    and the README's icon grid."""
     svg_dir, packages_json, res_dir = Path(svg_dir), Path(packages_json), Path(res_dir)
     svgs = sorted(svg_dir.glob("*.svg"))
     packages = load_packages(packages_json, {p.stem for p in svgs})
@@ -330,8 +374,24 @@ def main(svg_dir: Path, packages_json: Path, res_dir: Path) -> None:
     lines += ["    </string-array>", "</resources>", ""]
     (values_dir / "icon_names.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
+    if icons_dir is not None:
+        icons_dir = Path(icons_dir)
+        shutil.rmtree(icons_dir, ignore_errors=True)
+        icons_dir.mkdir(parents=True)
+        for svg in svgs:
+            (icons_dir / svg.name).write_text(svg_white(svg.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    if readme is not None:
+        readme = Path(readme)
+        text = readme.read_text(encoding="utf-8")
+        try:
+            updated = with_grid(text, readme_grid(names))
+        except ValueError as e:
+            raise SystemExit(f"{readme}: {e}")
+        if updated != text:
+            readme.write_text(updated, encoding="utf-8", newline="\n")
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 1:
         raise SystemExit("usage: python -I tools/build_drawables.py (from the pack root, no arguments)")
-    main(ROOT / "svg", ROOT / "packages.json", ROOT / "app/src/main/res")
+    main(ROOT / "svg", ROOT / "packages.json", ROOT / "app/src/main/res", ROOT / "docs/icons", ROOT / "README.md")

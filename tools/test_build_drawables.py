@@ -6,7 +6,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from build_drawables import main, size_warning, svg_to_vector
+from build_drawables import main, readme_grid, size_warning, svg_to_vector, svg_white, with_grid
 
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 SQUARE = '<path d="M3 3h18v18H3z"/>'
@@ -366,6 +366,44 @@ class BuildTest(unittest.TestCase):
                 "values/icon_names.xml is stale: run tools/build_drawables.py",
             )
 
+
+    def test_whiteCopyKeepsThePathsAndTheFillRule(self):
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>x</title>'
+               '<path d="M2 2 H22 V22 Z" fill="#000000" fill-rule="evenodd"/></svg>')
+        root = ET.fromstring(svg_white(svg))
+        paths = list(root.iter("{http://www.w3.org/2000/svg}path"))
+        self.assertEqual(["M2 2 H22 V22 Z"], [p.get("d") for p in paths])
+        self.assertEqual("#FFFFFF", paths[0].get("fill"))
+        self.assertEqual("evenodd", paths[0].get("fill-rule"))
+        self.assertEqual("0 0 24 24", root.get("viewBox"))
+
+    def test_readmeGridShowsEachIconByNameInRowsOfEight(self):
+        names = {f"i{n:02}": f"App {n:02}" for n in range(10)}
+        grid = readme_grid(names)
+        self.assertEqual(2, grid.count("<tr>"))
+        self.assertEqual(10, grid.count("<td "))
+        self.assertIn('srcset="docs/icons/i00.svg"><img src="svg/i00.svg"', grid)
+        self.assertLess(grid.index("App 00"), grid.index("App 09"))
+
+    def test_readmeGridNeedsItsMarkers(self):
+        with self.assertRaises(ValueError):
+            with_grid("no markers here", "<table></table>")
+        self.assertEqual("a<!-- icons:start -->\nG\n<!-- icons:end -->b",
+                         with_grid("a<!-- icons:start -->old<!-- icons:end -->b", "G"))
+
+    def test_committedWhiteCopiesAndReadmeGridMatchAFreshBuild(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            readme = tmp / "README.md"
+            readme.write_bytes((ROOT / "README.md").read_bytes())
+            main(ROOT / "svg", ROOT / "packages.json", tmp / "res", tmp / "icons", readme)
+            fresh = sorted(p.name for p in (tmp / "icons").iterdir())
+            self.assertEqual(fresh, sorted(p.name for p in (ROOT / "docs/icons").iterdir()))
+            for name in fresh:
+                self.assertEqual((tmp / "icons" / name).read_bytes(), (ROOT / "docs/icons" / name).read_bytes(),
+                                 f"docs/icons/{name} is stale: run tools/build_drawables.py")
+            self.assertEqual(readme.read_bytes(), (ROOT / "README.md").read_bytes(),
+                             "README.md's icon grid is stale: run tools/build_drawables.py")
 
 if __name__ == "__main__":
     unittest.main()
