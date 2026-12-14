@@ -1,17 +1,17 @@
-"""Turn svg/*.svg into Android VectorDrawables, an icon list and a copy of packages.json.
+"""Turn svg/*.svg into the pack's VectorDrawables and its appfilter.xml.
 
-Run from the pack root: python -I tools/build_drawables.py RES_DIR ASSETS_DIR
+Run from the pack root, with no arguments: python -I tools/build_drawables.py
+It rewrites app/src/main/res/drawable/ and app/src/main/res/xml/appfilter.xml.
 """
 import json
 import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from xml.sax.saxutils import escape, quoteattr
+from xml.sax.saxutils import quoteattr
 
 SVG_NS = "http://www.w3.org/2000/svg"
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "ic_set_"
 
 VECTOR_OPEN = (
     '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
@@ -43,41 +43,54 @@ def svg_to_vector(svg_text: str) -> str:
     return "\n".join(lines)
 
 
-def main(svg_dir, res_dir, assets_dir, packages_json):
-    svg_dir, res_dir, assets_dir = Path(svg_dir), Path(res_dir), Path(assets_dir)
-    packages_json = Path(packages_json)
-    svgs = sorted(svg_dir.glob("*.svg"))
-    names = sorted(p.stem for p in svgs)
-
+def load_packages(packages_json: Path, names: set) -> dict:
     packages = json.loads(packages_json.read_text(encoding="utf-8"))
-    missing = sorted({v for v in packages.values() if v not in names})
+    for pkg, entry in packages.items():
+        if not isinstance(entry, dict) or not isinstance(entry.get("icon"), str):
+            raise SystemExit(f"{packages_json}: {pkg} needs an object with an \"icon\"")
+        components = entry.get("components")
+        if not isinstance(components, list) or not all(isinstance(c, str) for c in components):
+            raise SystemExit(f"{packages_json}: {pkg} needs a \"components\" list of strings")
+    missing = sorted({e["icon"] for e in packages.values() if e["icon"] not in names})
     if missing:
-        raise SystemExit(f"{packages_json} names icons with no SVG in {svg_dir}: {', '.join(missing)}")
+        raise SystemExit(f"{packages_json} names icons with no SVG: {', '.join(missing)}")
+    unused = sorted(names - {e["icon"] for e in packages.values()})
+    if unused:
+        raise SystemExit(f"SVGs no package uses: {', '.join(unused)}")
+    return packages
 
-    drawable_dir = res_dir / "drawable"
-    values_dir = res_dir / "values"
-    drawable_dir.mkdir(parents=True, exist_ok=True)
-    values_dir.mkdir(parents=True, exist_ok=True)
-    assets_dir.mkdir(parents=True, exist_ok=True)
 
+def main(svg_dir: Path, packages_json: Path, res_dir: Path) -> None:
+    svg_dir, packages_json, res_dir = Path(svg_dir), Path(packages_json), Path(res_dir)
+    svgs = sorted(svg_dir.glob("*.svg"))
+    packages = load_packages(packages_json, {p.stem for p in svgs})
+
+    vectors = {}
     for svg in svgs:
         try:
-            vector = svg_to_vector(svg.read_text(encoding="utf-8"))
-        except ValueError as e:
+            vectors[svg.stem] = svg_to_vector(svg.read_text(encoding="utf-8"))
+        except (ValueError, ET.ParseError) as e:
             raise SystemExit(f"{svg}: {e}")
-        (drawable_dir / f"{PREFIX}{svg.stem}.xml").write_text(vector, encoding="utf-8", newline="\n")
 
-    lines = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>", '    <string-array name="icon_set_names">']
-    lines += [f"        <item>{escape(n)}</item>" for n in names]
-    lines += ["    </string-array>", '    <array name="icon_set_drawables">']
-    lines += [f"        <item>@drawable/{PREFIX}{escape(n)}</item>" for n in names]
-    lines += ["    </array>", "</resources>", ""]
-    (values_dir / "icon_set.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    drawable_dir = res_dir / "drawable"
+    xml_dir = res_dir / "xml"
+    shutil.rmtree(drawable_dir, ignore_errors=True)
+    drawable_dir.mkdir(parents=True)
+    xml_dir.mkdir(parents=True, exist_ok=True)
+    for name, vector in vectors.items():
+        (drawable_dir / f"{name}.xml").write_text(vector, encoding="utf-8", newline="\n")
 
-    shutil.copyfile(packages_json, assets_dir / "icon_packages.json")
+    lines = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
+    for pkg in sorted(packages):
+        entry = packages[pkg]
+        for component in sorted(entry["components"]) or [""]:
+            info = quoteattr(f"ComponentInfo{{{pkg}/{component}}}")
+            lines.append(f'    <item component={info} drawable="{entry["icon"]}"/>')
+    lines += ["</resources>", ""]
+    (xml_dir / "appfilter.xml").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: python -I tools/build_drawables.py RES_DIR ASSETS_DIR (from the pack root)")
-    main(ROOT / "svg", sys.argv[1], sys.argv[2], ROOT / "packages.json")
+    if len(sys.argv) != 1:
+        raise SystemExit("usage: python -I tools/build_drawables.py (from the pack root, no arguments)")
+    main(ROOT / "svg", ROOT / "packages.json", ROOT / "app/src/main/res")

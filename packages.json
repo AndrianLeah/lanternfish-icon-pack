@@ -1,18 +1,66 @@
 {
-  "com.stremio.one": "stremio",
-  "tv.twitch.android.app": "twitch",
-  "com.google.android.youtube.tv": "youtube",
-  "com.spotify.tv.android": "spotify",
-  "org.videolan.vlc": "vlc",
-  "com.android.vending": "play_store",
-  "com.nvidia.tegrazone3": "geforce_now",
-  "com.amazon.amazonvideo.livingroom": "prime_video",
-  "com.limelight.noir": "artemis",
-  "org.smarttube.beta": "smarttube",
-  "org.smarttube.stable": "smarttube",
-  "com.github.andreyasadchy.xtra": "xtra",
-  "com.analiti.fastest.android": "analiti",
-  "com.tv.remote.button.mapper.remap": "button_mapper",
-  "com.esaba.downloader": "downloader",
-  "com.brouken.player": "just_player"
+  "com.stremio.one": {
+    "icon": "stremio",
+    "components": []
+  },
+  "tv.twitch.android.app": {
+    "icon": "twitch",
+    "components": []
+  },
+  "com.google.android.youtube.tv": {
+    "icon": "youtube",
+    "components": []
+  },
+  "com.spotify.tv.android": {
+    "icon": "spotify",
+    "components": []
+  },
+  "org.videolan.vlc": {
+    "icon": "vlc",
+    "components": []
+  },
+  "com.android.vending": {
+    "icon": "play_store",
+    "components": []
+  },
+  "com.nvidia.tegrazone3": {
+    "icon": "geforce_now",
+    "components": []
+  },
+  "com.amazon.amazonvideo.livingroom": {
+    "icon": "prime_video",
+    "components": []
+  },
+  "com.limelight.noir": {
+    "icon": "artemis",
+    "components": []
+  },
+  "org.smarttube.beta": {
+    "icon": "smarttube",
+    "components": []
+  },
+  "org.smarttube.stable": {
+    "icon": "smarttube",
+    "components": []
+  },
+  "com.github.andreyasadchy.xtra": {
+    "icon": "xtra",
+    "components": []
+  },
+  "com.analiti.fastest.android": {
+    "icon": "analiti",
+    "components": []
+  },
+  "com.tv.remote.button.mapper.remap": {
+    "icon": "button_mapper",
+    "components": []
+  },
+  "com.esaba.downloader": {
+    "icon": "downloader",
+    "components": []
+  },
+  "com.brouken.player": {
+    "icon": "just_player",
+    "components": []
+  }
 }
