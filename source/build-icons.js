@@ -166,13 +166,13 @@ icon(20, 'button_mapper', [fill(rr(4.9, 2, 14.3, 15.6, 2.9)), line('M5.6 16.5 V1
    fill(rr(7.3, 6.2, 2.1, 1.4, 0.5)), fill(rr(10.95, 6.2, 2.1, 1.4, 0.5)), fill(rr(14.6, 6.2, 2.1, 1.4, 0.5)),
    fill(circle(12.05, 11.2, 2.2)),
    fill(rr(6.83, 14.8, 2, 1.4, 0.7)), fill(rr(11, 14.8, 2, 1.4, 0.7)), fill(rr(15.1, 14.8, 2, 1.4, 0.7))]);
-// Downloader ships no monochrome layer: its own foreground path (a D whose stem is a down arrow), 19 wide; the gap under
-// the arrowhead is widened to 1.5 (it is 1.28) into the arrow, the D's bottom under the arrow's tip lowered 0.05 to
-// 1.41 thick, and the corners rounded to 0.5, by this guide.
-var DL = { k: 19 / 710.1, dx: 12 - 501.05 * 19 / 710.1, dy: 12 - 500 * 19 / 710.1 };
-roundCorners(icon(21, 'downloader', [fill('M246 168v354h-100l201 193l204 -193h-100v-204h49c53.1 0 93.5 13.1 116.5 39.1c22.9 26 33.5 72.5 33.5 142.9c0 53.2 -4.3 93.3 -14.5 117c-10.3 23.7 -24.5 40.3 -42.6 49.9c-18.1 9.5 -50 15.1 -92.9 15.1h-49v-0.4l-104 99.4l-101 -98h0v149h305c36.5 0 77.4 -6.2 122.4 -18.3c32.9 -8.8 63.7 -26.4 92.4 -52.8c28.7 -26.4 51.1 -59.2 67.3 -98.3c16.1 -39.1 23 -91.6 23 -162.6c0 -45.3 -4.2 -90.8 -15.1 -131.3c-10.9 -40.5 -28.4 -76 -52.5 -106.5c-24.2 -30.5 -54.7 -53.9 -91.7 -70.2c-37 -16.3 -85.6 -23.9 -145.7 -23.9z', DL)],
-  [{ d: 'M236 634.7 L347 742.4 L461 633.4', stroke: 1.5, k: DL.k, dx: DL.dx, dy: DL.dy }],
-  [fill('M5.18 20.8 H13.34 V20.93 H5.18 Z')]), 0.5);
+// Downloader ships no monochrome layer: its D whose stem is a down arrow, drawn here after its icon (19 wide). The counter
+// is cut, the gap under the arrowhead is 1.5 (a V line cut along it) and the wall under the arrow's tip 1.4; the arrowhead
+// sits 0.35 higher than in the app's icon to fit both. Corners rounded to 0.5.
+roundCorners(icon(21, 'downloader', [fill('M5.18 3.12 H9.08 C17 3.12 21.5 6.4 21.5 12 C21.5 17.8 17.9 20.88 13.34 20.88 H5.18 Z')],
+  [fill('M10.66 7.13 H11.97 C14.6 7.13 15.99 8.6 15.99 12 C15.99 15.4 14.6 16.87 11.97 16.87 H10.66 Z'),
+   line('M4.5 15.2 L7.88 18.44 L11.2 15.3', 1.5)],
+  [fill('M2.5 12.24 L13.34 12.24 L7.88 17.4 Z')]), 0.5);
 // Just Player ships a monochrome layer: its play triangle (Material's play_arrow), 20 tall, its box 0.5 right of centre (§3).
 var JP = { k: 20 / 14, dx: 12.5 - 13.5 * 20 / 14, dy: 2 - 5 * 20 / 14 };
 icon(22, 'just_player', [fill('M8 5 v14 l11 -7 z', JP)]);

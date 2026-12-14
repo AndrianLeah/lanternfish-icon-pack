@@ -58,7 +58,7 @@ Lines are drawn as strokes with round caps and round joins, then outlined and un
 - Squares: about 0.3 of the side. `ui_apps` tiles 1.6 on 5.2, `lanternfish` tiles 2.6 on 8.2.
 - Rectangles (screens, frames, bodies): 0.2–0.25 of the shorter side. `ui_image` 3.2 on 17, `ui_trash` body 2.6 on 12.7, `smarttube` 2.6 on 12.7, `button_mapper` 2.9 on 14.3.
 - Bars and pills up to 3 thick, and long round bodies: fully round, the radius half the thickness. `ui_trash` lid 1.2 on 2.4, `smarttube` stand 0.7 on 1.4, the bars of `ui_info` and `ui_remove` 1.25 on 2.5, the colour keys of `button_mapper` 0.7 on 1.4.
-- Polygons rounded with `rounded()`: 1.0–1.1 for a polygon 15 or more across (`ui_star` 1.1, `ui_home` and the `prime_video` triangle 1.0), 0.7–0.8 for a play triangle 5–8 tall, 0.6 for small details (the mountains of `ui_image`). A shape taken from an app's own path keeps its form and gets 0.5 corners with `roundCorners()` (`downloader`).
+- Polygons rounded with `rounded()`: 1.0–1.1 for a polygon 15 or more across (`ui_star` 1.1, `ui_home` and the `prime_video` triangle 1.0), 0.7–0.8 for a play triangle 5–8 tall, 0.6 for small details (the mountains of `ui_image`). A shape drawn as one outline can have its outer corners rounded afterwards with `roundCorners()`: 0.5 for `downloader`.
 - Line ends and joins: half the stroke, 1.1–1.4.
 - No sharp outer corners in drawn icons, except cusps that are the motif (`ui_sparkle`). Brand logos keep their own corners.
 
@@ -77,7 +77,7 @@ At 30 px one unit is 1.25 px. Anti-aliasing blurs about a pixel, and on a TV the
 |---|---|---|
 | Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 `lanternfish`, 1.6 the `smarttube` stand, 1.8 `ui_move` |
 | Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 `button_mapper` keys, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.5 `ui_info` bar |
-| Line or wall | 1.4 | 1.4 `button_mapper` between its keys, 1.41 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
+| Line or wall | 1.4 | 1.4 `button_mapper` between its keys, 1.4 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
 | Dot | Ø 2 | Ø 2.9 `ui_info`, Ø 3.4 `ui_image` sun |
 
 A detail smaller than these drops out at 30 px: leave it out or make it bigger. These minimums are for the icons drawn here; an app's own logo keeps its details as its makers draw them (§8).
@@ -165,7 +165,7 @@ Measured on 2026-12-14 from the SVGs. Box: the exact bounds of the path, curves 
 | `analiti` | pack | 2.00–22.00 | 2.00–22.00 | 20.00 × 20.00 | +0.00, +0.00 | 335 | 2.38 | 2.38 | bands 2.38 around a Ø 5.7 hole, 2.38 apart: bars from the left, rings round the hole |
 | `artemis` | pack | 2.01–21.99 | 2.01–21.99 | 19.98 × 19.98 | +0.00, +0.00 | 314 | – | 0.85 | circle Ø 20; its monochrome layer's dividers 0.85, cut |
 | `button_mapper` | pack | 4.90–19.20 | 2.00–22.00 | 14.30 × 20.00 | +0.05, +0.00 | 269 | 1.40 | 1.40 | body 14.3 × 15.6, r 2.9; keys 2.1 × 1.4, d-pad Ø 4.4, colour keys 2 × 1.4, cut; book edge 1.4; ribbon 2.5 |
-| `downloader` | pack | 3.24–21.50 | 3.12–20.93 | 18.26 × 17.81 | +0.37, +0.02 | 282 | 1.41 | 1.50 | Downloader's own path, 19 wide by its box; gap under the arrow 1.5; corners r 0.5 |
+| `downloader` | pack | 3.24–21.50 | 3.12–20.88 | 18.26 × 17.76 | +0.37, +0.00 | 272 | 1.40 | 1.50 | D 16.3 × 17.8 with its counter cut; arrowhead 10.8 wide, 0.35 above the app's; gap under it 1.5, cut; corners r 0.5 |
 | `geforce_now` | pack | 2.00–22.00 | 5.39–18.61 | 20.00 × 13.23 | +0.00, +0.00 | 221 | 0.95 | 0.86 | Simple Icons |
 | `just_player` | pack | 4.64–20.36 | 2.00–22.00 | 15.71 × 20.00 | +0.50, +0.00 | 157 | – | – | Material's play triangle, its monochrome layer, 20 tall |
 | `lanternfish` | pack | 3.00–21.00 | 3.00–21.00 | 18.00 × 18.00 | +0.00, +0.00 | 316 | – | 1.60 | three squares 8.2, r 2.6, and a circle Ø 8.2; gaps 1.6 |
