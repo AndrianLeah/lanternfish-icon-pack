@@ -76,7 +76,7 @@ At 30 px one unit is 1.25 px. Anti-aliasing blurs about a pixel, and on a TV the
 | What | Minimum | Measured in the drawn icons |
 |---|---|---|
 | Gap between separate parts | 1.4, better 1.6 | 1.4 `ui_apps`, 1.6 the `smarttube` stand, 1.8 `ui_move` |
-| Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 the opening under `ui_trash`'s handle, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.6 the ring round the `lanternfish` eye, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar |
+| Cut-out (hole or slot), across its narrow side | 1.4 | 1.4 the opening under `ui_trash`'s handle, 1.5 the gap under `downloader`'s arrow, 1.6 the `smarttube` S, 1.8 `ui_trash` slots, 2.2 `button_mapper` keys, 2.5 `ui_info` bar, 2.5 the `lanternfish` eye |
 | Line or wall | 1.4 | 1.8 `button_mapper` between its keys, 1.4 `downloader` under its arrow, 1.65 `ui_info` between its dot and bar, 1.8 `ui_trash` handle |
 | Dot | Ø 2 | Ø 2.9 `ui_info`, Ø 3.4 `ui_image` sun |
 
@@ -102,7 +102,7 @@ A detail smaller than these drops out at 30 px: leave it out or make it bigger. 
 ## 9. System and interface icons
 
 - System apps and interface icons follow the shapes of [Material Symbols](https://fonts.google.com/icons) (Apache 2.0), filled style: use its metaphor and silhouette, then rebuild it with the helpers on this keyline, stroke scale and radii. A Material path that already fits may be pasted as it is, as `ui_settings` is.
-- The launcher's interface icons (`ui_*`) live in the launcher's `design/icons`; its own icon is in the pack as `lanternfish`, copied from the launcher's `design/icons/launcher.svg` with only the title changed: the two files are one drawing, so change them together. They are drawn in the same `build-icons.js` and follow this guide.
+- The launcher's interface icons (`ui_*`) live in the launcher's `design/icons`; its own icon is in the pack as `lanternfish`, a copy of the launcher's `design/icons/launcher.svg`. Keep both copies of Marea in sync. The four tiles belong only to the pack's own app icon and TV banner. They are drawn in the same `build-icons.js` and follow this guide.
 
 ## 10. Naming
 
@@ -152,7 +152,6 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 | `ui_apps` | Square size (§2) | 18.4 × 18.4 (hull 336); a grid of nine tiles, so its ink (224) is still well below a solid 18 square's. |
 | `xplore` | Minimum line (§6) | The two tree lines are 1.2 cuts, under the 1.4 minimum: at 1.4 they would outweigh the small folders they lead to. Every wall between cuts is still at least 1.4. |
 | `xtra_tv` | Minimums (§6) | Its four parts touch at the corners of the crossing, with no wall or gap there: the two beams keep their edges unbroken, so the eye reads them whole across the negative space. |
-| `lanternfish` | Line weights (§4) | The lure is a 2.0 line, between the table's weights: it follows Andrian's sketch of the anglerfish. |
 
 ## Appendix: as-built measurements
 
@@ -166,7 +165,7 @@ Measured on 2026-12-14 from the SVGs of the first 28 icons. The 16 logos added l
 | `downloader` | pack | 3.24–21.50 | 3.12–20.88 | 18.26 × 17.76 | +0.37, +0.00 | 272 | 1.40 | 1.50 | D 16.3 × 17.8 with its counter cut; arrowhead 10.8 wide, 0.35 above the app's; gap under it 1.5, cut; corners r 0.5 |
 | `geforce_now` | pack | 2.00–22.00 | 5.39–18.61 | 20.00 × 13.23 | +0.00, +0.00 | 221 | 0.95 | 0.86 | Simple Icons |
 | `just_player` | pack | 4.64–20.36 | 2.00–22.00 | 15.71 × 20.00 | +0.50, +0.00 | 157 | – | – | Material's play triangle, its monochrome layer, 20 tall |
-| `lanternfish` | pack | 1.89–22.02 | 1.99–21.90 | 20.12 × 19.91 | -0.04, -0.05 | 321 | 2.00 | 1.60 | anglerfish: the body one outline (belly r 8.8, head flat at 8.1, mouth's back at 15.1, jaw at slope -0.56; corners r 0.9, mouth 0.7); tail rounded 1.7 (tips 0.85); lure a 2.0 line arched r 5.1 to a light Ø 5.2; eye a 1.6 ring cut round a pupil Ø 2.2; only round ends pass the keyline, by 0.11 at most |
+| `lanternfish` | pack | 1.89–22.02 | 1.99–21.90 | 20.12 × 19.91 | -0.04, -0.05 | 321 | 2.00 | 1.60 | Original anglerfish, replaced on 2026-12-18 by Marea (20 × 17.15, centred, with a Ø 2.49 eye). Original construction: the body one outline (belly r 8.8, head flat at 8.1, mouth's back at 15.1, jaw at slope -0.56; corners r 0.9, mouth 0.7); tail rounded 1.7 (tips 0.85); lure a 2.0 line arched r 5.1 to a light Ø 5.2; eye a 1.6 ring cut round a pupil Ø 2.2; only round ends pass the keyline, by 0.11 at most |
 | `play_store` | pack | 3.02–20.98 | 2.00–22.00 | 17.96 × 20.00 | +0.00, +0.00 | 206 | 0.24 at its tips, 1.0 elsewhere | 1.22 | Simple Icons |
 | `prime_video` | pack | 2.70–20.90 | 2.60–21.08 | 18.20 × 18.48 | -0.20, -0.16 | 222 | 2.19 | 0.52 where the arrowhead meets the smile | triangle rounded 2 (r 1); smile and arrowhead 2.2 |
 | `smarttube` | pack | 2.00–22.00 | 4.15–19.85 | 20.00 × 15.70 | +0.00, +0.00 | 293 | 1.40 | 1.60 | screen 20 × 12.7, r 2.6; S 1.6, cut; stand 12.9 × 1.4, 1.6 below |
