@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The mockup's "Icon Pack · banner" frame, exported from design/lanternfish-icon-pack.figcraft with the lettering
-     (Bricolage Grotesque Bold) as outlines. -->
+<!-- Marea and the pack grid with the Bricolage Grotesque Bold outlines from design/lanternfish-icon-pack.figcraft. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="320dp"
     android:height="180dp"
     android:viewportWidth="320"
@@ -9,10 +9,46 @@
     <path
         android:fillColor="#FF000000"
         android:pathData="M0,0 L320,0 L320,180 L0,180 Z" />
-    <!-- The mark: a ring with a dot. -->
-    <path
-        android:fillColor="#FFEDEDF0"
-        android:pathData="M70,65 C56.193,65 45,76.193 45,90 C45,103.807 56.193,115 70,115 C83.807,115 95,103.807 95,90 C95,76.193 83.807,65 70,65 Z M70,73.338 C79.202,73.338 86.663,80.798 86.663,90 C86.663,99.202 79.202,106.663 70,106.663 C60.798,106.663 53.338,99.202 53.338,90 C53.338,80.798 60.798,73.338 70,73.338 Z M70,81.663 C65.395,81.663 61.662,85.395 61.662,90 C61.662,94.605 65.395,98.338 70,98.338 C74.605,98.338 78.338,94.605 78.338,90 C78.338,85.395 74.605,81.663 70,81.663 Z" />
+    <group android:scaleX="1.12" android:scaleY="1.12" android:translateX="6" android:translateY="29">
+        <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="16" android:translateY="15">
+            <path android:pathData="M-220 92 C-99 122 -52 91 1 86 C23 84 20 57 42 39 Q40 36 36.5 35 Q43 24.7 56 26 Q75 15 92 26 L92 26 Q94 37 81 49 C69 55 42 58 34 64 C25 70.75 23 79 18 91 C0 133 -49 146 -220 151 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="76" android:startY="15" android:endX="20" android:endY="90">
+                        <item android:offset="0" android:color="#FFFFDC85"/>
+                        <item android:offset="0.5" android:color="#FFFFAB3D"/>
+                        <item android:offset="1" android:color="#FFFF6626"/>
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <path android:pathData="M-220 -40 C-130 32 -56 -36 2 28 C22 50 33 60 81 49 L81 49 C69 60 49 69 29 68 C19 67.5 14 57 2 49 C-58 7 -125 65 -220 9 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="74" android:startY="63" android:endX="0" android:endY="34">
+                        <item android:offset="0" android:color="#FFFF5E7D"/>
+                        <item android:offset="0.5" android:color="#FFEF305F"/>
+                        <item android:offset="1" android:color="#FFAB135D"/>
+                    </gradient>
+                </aapt:attr>
+            </path>
+            <group>
+                <clip-path android:pathData="M-220 92 C-99 122 -52 91 1 86 C23 84 20 57 42 39 Q40 36 36.5 35 Q43 24.7 56 26 Q75 15 92 26 L92 26 Q94 37 81 49 C69 55 42 58 34 64 C25 70.75 23 79 18 91 C0 133 -49 146 -220 151 Z"/>
+                <path android:pathData="M-220 -40 C-130 32 -56 -36 2 28 C22 50 33 60 81 49 L81 49 C69 60 49 69 29 68 C19 67.5 14 57 2 49 C-58 7 -125 65 -220 9 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="linear" android:startX="57" android:startY="51" android:endX="24" android:endY="64">
+                            <item android:offset="0" android:color="#FFFFFFE9"/>
+                            <item android:offset="1" android:color="#FFFFCC67"/>
+                        </gradient>
+                    </aapt:attr>
+                </path>
+            </group>
+            <path android:fillColor="#FF190E1C" android:pathData="M68.25 32 A5.75 5.75 0 1 0 79.75 32 A5.75 5.75 0 1 0 68.25 32 Z"/>
+        </group>
+        <group android:scaleX="0.88" android:scaleY="0.88" android:translateX="56" android:translateY="64">
+            <path android:fillColor="#FFFFB23E" android:pathData="M2.4 0 H5.6 Q8 0 8 2.4 V5.6 Q8 8 5.6 8 H2.4 Q0 8 0 5.6 V2.4 Q0 0 2.4 0 Z"/>
+            <path android:fillColor="#FFFF6576" android:pathData="M11 4 A4 4 0 1 0 19 4 A4 4 0 1 0 11 4 Z"/>
+            <path android:fillColor="#FFFF566D" android:pathData="M0 15 A4 4 0 1 0 8 15 A4 4 0 1 0 0 15 Z"/>
+            <path android:fillColor="#FFFFDC85" android:pathData="M13.4 11 H16.6 Q19 11 19 13.4 V16.6 Q19 19 16.6 19 H13.4 Q11 19 11 16.6 V13.4 Q11 11 13.4 11 Z"/>
+        </group>
+    </group>
     <!-- "Lanternfish Icon Pack" on two lines. -->
     <path
         android:fillColor="#FFEDEDF0"
