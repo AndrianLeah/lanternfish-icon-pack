@@ -57,6 +57,7 @@ class PackIndexTest {
             "Boosteroid",
             "Button Mapper",
             "Canal+",
+            "Cathode",
             "CHILI",
             "Crunchyroll",
             "DAZN",

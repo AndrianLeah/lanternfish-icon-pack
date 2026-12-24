@@ -152,6 +152,7 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 | `ui_apps` | Square size (§2) | 18.4 × 18.4 (hull 336); a grid of nine tiles, so its ink (224) is still well below a solid 18 square's. |
 | `xplore` | Minimum line (§6) | The two tree lines are 1.2 cuts, under the 1.4 minimum: at 1.4 they would outweigh the small folders they lead to. Every wall between cuts is still at least 1.4. |
 | `xtra_tv` | Minimums (§6) | Its four parts touch at the corners of the crossing, with no wall or gap there: the two beams keep their edges unbroken, so the eye reads them whole across the negative space. |
+| `cathode` | Kept as drawn (§8) | Andrian's own app. In one colour its mark, three beams cropped by a square, falls into shards, so it is redrawn: a circle crops the beams, each is kept only where it opens out from its side of the play triangle, and the triangle is larger. |
 
 ## Appendix: as-built measurements
 

@@ -117,6 +117,7 @@
     <item component="ComponentInfo{deezer.android.tv/}" drawable="deezer"/>
     <item component="ComponentInfo{fr.francetv.pluzz/fr.francetv.yatta.presentation.view.activity.MainActivity}" drawable="france_tv"/>
     <item component="ComponentInfo{fr.francetv.pluzz/fr.francetv.yatta.presentation.view.activity.StartActivity}" drawable="france_tv"/>
+    <item component="ComponentInfo{io.github.andrianleah.cathode/io.github.andrianleah.cathode.MainActivity}" drawable="cathode"/>
     <item component="ComponentInfo{io.github.andrianleah.lanternfish/io.github.andrianleah.lanternfish.MainActivity}" drawable="lanternfish"/>
     <item component="ComponentInfo{io.github.andrianleah.xtratv/io.github.andrianleah.xtratv.MainActivity}" drawable="xtra_tv"/>
     <item component="ComponentInfo{io.github.andrianleah.xtratv.debug/io.github.andrianleah.xtratv.MainActivity}" drawable="xtra_tv"/>

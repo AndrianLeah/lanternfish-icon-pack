@@ -45,6 +45,7 @@ class SectionIconsTest {
         "boosteroid" to "Boosteroid",
         "button_mapper" to "Button Mapper",
         "canal_plus" to "Canal+",
+        "cathode" to "Cathode",
         "chili" to "CHILI",
         "crunchyroll" to "Crunchyroll",
         "dazn" to "DAZN",

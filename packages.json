@@ -373,6 +373,14 @@
       "io.github.andrianleah.xtratv.MainActivity"
     ]
   },
+  "io.github.andrianleah.cathode": {
+    "icon": "cathode",
+    "name": "Cathode",
+    "category": "Video",
+    "components": [
+      "io.github.andrianleah.cathode.MainActivity"
+    ]
+  },
   "com.hulu.livingroomplus": {
     "icon": "hulu",
     "name": "Hulu",
