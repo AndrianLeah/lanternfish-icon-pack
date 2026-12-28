@@ -2,7 +2,6 @@ package io.github.andrianleah.lanternfish.iconpack.report
 
 import android.app.ActivityManager
 import android.app.Application
-import android.app.ApplicationExitInfo
 import android.app.ApplicationExitInfo.REASON_ANR
 import android.app.ApplicationExitInfo.REASON_CRASH
 import android.app.ApplicationExitInfo.REASON_CRASH_NATIVE

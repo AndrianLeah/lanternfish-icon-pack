@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.provider.Settings
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.input.key.Key

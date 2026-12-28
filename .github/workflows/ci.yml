@@ -34,3 +34,5 @@ jobs:
           packages: "platforms;android-37.1 build-tools;37.0.0"
       - name: Test and build the app
         run: ./gradlew test assembleRelease --console=plain
+      - name: Test reading a report, with the R8 that the build brought
+        run: python -I -m unittest discover -s tools -p "test_read_report.py"

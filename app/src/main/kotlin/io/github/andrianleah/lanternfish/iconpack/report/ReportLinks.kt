@@ -1,12 +1,9 @@
 package io.github.andrianleah.lanternfish.iconpack.report
 
 import java.io.ByteArrayOutputStream
-import java.io.IOException
 import java.math.BigInteger
 import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
-import java.util.zip.Inflater
-import java.util.zip.InflaterInputStream
 
 /**
  * Links to the page of the site that shows a report. The report is in the link itself, after the mark that keeps it from the
@@ -34,22 +31,6 @@ class ReportLinks(private val words: ByteArray) {
         DeflaterOutputStream(packed, deflater).use { it.write(report.encodeToByteArray()) }
         deflater.end()
         return ADDRESS + BigInteger(1, packed.toByteArray())
-    }
-
-    /** What the page would read: null for a link that isn't whole, or not of this version. */
-    internal fun textIn(link: String): String? {
-        val digits = link.substringAfter(ADDRESS, "").takeIf { it.isNotEmpty() && it.all { digit -> digit in '0'..'9' } } ?: return null
-        val packed = BigInteger(digits).toByteArray()
-        if (packed.first().toInt() != VERSION) return null
-        val inflater = Inflater(true)
-        inflater.setDictionary(words)
-        return try {
-            InflaterInputStream(packed.inputStream(1, packed.size - 1), inflater).readBytes().decodeToString()
-        } catch (_: IOException) {
-            null
-        } finally {
-            inflater.end()
-        }
     }
 
     private companion object {

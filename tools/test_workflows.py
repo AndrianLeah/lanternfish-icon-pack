@@ -33,6 +33,12 @@ class ReleaseWorkflow(unittest.TestCase):
         self.assertEqual(["lanternfish-icon-pack.apk", "lanternfish-icon-pack-mapping.txt.gz"], published)
 
 
+class Tests(unittest.TestCase):
+    def test_reading_a_report_is_tested_once_the_build_has_brought_r8(self):
+        steps = "".join(step_blocks("ci.yml")).split("./gradlew test assembleRelease")
+        self.assertIn('-p "test_read_report.py"', steps[-1])
+
+
 class SiteTests(unittest.TestCase):
     def test_the_pages_are_tested_before_they_go_out(self):
         for name in ("ci.yml", "pages.yml"):

@@ -3,7 +3,6 @@ package io.github.andrianleah.lanternfish.iconpack.report
 import io.github.andrianleah.lanternfish.iconpack.assertContains
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,7 +16,6 @@ import kotlin.random.Random
 @RunWith(RobolectricTestRunner::class)
 @Config(application = android.app.Application::class)
 class ReportLinksTest {
-    private val words = File("../site/report/words/words-1.txt").readBytes()
     private val links = ReportLinks(words)
     private val String.digits get() = substringAfter('#')
 
@@ -29,8 +27,8 @@ class ReportLinksTest {
             val example = examples.getJSONObject(i)
             val report = example.getJSONArray("report").run { List(length(), ::getString) }.joinToString("\n")
             val made = links.of(report)
-            assertEquals(report, links.textIn(made))
-            assertEquals("${example.getString("name")} is now $made", report, links.textIn(example.getString("link")))
+            assertEquals(report, textIn(made))
+            assertEquals("${example.getString("name")} is now $made", report, textIn(example.getString("link")))
         }
     }
 
@@ -60,7 +58,7 @@ class ReportLinksTest {
         val trace = strange(200)
         val link = links.of(FACTS, trace)
         assertTrue("${link.digits.length}", link.digits.length in 1_450..1_575)
-        val report = links.textIn(link)!!.lines()
+        val report = textIn(link).lines()
         assertEquals(trace.lines.take(8), report.drop(6).take(8))
         assertEquals(trace.lines.last(), report.last())
         val gone = report.single { it.startsWith("…") }.filter(Char::isDigit).toInt()
@@ -72,14 +70,6 @@ class ReportLinksTest {
         val deep = Trace(listOf("java.lang.StackOverflowError") + List(1_024) { "at com.example.Card.draw:12" })
         val link = links.of(FACTS, deep)
         assertTrue(link.digits.length <= 1_575)
-        assertContains(links.textIn(link)!!, "\n… 825 more lines\n")
-    }
-
-    @Test
-    fun whatIsNoLinkOfOursIsNone() {
-        val link = links.of(FACTS, trace = null)
-        for (other in listOf("", link.substringBefore('#'), link.dropLast(9), "$link.", link.substringBefore('#') + "#12345", link.replace("#", "#9"))) {
-            assertNull(other, links.textIn(other))
-        }
+        assertContains(textIn(link), "\n… 825 more lines\n")
     }
 }

@@ -30,7 +30,7 @@ import kotlin.coroutines.CoroutineContext
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class AndroidReportsTest {
     @get:Rule val folder = TemporaryFolder()
-    private val links = ReportLinks(File("../site/report/words/words-1.txt").readBytes())
+    private val links = ReportLinks(words)
     private val zone = TimeZone.getDefault()
 
     @Before fun inItaly() = TimeZone.setDefault(TimeZone.getTimeZone("Europe/Rome"))
@@ -64,7 +64,7 @@ class AndroidReportsTest {
         background = background,
     )
 
-    private val Report?.text get() = links.textIn(this!!.link)!!
+    private val Report?.text get() = textIn(this!!.link)
 
     @Test
     fun aCrashIsShownByTheNextStartWithWhatWasKnownAsItCame() = runTest {
