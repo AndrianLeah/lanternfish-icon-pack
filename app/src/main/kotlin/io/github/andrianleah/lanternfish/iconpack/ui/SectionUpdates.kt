@@ -109,7 +109,7 @@ internal fun SectionUpdates(
                 )
             }
         }
-        CheckRow(
+        ValueRow(
             label = stringResource(if (state is UpdateState.CheckFailed) R.string.updates_try_again else R.string.updates_check),
             enabled = state !is UpdateState.Checking && state !is UpdateState.Downloading && state !is UpdateState.Installing,
             onClick = onCheck,
@@ -171,29 +171,5 @@ private fun Progress(fraction: Float) {
             .testTag(PackTags.PROGRESS),
     ) {
         Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(PackColors.ContentPrimary, CircleShape))
-    }
-}
-
-/** Lanternfish's setting row of kind Value with only a label and the chevron; faded and inert while [enabled] is off. */
-@Composable
-private fun CheckRow(label: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
-    FlatSurface(
-        onClick = onClick,
-        shape = RoundedCornerShape(24.dp),
-        container = stateTile(focused),
-        content = stateOnMenu(focused),
-        interactionSource = interaction,
-        enabled = enabled,
-        modifier = modifier.width(1080.dp).height(74.dp).alpha(if (enabled) 1f else DISABLED_ALPHA),
-    ) {
-        Row(
-            Modifier.fillMaxWidth().padding(PaddingValues(start = 32.dp, end = 28.dp)).align(Alignment.CenterStart),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(label, style = PackType.Menu, color = stateOnMenu(focused), maxLines = 1, modifier = Modifier.weight(1f))
-            Icon(ImageVector.vectorResource(R.drawable.ic_ui_chevron), contentDescription = null, tint = stateOnTile(focused), modifier = Modifier.size(28.dp))
-        }
     }
 }

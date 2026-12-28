@@ -27,9 +27,12 @@ import io.github.andrianleah.lanternfish.iconpack.data.InstalledApps
 import io.github.andrianleah.lanternfish.iconpack.data.LaunchableApp
 import io.github.andrianleah.lanternfish.iconpack.data.PackIndex
 import io.github.andrianleah.lanternfish.iconpack.data.missingApps
+import io.github.andrianleah.lanternfish.iconpack.report.Reports
+import io.github.andrianleah.lanternfish.iconpack.ui.BeforeAll
 import io.github.andrianleah.lanternfish.iconpack.ui.PackScreen
 import io.github.andrianleah.lanternfish.iconpack.ui.PackSection
 import io.github.andrianleah.lanternfish.iconpack.ui.PackTheme
+import io.github.andrianleah.lanternfish.iconpack.ui.ReportFromAbout
 import io.github.andrianleah.lanternfish.iconpack.ui.RequestSheet
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionIcons
 import io.github.andrianleah.lanternfish.iconpack.ui.SectionInfo
@@ -50,28 +53,41 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val version = installedVersion()
-        // It checks when the screen comes to the front (PackApp): the pack runs nothing in the background.
-        val updater = Updater(
-            GitHubReleases("LanternfishIconPack/$version"),
-            Version.parse(version) ?: Version(0, 0, 0),
-            ApkDownloader(File(cacheDir, "updates")),
-            UpdateInstaller(this),
-            lifecycleScope,
-        )
-        setContent { PackTheme { PackApp(version, updater) } }
+        val app = application as IconPackApp
+        val reports = app.reports
+        setContent {
+            PackTheme {
+                BeforeAll(reports) {
+                    val version = remember { installedVersion() }
+                    val updater = remember { updater(version) }
+                    PackApp(version, updater, reports, onSection = { app.run.section(it.inReport) })
+                }
+            }
+        }
     }
+
+    /** It checks when the screen comes to the front (PackApp): the pack runs nothing in the background. */
+    private fun updater(version: String) = Updater(
+        GitHubReleases("LanternfishIconPack/$version"),
+        Version.parse(version) ?: Version(0, 0, 0),
+        ApkDownloader(File(cacheDir, "updates")),
+        UpdateInstaller(this),
+        lifecycleScope,
+    )
 }
 
 /**
  * The screen with each section's panel; it opens on Icons. [updater] drives Updates (none in tests that don't need it:
- * the section then shows the version only). [installedApps] reads the apps the TV can launch, the system's own list
+ * the section then shows the version only) and [reports] what About reports. [onSection] hears of each section that shows.
+ * [installedApps] reads the apps the TV can launch, the system's own list
  * unless a test says otherwise.
  */
 @Composable
 internal fun PackApp(
     version: String,
     updater: Updater? = null,
+    reports: Reports? = null,
+    onSection: (PackSection) -> Unit = {},
     installedApps: (PackageManager) -> List<LaunchableApp> = InstalledApps::query,
 ) {
     var section by rememberSaveable { mutableStateOf(PackSection.ICONS) }
@@ -87,6 +103,8 @@ internal fun PackApp(
     var requesting by remember { mutableStateOf(false) }
     val sheetOpen = requesting && chosen.isNotEmpty()
     LaunchedEffect(sheetOpen) { if (!sheetOpen) requesting = false }
+    var reporting by remember { mutableStateOf(false) }
+    LaunchedEffect(section) { onSection(section) }
     val update = updater?.state?.collectAsState()?.value ?: UpdateState.NotChecked
     // Each time the pack comes to the front: a check when the last is old, or a step back from the system's screens.
     LifecycleResumeEffect(updater) {
@@ -97,7 +115,10 @@ internal fun PackApp(
     PackScreen(
         section,
         onSection = { section = it },
-        overlay = { if (sheetOpen) RequestSheet(chosen, onClose = { requesting = false }) },
+        overlay = {
+            if (sheetOpen) RequestSheet(chosen, onClose = { requesting = false })
+            if (reporting && reports != null) ReportFromAbout(reports, onClose = { reporting = false })
+        },
         badges = if (update.hasRelease()) setOf(PackSection.UPDATES) else emptySet(),
     ) { shown ->
         when (shown) {
@@ -122,7 +143,12 @@ internal fun PackApp(
                     }
                 },
             )
-            PackSection.INFO -> SectionInfo(version)
+            PackSection.INFO -> SectionInfo(
+                version,
+                lastCrash = reports?.last?.collectAsState()?.value?.crashedAt,
+                reporting = reporting,
+                onReport = { reporting = reports != null },
+            )
         }
     }
 }

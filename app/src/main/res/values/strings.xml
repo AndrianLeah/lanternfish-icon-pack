@@ -2,6 +2,7 @@
 <!-- English, the default. Every string has its Italian translation in values-it/strings.xml. -->
 <resources>
     <string name="app_name">Lanternfish Icon Pack</string>
+    <string name="close">Close</string>
 
     <!-- Sections -->
     <string name="section_icons">Icons</string>
@@ -23,7 +24,6 @@
     </plurals>
     <string name="request_scan">Scan with your phone: GitHub opens the request already filled in. You need a GitHub account.</string>
     <string name="request_qr">QR code of the request on GitHub</string>
-    <string name="request_close">Close</string>
     <string name="request_too_long">This request is too long for one code: choose fewer apps.</string>
 
     <!-- Updates -->
@@ -52,4 +52,16 @@
     <string name="info_source">Source code and requests</string>
     <string name="info_source_value">github.com/AndrianLeah/lanternfish-icon-pack</string>
     <string name="info_trademarks">Trademarks belong to their owners.</string>
+
+    <!-- The report of a crash, or of any other problem -->
+    <string name="report_name">Report a problem</string>
+    <string name="report_last">Last crash: %1$s</string>
+    <string name="report_crashed">Lanternfish Icon Pack\nclosed unexpectedly</string>
+    <string name="report_read">Scan the code with your phone, read the report there and choose how to send it.</string>
+    <string name="report_write">Scan the code with your phone, write what is wrong there and choose how to send it.</string>
+    <string name="report_note_crashed">Nothing is sent until you do. The report never names your apps.</string>
+    <string name="report_note_last">It is about the crash of %1$s at %2$s. It never names your apps.</string>
+    <string name="report_note_none">It has the pack’s version and this TV’s model, and never names your apps.</string>
+    <string name="report_continue">Continue</string>
+    <string name="report_qr">QR code of the report</string>
 </resources>

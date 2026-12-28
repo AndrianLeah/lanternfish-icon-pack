@@ -162,18 +162,6 @@ class PackScreenTest {
         title("Updates")
     }
 
-    /** About and Updates have nothing to focus yet: OK and → leave focus where it is. */
-    @Test
-    fun panelWithNothingToFocusKeepsFocusInTheSidebar() {
-        showPack()
-        repeat(3) { press(Key.DirectionDown) }
-        press(Key.DirectionCenter)
-        focused(PackSection.INFO)
-        press(Key.DirectionRight)
-        focused(PackSection.INFO)
-        title("About")
-    }
-
     @Test
     fun rightEntersThePanelAndLeftReturnsToTheOpenSection() {
         showWithFocusablePanel()

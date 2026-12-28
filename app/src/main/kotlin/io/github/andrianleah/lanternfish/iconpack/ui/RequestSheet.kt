@@ -4,7 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
@@ -80,8 +78,7 @@ internal fun RequestSheet(apps: List<LaunchableApp>, onClose: () -> Unit) {
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.6f))
             .testTag(PackTags.REQUEST_SHEET)
-            .focusProperties { onExit = { if (requestedFocusDirection in DpadDirections) cancelFocusChange() } }
-            .focusGroup(),
+            .keepsFocus(),
     ) {
         Column(
             Modifier
@@ -108,7 +105,7 @@ internal fun RequestSheet(apps: List<LaunchableApp>, onClose: () -> Unit) {
                     Text(stringResource(R.string.request_too_long), style = PackType.Menu, color = PackColors.ContentPrimary)
                 }
                 PillButton(
-                    label = stringResource(R.string.request_close),
+                    label = stringResource(R.string.close),
                     onClick = onClose,
                     modifier = Modifier.focusRequester(close).testTag(PackTags.CLOSE),
                 )

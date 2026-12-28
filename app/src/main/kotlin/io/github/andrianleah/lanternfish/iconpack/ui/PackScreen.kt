@@ -61,8 +61,8 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import io.github.andrianleah.lanternfish.iconpack.R
 
-/** The screen's sections, in the sidebar's order. */
-enum class PackSection { ICONS, TO_DRAW, UPDATES, INFO }
+/** The screen's sections, in the sidebar's order, and what a crash report calls each, whatever the TV's language. */
+enum class PackSection(val inReport: String) { ICONS("Icons"), TO_DRAW("To draw"), UPDATES("Updates"), INFO("About") }
 
 /** Test tags of the screen's parts. */
 internal object PackTags {
@@ -75,6 +75,7 @@ internal object PackTags {
     const val CHECK = "pack.updates.check"
     const val UPDATE_ACTION = "pack.updates.action"
     const val PROGRESS = "pack.updates.progress"
+    const val REPORT = "pack.report"
     fun section(section: PackSection) = "pack.section.${section.name}"
 
     /** The dot after a sidebar item's label, as on Updates when a newer version is out. */
@@ -143,7 +144,6 @@ fun PackScreen(
     val panel = remember { FocusRequester() }
     var inPanel by remember { mutableStateOf(false) }
     val sidebarFocus = remember { SidebarFocus() }
-    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val currentSection by rememberUpdatedState(section)
     val panelScope = remember { PanelScope { sidebar.getValue(currentSection).requestFocus() } }
 
@@ -171,13 +171,7 @@ fun PackScreen(
             .fillMaxSize()
             // OLED black whatever the window shows.
             .background(PackColors.Background)
-            .onPreviewKeyEvent { event ->
-                if (event.key != Key.Back || backDispatcher == null) return@onPreviewKeyEvent false
-                // Both halves are consumed, so Compose never turns Back into a focus move; the release goes to the
-                // activity's Back, which comes to the handler above while focus is in the panel.
-                if (event.type == KeyEventType.KeyUp) backDispatcher.onBackPressed()
-                true
-            },
+            .then(backToHandlers()),
     ) {
         Text(
             stringResource(R.string.app_name),
@@ -231,6 +225,23 @@ fun PackScreen(
         overlay()
     }
 }
+
+/** Sends the remote's Back to the activity's handlers, the newest first. */
+@Composable
+internal fun backToHandlers(): Modifier {
+    val dispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher ?: return Modifier
+    return Modifier.onPreviewKeyEvent { event ->
+        if (event.key != Key.Back) return@onPreviewKeyEvent false
+        // Both halves are consumed, so Compose never turns Back into a focus move.
+        if (event.type == KeyEventType.KeyUp) dispatcher.onBackPressed()
+        true
+    }
+}
+
+/** For what covers the screen: no key of the D-pad takes focus out of it. */
+internal fun Modifier.keepsFocus(): Modifier = this
+    .focusProperties { onExit = { if (requestedFocusDirection in DpadDirections) cancelFocusChange() } }
+    .focusGroup()
 
 /** A section's panel: its title and description, then its body. */
 @Composable
@@ -385,5 +396,34 @@ internal fun PillButton(
             maxLines = 1,
             modifier = Modifier.align(Alignment.Center).padding(horizontal = 36.dp),
         )
+    }
+}
+
+/**
+ * Lanternfish's setting row of kind Value: a label, its [value] if it has one, and the chevron; faded and inert while
+ * [enabled] is off.
+ */
+@Composable
+internal fun ValueRow(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, value: String? = null, enabled: Boolean = true) {
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    FlatSurface(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        container = stateTile(focused),
+        content = stateOnMenu(focused),
+        interactionSource = interaction,
+        enabled = enabled,
+        modifier = modifier.width(1080.dp).height(74.dp).alpha(if (enabled) 1f else DISABLED_ALPHA),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 32.dp, end = 28.dp).align(Alignment.CenterStart),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(label, style = PackType.Menu, color = stateOnMenu(focused), maxLines = 1, modifier = Modifier.weight(1f))
+            if (value != null) Text(value, style = PackType.Secondary, color = stateOnTile(focused), maxLines = 1)
+            Icon(ImageVector.vectorResource(R.drawable.ic_ui_chevron), contentDescription = null, tint = stateOnTile(focused), modifier = Modifier.size(28.dp))
+        }
     }
 }
