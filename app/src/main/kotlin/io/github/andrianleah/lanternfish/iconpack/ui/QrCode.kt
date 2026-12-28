@@ -24,15 +24,25 @@ internal const val QR_CARD_DP = 540
 /** The light margin around a code, in modules, as the QR standard asks. */
 private const val QUIET_ZONE = 4
 
+/** The fewest digits that are worth a segment of their own, which has a header. */
+private const val LONG_RUN = 20
+
 /**
  * [text] as a QR code at error correction level L, its quiet zone included: one array per row, true for a dark
  * module. A lit screen has no dirt or damage to correct, so the lowest level gives the smallest code and the largest
- * modules. Throws a [DataTooLongException] when the text is too long for the largest code.
+ * modules. A long run of digits at its end, as a report's link has, is written as digits, in less than half the room.
+ * Throws a [DataTooLongException] when the text is too long for the largest code.
  */
 fun qrMatrix(text: String): List<BooleanArray> {
+    val digits = text.takeLastWhile { it in '0'..'9' }
+    val segments = if (digits.length < LONG_RUN) {
+        QrSegment.makeSegments(text)
+    } else {
+        QrSegment.makeSegments(text.dropLast(digits.length)) + QrSegment.makeNumeric(digits)
+    }
     // Exactly L: left to itself, the encoder raises the level whenever the code's size allows it.
     val code = QrEncoder.encodeSegments(
-        QrSegment.makeSegments(text),
+        segments,
         QrEncoder.Ecc.LOW,
         QrEncoder.MIN_VERSION,
         QrEncoder.MAX_VERSION,

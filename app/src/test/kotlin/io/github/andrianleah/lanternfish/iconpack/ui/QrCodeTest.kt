@@ -42,6 +42,17 @@ class QrCodeTest {
         assertTrue(matrix[4][4] && matrix[4][10] && matrix[10][4] && !matrix[5][5])
     }
 
+    /** As the link of a crash report: the most digits it may have, `ReportLinks`, are those of the last code of 89 modules. */
+    @Test
+    fun aLongRunOfDigitsAtTheEndIsWrittenAsDigits() {
+        fun link(digits: Int) = "https://andrianleah.github.io/lanternfish-icon-pack/report/#" + "1234567890".repeat(158).take(digits)
+        val longest = qrMatrix(link(1_575))
+        assertEquals(89 + 2 * 4, longest.size)
+        assertEquals(link(1_575), readQr(longest).text)
+        assertEquals("one digit more", 93 + 2 * 4, qrMatrix(link(1_576)).size)
+        assertEquals("nothing but digits", "0123456789", readQr(qrMatrix("0123456789")).text)
+    }
+
     /** The sheet draws the code 540 design px wide: whole pixels to a module, at 1080p and at 720p (density 0.667). */
     private fun moduleSize(modules: Int, density: Float) = floor(QR_CARD_DP * density / modules).toInt()
 
