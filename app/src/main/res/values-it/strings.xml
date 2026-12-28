@@ -59,8 +59,8 @@
     <string name="report_name">Segnala un problema</string>
     <string name="report_last">Ultimo crash: %1$s</string>
     <string name="report_crashed">Lanternfish Icon Pack\nsi è chiuso all’improvviso</string>
-    <string name="report_read">Inquadra il codice con il telefono, leggi il rapporto e scegli come inviarlo.</string>
-    <string name="report_write">Inquadra il codice con il telefono, scrivi che cosa non va e scegli come inviarlo.</string>
+    <string name="report_read">Inquadra il codice con il telefono, leggi il rapporto e scegli&#160;come&#160;inviarlo.</string>
+    <string name="report_write">Inquadra il codice con il telefono, scrivi che cosa non va e scegli&#160;come&#160;inviarlo.</string>
     <string name="report_note_crashed">Non parte niente finché non lo invii tu. Il rapporto non nomina le tue app.</string>
     <string name="report_note_last">Riguarda il crash del %1$s, ore %2$s. Non nomina le tue app.</string>
     <string name="report_note_none">Ha la versione del pacchetto e il modello della TV, e non nomina le tue app.</string>

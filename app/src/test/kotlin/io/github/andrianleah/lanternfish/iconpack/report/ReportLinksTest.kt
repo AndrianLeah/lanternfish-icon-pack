@@ -10,13 +10,15 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.security.MessageDigest
 import kotlin.random.Random
 
 /** The link that carries a report, against the examples that the page of the site is tested with too. */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = android.app.Application::class)
 class ReportLinksTest {
-    private val links = ReportLinks(File("../site/report/words/words-1.txt").readBytes())
+    private val words = File("../site/report/words/words-1.txt").readBytes()
+    private val links = ReportLinks(words)
     private val String.digits get() = substringAfter('#')
 
     @Test
@@ -30,6 +32,13 @@ class ReportLinksTest {
             assertEquals(report, links.textIn(made))
             assertEquals("${example.getString("name")} is now $made", report, links.textIn(example.getString("link")))
         }
+    }
+
+    /** A TV goes on writing with the words its version was built with: better ones are a new file with a new number. */
+    @Test
+    fun theWordsOfAVersionNeverChange() {
+        val hash = MessageDigest.getInstance("SHA-256").digest(words).joinToString("") { "%02x".format(it) }
+        assertEquals("c975d8d90f0d2654ff956c921c8143d735dd06c4fd7e6cb62902f4bf517f2e7f", hash)
     }
 
     @Test

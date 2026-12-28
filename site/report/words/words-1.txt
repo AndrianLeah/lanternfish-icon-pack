@@ -1,4 +1,3 @@
-at libGLESv2_mtk.so 
 at libGLESv2.so 
 at libEGL.so 
 at libgui.so 
@@ -8,31 +7,20 @@ at libandroid_runtime.so
 at libutils.so android::Thread::_threadLoop(void*)+
 at libhwui.so android::uirenderer::renderthread::RenderThread::threadLoop()+
 at libhwui.so android::uirenderer::renderthread::
-at libart.so art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+
-at libart.so art_quick_invoke_stub+
 at libart.so art_quick_generic_jni_trampoline+
 at libart.so art::Runtime::Abort(char const*)+
 at libc.so __pthread_start(void*)+
 at libc.so __start_thread+
 at libc.so syscall+
 at libc.so abort+
-at [vdso] __kernel_vsyscall+
 at app_process32 _start+
-at app_process32 main+
-at boot-framework.oat android.app.ActivityThread.main+
-at boot-framework.oat android.app.NativeActivity.onWindowFocusChangedNative [DEDUPED]+
-at boot-framework.oat android.os.Looper.loop+
 at boot-framework.oat android.os.MessageQueue.next+
-at boot-framework.oat art_jni_trampoline+
 at boot-framework.oat com.android.internal.os.Zygote$MethodAndArgsCaller.run+
-at boot-framework.oat com.android.internal.os.ZygoteInit.main+
 at boot.oat java.lang.Class.getDeclaredMethodInternal [DEDUPED]+
 at framework.jar android.os.Looper.loop+
-at libandroid_runtime.so _JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+
 at libandroid_runtime.so _ZN7_JNIEnv20CallStaticVoidMethodEP7_jclassP10_jmethodIDz+
 at libandroid_runtime.so _ZN7android14AndroidRuntime5startEPKcRKNS_6VectorINS_7String8EEEb+
 at libandroid_runtime.so _ZN7androidL38android_os_MessageQueue_nativePollOnceEP7_JNIEnvP8_jobjectxi+
-at libandroid_runtime.so android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+
 at libandroid_runtime.so android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long long, int)+
 at libart.so MterpInvokeVirtual+
 at libart.so _ZN3art12InvokeMethodERKNS_33ScopedObjectAccessAlreadyRunnableEP8_jobjectS4_S4_j+
@@ -41,13 +29,7 @@ at libart.so _ZN3art3JNI21CallStaticVoidMethodVEP7_JNIEnvP7_jclassP10_jmethodIDP
 at libart.so _ZN3art9ArtMethod6InvokeEPNS_6ThreadEPjjPNS_6JValueEPKc+
 at libart.so _ZN3artL13Method_invokeEP7_JNIEnvP8_jobjectS3_S3_+
 at libart.so _ZN3artL18InvokeWithArgArrayERKNS_33ScopedObjectAccessAlreadyRunnableEPNS_9ArtMethodEPNS_8ArgArrayEPNS_6JValueEPKc+
-at libart.so art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, char*)+
-at libart.so art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, char*)+
-at libart.so art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)+
 at libart.so art::interpreter::ArtInterpreterToInterpreterBridge(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame*, art::JValue*)+
-at libart.so art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.llvm.10827788305307183576)+
-at libart.so art_quick_invoke_static_stub+
-at libart.so bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)+
 at libart.so bool art::interpreter::DoCall<false, true>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)+
 at libart.so mterp_op_invoke_virtual+
 at libc.so __epoll_pwait+
@@ -58,8 +40,6 @@ at libutils.so _ZN7android6Looper8pollOnceEiPiS1_PPv+
 at libutils.so _ZN7android6Looper9pollInnerEi+
 at libutils.so android::Looper::pollInner(int)+
 at libutils.so android::Looper::pollOnce(int, int*, int*, void**)+
-SIGSEGV
-SIGABRT
 SIGBUS
 SIGILL
 SIGFPE
@@ -73,36 +53,46 @@ java.lang.StackOverflowError
 java.lang.AssertionError
 java.lang.SecurityException
 java.lang.ArithmeticException
-java.lang.NumberFormatException
 java.lang.UnsupportedOperationException
 java.util.concurrent.TimeoutException
 java.util.concurrent.ExecutionException
 java.util.concurrent.RejectedExecutionException
 java.util.ConcurrentModificationException
-java.util.NoSuchElementException
 java.io.IOException
 android.os.DeadObjectException
 android.app.RemoteServiceException
 android.view.WindowManager$BadTokenException
-android.database.sqlite.SQLiteException
-android.database.sqlite.SQLiteFullException
-android.media.MediaCodec$CodecException
 java.lang.OutOfMemoryError: pthread_create (1040KB stack) failed: Try again
 java.lang.OutOfMemoryError: Failed to allocate a  byte allocation with  free bytes and  until OOM
 java.lang.StringIndexOutOfBoundsException
 java.lang.ArrayIndexOutOfBoundsException: length=; index=
-java.lang.IndexOutOfBoundsException: Index  out of bounds for length 
 java.lang.IndexOutOfBoundsException: Index: , Size: 
 java.lang.ClassCastException:  cannot be cast to 
 java.lang.NullPointerException: Attempt to read from field '' on a null object reference in method '
 java.lang.NullPointerException: Attempt to invoke interface method '' on a null object reference
 java.lang.NullPointerException: Attempt to invoke virtual method '' on a null object reference
-java.lang.IllegalArgumentException
-java.lang.IllegalStateException
 java.lang.RuntimeException
 wrapped in java.lang.
 … more lines
-at android.media.MediaCodec.native_configure:native
+io.github.andrianleah.lanternfish.iconpack.MainActivity
+at an unknown place 
+java.lang.IndexOutOfBoundsException: Index  out of bounds for length 
+java.lang.NullPointerException
+java.util.NoSuchElementException
+android.system.ErrnoException
+wrapped in java.io.FileNotFoundException
+android.system.GaiException
+wrapped in java.net.UnknownHostException
+java.net.ConnectException
+java.lang.NumberFormatException
+android.content.pm.PackageManager$NameNotFoundException
+wrapped in java.lang.IllegalStateException
+java.lang.OutOfMemoryError: Failed to allocate a  byte allocation with  free bytes and MB until OOM, target footprint , growth limit 
+SIGSEGV
+SIGABRT
+Not answering
+java.lang.IllegalArgumentException
+java.lang.IllegalStateException
 at android.os.BinderProxy.transactNative:
 at java.lang.System.nanoTime:
 at java.util.concurrent.FutureTask.run:
@@ -130,8 +120,6 @@ at java.lang.String.substring:
 at android.os.Handler.post:
 at android.os.MessageQueue.nativeWake:native
 at android.content.pm.IPackageManager$Stub$Proxy.getPackageInfo:
-at android.app.ApplicationPackageManager.getPackageInfoAsUser:
-at android.app.ApplicationPackageManager.getPackageInfo:
 at java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill:
 at java.util.concurrent.SynchronousQueue.poll:
 at java.util.concurrent.ThreadPoolExecutor.getTask:
@@ -143,8 +131,6 @@ at android.view.ThreadedRenderer.destroyHardwareResources:
 at android.app.servertransaction.TransactionExecutor.executeLifecycleState:
 at android.view.Choreographer.postCallback:
 at android.view.Choreographer.postCallbackDelayed:
-at android.view.ViewRootImpl$InputStage.onDeliverToNext:
-at android.view.ViewRootImpl$InputStage.apply:
 at javax.security.auth.x500.X500Principal.<init>:
 at sun.security.x509.X500Name.parseDER:
 at sun.security.x509.RDN.<init>:
@@ -169,19 +155,12 @@ at sun.security.provider.certpath.PolicyChecker.check:
 at java.net.InetAddress.getAllByName:
 at java.net.Inet6AddressImpl.lookupAllHostAddr:
 at java.net.Inet6AddressImpl.lookupHostByName:
-at libcore.io.ForwardingOs.android_getaddrinfo:
-at libcore.io.Linux.android_getaddrinfo:native
 at java.util.regex.Pattern.split:
 at android.content.res.ResourcesImpl.loadXmlResourceParser:
 at android.content.res.AssetManager.openXmlBlockAsset:
 at android.content.Context.getDrawable:
 at android.content.res.Configuration.equals:
-at libcore.io.ForwardingOs.open:
-at libcore.io.BlockGuardOs.open:
 at java.io.FileOutputStream.<init>:
-at android.app.ActivityThread$AndroidOs.open:
-at libcore.io.Linux.open:native
-at libcore.io.IoBridge.open:
 at sun.security.provider.certpath.RevocationChecker.checkOCSP:
 at android.os.Handler.sendMessageDelayed:
 at java.util.concurrent.SynchronousQueue$TransferStack.transfer:
@@ -214,8 +193,6 @@ at com.android.org.conscrypt.NativeCrypto.X509_verify:native
 at com.android.org.conscrypt.OpenSSLX509Certificate.verifyOpenSSL:
 at com.android.org.conscrypt.OpenSSLX509Certificate.verify:
 at android.view.Choreographer$CallbackQueue.addCallbackLocked:
-at android.view.ViewRootImpl$InputStage.deliver:
-at android.view.ViewRootImpl$AsyncInputStage.forward:
 at com.android.org.conscrypt.TrustManagerImpl.<init>:
 at android.graphics.drawable.DrawableInflater.inflateFromXmlForDensity:
 at android.graphics.drawable.LayerDrawable.inflateLayers:
@@ -293,9 +270,7 @@ at com.android.org.conscrypt.OpenSSLSocketImpl.startHandshake:
 at com.android.org.conscrypt.NativeCrypto.SSL_do_handshake:native
 at android.app.ActivityThread.-wrap11:
 at android.app.Instrumentation.callActivityOnCreate:
-at android.os.MessageQueue.nativePollOnce:native
 at sun.security.provider.certpath.PKIXMasterCertPathValidator.validate:
-at android.os.MessageQueue.next:
 at android.view.View.dispatchAttachedToWindow:
 at android.app.ActivityThread.performLaunchActivity:
 at java.lang.System.nanoTime:native
@@ -328,45 +303,103 @@ at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFro
 at android.view.ViewGroup.dispatchAttachedToWindow:
 at sun.security.provider.certpath.PKIXCertPathValidator.validate:
 at com.android.org.conscrypt.TrustManagerImpl.checkTrusted:
-at android.view.ViewGroup.recreateChildDisplayList:
-at android.view.View.draw:
-at android.view.ViewGroup.dispatchGetDisplayList:
-at android.view.ThreadedRenderer.updateViewTreeDisplayList:
-at android.view.ThreadedRenderer.updateRootDisplayList:
-at android.view.ThreadedRenderer.draw:
 at com.android.org.conscrypt.ConscryptEngine.unwrap:
-at android.view.ViewRootImpl.draw:
 at com.android.org.conscrypt.TrustManagerImpl.checkTrustedRecursive:
-at android.view.ViewRootImpl.performDraw:
-at android.view.View.updateDisplayListIfDirty:
-at android.view.ViewRootImpl.performTraversals:
-at android.view.ViewRootImpl.doTraversal:
-at android.view.ViewRootImpl$TraversalRunnable.run:
 at java.util.concurrent.ThreadPoolExecutor.runWorker:
 at java.lang.Thread.run:
 at java.util.concurrent.ThreadPoolExecutor$Worker.run:
 at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run:
 at com.android.internal.os.Zygote$MethodAndArgsCaller.run:
-at android.view.Choreographer$CallbackRecord.run:
-at android.view.Choreographer.doCallbacks:
-at android.view.Choreographer$FrameDisplayEventReceiver.run:
-at android.view.Choreographer.doFrame:
-at android.os.Handler.handleCallback:
 at com.android.internal.os.ZygoteInit.main:
-at android.app.ActivityThread.main:
 at java.lang.reflect.Method.invoke:native
-at android.os.Handler.dispatchMessage:
-at android.os.Looper.loop:
 No interface method  cannot be cast to  on a null object reference
 wrapped in java.lang.RuntimeException
-Not answering
 Closed for lack of memory
-Last time: stopped on Player, no error found
-When: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2028, Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2026, Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2027, 
-Page: none yet, Report, Who, SignIn, Update, SearchAll, Settings, Search, Category, Browse, Clip, Vod, Channel, Following, Player,  h after the start
-Page: Player,  s after the start
-Page: Following,  min after the start
+at libcore.io.Linux.open:native
+at libcore.io.ForwardingOs.open:
+at libcore.io.BlockGuardOs.open:
+at android.app.ActivityThread$AndroidOs.open:
+at libcore.io.IoBridge.open:
+at libcore.io.Linux.android_getaddrinfo:native
+at libcore.io.ForwardingOs.android_getaddrinfo:
+at libcore.io.BlockGuardOs.android_getaddrinfo:
+at android.app.ApplicationPackageManager.getPackageInfoAsUser:
+at android.app.ApplicationPackageManager.getPackageInfo:
+at android.view.ViewGroup.dispatchKeyEvent:
+at android.app.Activity.dispatchKeyEvent:
+at android.view.ViewRootImpl$ViewPostImeInputStage.processKeyEvent:
+at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess:
+at android.view.ViewRootImpl$InputStage.deliver:
+at android.view.ViewRootImpl$InputStage.onDeliverToNext:
+at android.view.ViewRootImpl$InputStage.forward:
+at android.view.ViewRootImpl$AsyncInputStage.forward:
+at android.view.ViewRootImpl$InputStage.apply:
+at android.view.ViewRootImpl$AsyncInputStage.apply:
+at android.view.ViewRootImpl$ImeInputStage.onFinishedInputEvent:
+at android.view.inputmethod.InputMethodManager$PendingEvent.run:
+at android.view.inputmethod.InputMethodManager.invokeFinishedInputEventCallback:
+at android.view.inputmethod.InputMethodManager.finishedInputEvent:
+at android.view.inputmethod.InputMethodManager$ImeInputEventSender.onInputEventFinished:
+at android.view.InputEventSender.dispatchInputEventFinished:
+at android.os.MessageQueue.nativePollOnce:native
+at android.os.MessageQueue.next:
+at [vdso] __kernel_vsyscall+
+at boot-framework.oat art_jni_trampoline+
+at libart.so art_quick_invoke_static_stub+
+at libart.so art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+
+at libart.so art::interpreter::ArtInterpreterToCompiledCodeBridge(art::Thread*, art::ArtMethod*, art::ShadowFrame*, unsigned short, art::JValue*)+
+at libart.so bool art::interpreter::DoCall<false, false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, art::JValue*)+
+at libart.so MterpInvokeStatic+
+at libart.so mterp_op_invoke_static+
+at libart.so MterpInvokeVirtualQuick+
+at libart.so mterp_op_invoke_virtual_quick+
+at libart.so art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.llvm.10827788305307183576)+
+at libart.so art::interpreter::EnterInterpreterFromEntryPoint(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame*)+
+at libart.so artQuickToInterpreterBridge+
+at libart.so art_quick_to_interpreter_bridge+
+at libart.so art_quick_invoke_stub+
+at libart.so MterpInvokeInterface+
+at libart.so mterp_op_invoke_interface+
+at boot-framework.oat android.os.Handler.dispatchMessage+
+at boot-framework.oat android.os.Looper.loop+
+at boot-framework.oat android.app.ActivityThread.main+
+at libart.so art::InvokeMethod(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jobject*, _jobject*, unsigned int)+
+at libart.so art::Method_invoke(_JNIEnv*, _jobject*, _jobject*, _jobjectArray*)+
+at boot-framework.oat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run+
+at boot-framework.oat com.android.internal.os.ZygoteInit.main+
+at libart.so art::JValue art::InvokeWithVarArgs<art::ArtMethod*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, art::ArtMethod*, char*)+
+at libart.so art::JValue art::InvokeWithVarArgs<_jmethodID*>(art::ScopedObjectAccessAlreadyRunnable const&, _jobject*, _jmethodID*, char*)+
+at libart.so art::JNI<true>::CallStaticVoidMethodV(_JNIEnv*, _jclass*, _jmethodID*, char*)+
+at libandroid_runtime.so _JNIEnv::CallStaticVoidMethod(_jclass*, _jmethodID*, ...)+
+at libandroid_runtime.so android::AndroidRuntime::start(char const*, android::Vector<android::String8> const&, bool)+
+at app_process32 main+
+at android.view.View.draw:
+at android.view.View.updateDisplayListIfDirty:
+at android.view.ViewGroup.recreateChildDisplayList:
+at android.view.ViewGroup.dispatchGetDisplayList:
+at android.view.ThreadedRenderer.updateViewTreeDisplayList:
+at android.view.ThreadedRenderer.updateRootDisplayList:
+at android.view.ThreadedRenderer.draw:
+at android.view.ViewRootImpl.draw:
+at android.view.ViewRootImpl.performDraw:
+at android.view.ViewRootImpl.performTraversals:
+at android.view.ViewRootImpl.doTraversal:
+at android.view.ViewRootImpl$TraversalRunnable.run:
+at android.view.Choreographer$CallbackRecord.run:
+at android.view.Choreographer.doCallbacks:
+at android.view.Choreographer.doFrame:
+at android.view.Choreographer$FrameDisplayEventReceiver.run:
+at android.os.Handler.handleCallback:
+at android.os.Handler.dispatchMessage:
+at android.os.Looper.loop:
+at android.app.ActivityThread.main:
+When: Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2029, Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2028, Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2026, Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec 2027, 
+Section: none, 0 s after the start
+Section: Updates, 1 h after the start
+Section: About, 1 min after the start
+Section: To draw,  min after the start
+Section: Icons,  s after the start
 TV: Google Chromecast HD, Google TV Streamer, TCL Smart TV, Hisense, Philips, Sony BRAVIA 4K, onn. 4K, Xiaomi MiTV-, Xiaomi MIBOX4, Amazon AFTMM, NVIDIA SHIELD Android TV, Android 14, 64-bit, Android 12, 64-bit, Android 10, 32-bit, Android 8.0.0, 32-bit, Android 9, 32-bit, Android 11, 32-bit, Android 11, 64-bit
 Memory:  MB free of 1.9 GB
 Memory:  MB free of 2.9 GB
-Xtra TV 0.10.
+Lanternfish Icon Pack 1.
