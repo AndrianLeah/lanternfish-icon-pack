@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base href="$base">
+<script>
+/* An app that opens the code of a report may write its "#" as "%23": the report is still in the address. */
+const cut = /^(\/lanternfish-icon-pack\/report\/)%23(\d+)/.exec(location.pathname);
+if (cut) location.replace(cut[1] + "#" + cut[2]);
+</script>
+<title>Page not found - Lanternfish Icon Pack</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="$css">
+<link rel="stylesheet" href="report/$report_css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">$logo</svg>
+<div class="page">
+<header class="top">
+  <a class="brand" href="./"><span class="logo"><svg class="glyph" aria-hidden="true"><use href="#i-lanternfish"/></svg></span>Lanternfish Icon Pack</a>
+  <a class="btn outlined" href="$repo">GitHub</a>
+</header>
+<main>
+  <div class="send">
+    <div class="words">
+      <h1>Page not found</h1>
+      <p class="lead">There is nothing at this address.</p>
+    </div>
+    <a class="btn tonal about" href="./">About the icon pack</a>
+  </div>
+</main>
+</div>
+</body>
+</html>

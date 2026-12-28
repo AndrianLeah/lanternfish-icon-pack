@@ -1,0 +1,73 @@
+/* The page of a report, as the page "Report" of design/landing.figcraft draws it: one column, and in a wide window what is
+   written beside what the report says. What it shares with the landing is in style.css. */
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 640px; padding-top: 24px; }
+.send, .words, .ask, .says, .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.send { gap: 24px; }
+h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.015em; }
+label, h2 { display: block; margin: 0; font: 700 18px/24px var(--font); letter-spacing: 0; }
+
+/* What shows: nothing until the link is read, then the report or why there is none. Each rule by itself: an old browser drops
+   a whole list for one selector that it doesn't know. */
+html[data-shows="reading"] main { visibility: hidden; }
+html:not([data-shows="report"]) .of-report { display: none; }
+html:not([data-shows="report"]) .ask { display: none; }
+html:not([data-shows="report"]) .ways { display: none; }
+html:not([data-shows="report"]) .says { display: none; }
+html[data-shows="report"] .about { display: none; }
+html:not([data-shows="nothing"]) .nothing { display: none; }
+html:not([data-shows="unloaded"]) .unloaded { display: none; }
+html[data-shows="report"] .old { display: none; }
+html[data-shows="nothing"] .old { display: none; }
+html[data-shows="unloaded"] .old { display: none; }
+
+/* What is written, and the ways to send it */
+textarea {
+  display: block; width: 100%; min-height: 96px; max-height: 60vh; margin: 0; padding: 16px 20px;
+  border: 0; border-radius: 28px; background: var(--surface-container-high); color: var(--on-surface);
+  font: 400 16px/24px var(--font); resize: none; field-sizing: content;
+}
+textarea::placeholder { color: var(--on-surface-variant); opacity: 1; }
+textarea:focus { outline: 2px solid var(--primary); }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; }
+.ways > * { flex: 1 0 100%; margin: 0; }
+.public { order: 1; color: var(--on-surface-variant); font-weight: 500; font-size: 13px; line-height: 18px; }
+#share, #copy { flex: 1 1 0; order: 2; }
+.said, #by-hand { order: 3; }
+#by-hand { max-height: 172px; font: 400 13px/20px ui-monospace, Consolas, Menlo, monospace; } /* Low: all of it is chosen already. */
+
+/* Both of its words are there, one of them unseen: it stays as wide as it is */
+#copy { display: inline-grid; }
+#copy span { grid-area: 1 / 1; }
+#copy.done { border-color: var(--outline-variant); background: none; color: var(--on-surface); }
+#copy .after, #copy.done .before { visibility: hidden; }
+#copy.done .after { visibility: visible; }
+
+/* What the report says */
+.card { padding: 20px; border-radius: 28px; background: var(--surface-container); font-size: 14px; line-height: 20px; }
+.card dl { display: grid; grid-template-columns: minmax(76px, max-content) minmax(0, 1fr); gap: 12px; margin: 0; }
+.card dt { color: var(--on-surface-variant); }
+.card dd { margin: 0; overflow-wrap: anywhere; }
+.card hr { width: 100%; height: 1px; margin: 0; border: 0; background: var(--outline-variant); }
+#lines { margin: 0; overflow-x: auto; font: 400 12px/18px ui-monospace, Consolas, Menlo, monospace; scrollbar-width: thin; scrollbar-color: var(--outline-variant) transparent; }
+#lines:not(.all) .rest { display: none; }
+/* A finger's room above and under it, taken from the card's own */
+.more { justify-self: start; margin: -12px 0; padding: 12px 0; border: 0; background: none; color: var(--primary); font: 600 14px/20px var(--font); cursor: pointer; }
+.more:hover { text-decoration: underline; }
+
+@media (min-width: 600px) {
+  main { padding-top: 48px; }
+  .about { justify-self: start; }
+  #issue, #share, #copy { flex: none; order: 0; }
+}
+
+@media (min-width: 1100px) {
+  main { gap: 64px; }
+  h1 { font-size: 64px; line-height: 72px; letter-spacing: -0.02em; }
+  .words { gap: 20px; }
+  .send { gap: 32px; }
+  .card { padding: 24px; }
+  html[data-shows="report"] main { grid-template-columns: 480px minmax(0, 1fr); align-items: start; max-width: none; }
+  #lines { font-size: 13px; line-height: 20px; }
+  #lines .rest { display: inline !important; }
+  .more { display: none; }
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* What to show is known once the link is read; until then nothing does. When a script doesn't come, or this browser can't
+   run it, the page has words for that. */
+var shows = document.documentElement.dataset;
+shows.shows = "reading";
+function failed(why) {
+  if (shows.shows === "reading") shows.shows = why;
+}
+addEventListener("error", function () { failed("old"); });
+addEventListener("unhandledrejection", function () { failed("old"); });
+</script>
+<script nomodule>failed("old");</script>
+<title>Report - Lanternfish Icon Pack</title>
+<meta name="description" content="Shows the report that Lanternfish Icon Pack put in a link on a TV, and helps to send it.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/$font" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../$css">
+<link rel="stylesheet" href="$report_css">
+$words
+<script type="module" src="$report_js" onerror="failed('unloaded')"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">$logo</svg>
+<div class="page">
+<header class="top">
+  <a class="brand" href="../"><span class="logo"><svg class="glyph" aria-hidden="true"><use href="#i-lanternfish"/></svg></span>Lanternfish Icon Pack</a>
+  <a class="btn outlined" href="$repo">GitHub</a>
+</header>
+<main>
+  <div class="send">
+    <div class="words">
+      <h1>No report here</h1>
+      <p class="lead of-report"></p>
+      <p class="lead nothing">This link came without its report. Scan the code on the TV again, or ask for the whole link.</p>
+      <p class="lead old">This browser can’t read the report. Open the link in another one.</p>
+      <p class="lead unloaded">This page did not load completely. Check the connection, then reload it.</p>
+    </div>
+    <a class="btn tonal about" href="../">About the icon pack</a>
+    <div class="ask">
+      <label for="written"></label>
+      <textarea id="written" rows="2"></textarea>
+    </div>
+    <div class="ways">
+      <a class="btn filled" id="issue" href="$repo/issues/new">Open a GitHub issue</a>
+      <button class="btn tonal" id="share" type="button">Share</button>
+      <button class="btn tonal" id="copy" type="button"><span class="before">Copy</span><span class="after">Copied</span></button>
+      <p class="public">GitHub is public, and you need an account there.</p>
+      <p class="said sr-only" role="status"></p>
+      <textarea id="by-hand" aria-label="What the report says" readonly hidden></textarea>
+    </div>
+  </div>
+  <section class="says" aria-labelledby="says">
+    <h2 id="says">What the report says</h2>
+    <div class="card">
+      <dl></dl>
+      <hr>
+      <pre id="lines" tabindex="0" role="region" aria-label="Lines of the error"><span class="first"></span><span class="rest"></span></pre>
+      <button class="more" type="button" aria-expanded="false" aria-controls="lines"></button>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

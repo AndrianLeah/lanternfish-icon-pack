@@ -1,22 +1,25 @@
-"""Builds the landing page into _site/ (or the folder given with --out), for GitHub Pages.
+"""Builds the site into _site/ (or the folder given with --out), for GitHub Pages: the landing page, the page that shows a
+crash report (site/report) and the one for an address that isn't there.
 
-site/index.html, site/style.css and site/app.js are templates: the page gets every icon of svg/ as a symbol, its name,
+The pages and site/style.css are templates: the landing gets every icon of svg/ as a symbol, its name,
 packages and category from packages.json, the category chips and sections and the hero's mosaic; the stylesheet gets the
-cookie shape. The stylesheet and the script are written under names that carry a hash of their content, so a new
-deploy never runs with an old copy from the browser's cache. The page uses relative paths only: Pages serves it under
-/lanternfish-icon-pack/.
+cookie shape. The stylesheets and the scripts are written under names that carry a hash of their content, so a
+new deploy never runs with an old copy from the browser's cache; a report's words keep their names, since once released they
+never change. The pages use relative paths only: Pages serves them under /lanternfish-icon-pack/.
 """
 import argparse
 import hashlib
 import html
 import json
 import math
+import re
 import shutil
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from string import Template
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_drawables import load_packages  # noqa: E402
@@ -120,6 +123,14 @@ def hashed(source: Path, out: Path, text: str) -> str:
     return name
 
 
+def script(source: Path, out: Path) -> str:
+    """hashed() of a module, after the modules it imports: what one of them changes is a new name for both."""
+    def imported(match: re.Match) -> str:
+        folder, _, _ = match[0].rpartition("/")
+        return f"{folder}/{script(source.parent / match[0], out / folder)}"
+    return hashed(source, out, re.sub(r'(?<=from ")[^"]+(?=")', imported, source.read_text(encoding="utf-8")))
+
+
 def favicon(icon: dict) -> str:
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><style>path{fill:#7A5900}'
             '@media (prefers-color-scheme:dark){path{fill:#F2BF4E}}</style>'
@@ -136,15 +147,25 @@ def build(out: Path, root: Path = ROOT) -> None:
     shutil.rmtree(out, ignore_errors=True)
     (out / "fonts").mkdir(parents=True)
     css = hashed(site / "style.css", out, Template((site / "style.css").read_text(encoding="utf-8")).substitute(cookie=cookie()))
-    js = hashed(site / "app.js", out, (site / "app.js").read_text(encoding="utf-8"))
     chips = [chip("all", "All", len(icons), True)] + [chip(slug(c), c, len(groups[c]), False) for c in CATEGORIES]
     mosaic = "".join(f'<div class="cell {shape}{" strong" if strong else ""}">{use(name)}</div>' for name, shape, strong in MOSAIC)
-    page = Template((site / "index.html").read_text(encoding="utf-8")).substitute(
-        count=len(icons), site_url=SITE_URL, repo=REPO, request=html.escape(REQUEST), font=FONT, css=css, js=js,
-        sprite="".join(symbol(i) for i in icons), chips="".join(chips), mosaic=mosaic,
-        sections="\n".join(section(c, groups[c]) for c in CATEGORIES))
-    (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
-    (out / "favicon.svg").write_text(favicon(next(i for i in icons if i["icon"] == "lanternfish")), encoding="utf-8", newline="\n")
+    logo = next(i for i in icons if i["icon"] == "lanternfish")
+    shutil.copytree(site / "report/words", out / "report/words")
+    words = "\n".join(f'<link rel="preload" href="words/{p.name}" as="fetch" crossorigin data-words="{p.stem.removeprefix("words-")}">'
+                      for p in sorted((site / "report/words").iterdir()))
+    report_css = hashed(site / "report/report.css", out / "report", (site / "report/report.css").read_text(encoding="utf-8"))
+    everywhere = dict(repo=REPO, font=FONT, css=css, logo=symbol(logo), report_css=report_css)
+    for name, own in {
+        "index.html": dict(
+            count=len(icons), site_url=SITE_URL, request=html.escape(REQUEST), js=script(site / "app.js", out),
+            sprite="".join(symbol(i) for i in icons), chips="".join(chips), mosaic=mosaic,
+            sections="\n".join(section(c, groups[c]) for c in CATEGORIES)),
+        "report/index.html": dict(words=words, report_js=script(site / "report/report.js", out / "report")),
+        "404.html": dict(base=urlsplit(SITE_URL).path),
+    }.items():
+        page = Template((site / name).read_text(encoding="utf-8")).substitute(everywhere, **own)
+        (out / name).write_text(page, encoding="utf-8", newline="\n")
+    (out / "favicon.svg").write_text(favicon(logo), encoding="utf-8", newline="\n")
     for name in (FONT, "OFL.txt"):
         shutil.copyfile(site / "fonts" / name, out / "fonts" / name)
     shutil.copyfile(preview, out / "social-preview.webp")

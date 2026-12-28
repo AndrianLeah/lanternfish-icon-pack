@@ -9,7 +9,7 @@ from pathlib import Path
 import build_site
 
 ROOT = Path(__file__).resolve().parent.parent
-VOID = {"meta", "link", "input", "br", "img", "path", "use"}
+VOID = {"meta", "link", "input", "br", "img", "path", "use", "base", "hr"}
 
 
 class Balance(HTMLParser):
@@ -130,7 +130,42 @@ class Build(unittest.TestCase):
         self.assertIn(f'href="{build_site.REQUEST}"', self.html)
         self.assertTrue(build_site.REQUEST.endswith("?template=icon-request.yml"))
         js = next(self.out.glob("app.*.js")).read_text(encoding="utf-8")
-        self.assertIn("&title=${encodeURIComponent(`Icon: ${raw}`)}&apps=", js)
+        self.assertIn("filledIn(request.dataset.base, { title: `Icon: ${raw}`, apps: raw })", js)
+
+    def test_scripts_import_each_other_by_their_hashed_names(self):
+        scripts = [p for p in self.out.rglob("*.js")]
+        self.assertEqual({"app", "issue", "report", "message", "unpack"}, {p.name.split(".")[0] for p in scripts})
+        imported = {p: re.findall(r'from "([^"]+)"', p.read_text(encoding="utf-8")) for p in scripts}
+        self.assertEqual(4, sum(len(names) for names in imported.values()))
+        for script, names in imported.items():
+            for name in names:
+                self.assertRegex(name, r"^\.\.?/")
+                self.assertTrue((script.parent / name).is_file(), f"{script.name} imports {name}")
+
+    def test_every_page_finds_what_it_names(self):
+        for page in ("index.html", "report/index.html", "404.html"):
+            text = (self.out / page).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"\$\{?\w", page)
+            checker = Balance()
+            checker.feed(text)
+            self.assertEqual([], checker.stack, page)
+            for name in re.findall(r'(?:href|src)="([^"#]+)"', text):
+                if name.startswith(("https://", "/")):
+                    continue
+                self.assertTrue((self.out / page).parent.joinpath(name).exists(), f"{page} names {name}")
+
+    def test_the_report_has_the_words_that_its_links_need(self):
+        text = (self.out / "report/index.html").read_text(encoding="utf-8")
+        words = sorted((ROOT / "site/report/words").glob("words-*.txt"))
+        self.assertTrue(words)
+        for path in words:
+            self.assertEqual(path.read_bytes(), (self.out / "report/words" / path.name).read_bytes())
+            self.assertIn(f'href="words/{path.name}" as="fetch" crossorigin data-words="{path.stem.removeprefix("words-")}"', text)
+
+    def test_an_address_that_is_not_there_finds_its_files_from_any_depth_and_sends_a_report_on(self):
+        text = (self.out / "404.html").read_text(encoding="utf-8")
+        self.assertIn('<base href="/lanternfish-icon-pack/">', text)
+        self.assertIn(r"/^(\/lanternfish-icon-pack\/report\/)%23(\d+)/", text)
 
     def test_download_button_gets_the_latest_apk(self):
         self.assertIn('href="https://github.com/AndrianLeah/lanternfish-icon-pack/releases/latest/download/lanternfish-icon-pack.apk"', self.html)
