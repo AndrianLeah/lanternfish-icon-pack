@@ -65,6 +65,8 @@ android {
             }
         }
     }
+    // The words that make a crash report's link short: the same file the site's page unpacks it with.
+    sourceSets.named("main") { assets.srcDir(rootProject.file("site/report/words")) }
     // The screen's tests run under Robolectric, which needs the merged resources and manifest.
     testOptions.unitTests.isIncludeAndroidResources = true
 }
