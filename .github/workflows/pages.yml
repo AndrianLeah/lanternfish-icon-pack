@@ -1,4 +1,4 @@
-# Builds the landing page (tools/build_site.py) and deploys it to GitHub Pages:
+# Builds the site, the landing page and the page of a report (tools/build_site.py), and deploys it to GitHub Pages:
 # https://andrianleah.github.io/lanternfish-icon-pack/
 name: Landing page
 
@@ -34,6 +34,11 @@ jobs:
           python-version: "3.13"
       - name: Test the page builder
         run: python -I -m unittest discover -s tools -p "test_build_site.py"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Test the pages
+        run: node --test "site/tests/*.test.mjs"
       - name: Build the page
         run: python -I tools/build_site.py --out _site
       - uses: actions/upload-pages-artifact@v5

@@ -14,12 +14,29 @@ GitHub release; the pack finds it the next time its screen opens (or with Update
    ```
 
 3. Tag and push: `git tag -a v1.1.0 -F notes.txt`, then `git push origin v1.1.0`.
-4. The **Release** workflow publishes `lanternfish-icon-pack.apk` under Releases. Check the page and its notes;
+4. The **Release** workflow publishes `lanternfish-icon-pack.apk` and `lanternfish-icon-pack-mapping.txt.gz` under
+   Releases. Check the page and its notes;
    `https://github.com/AndrianLeah/lanternfish-icon-pack/releases/latest/download/lanternfish-icon-pack.apk`, the
    landing page's download, now gets it.
 
 Versions are plain `vX.Y.Z` with minor and patch below 100. The version code is `X*10000 + Y*100 + Z`, so every
 release must be newer than the last; pre-release tags (`v1.1.0-rc1`) never trigger the workflow and are never offered.
+
+## Read a crash report
+
+A release's report names places in the shrunk code (`at y2.c0.x:214`). `lanternfish-icon-pack-mapping.txt.gz`, which each
+release carries, turns them into those of the source: save the report's text in a file and run
+
+```
+python -I tools/read_report.py report.txt
+```
+
+The first time it reads a version it says how to download that version's mapping. `--mapping <file>` reads the report of a
+build that isn't a release, with its own `app/build/outputs/mapping/release/mapping.txt`.
+
+What a report says and how it is packed into the code's link is in the app's `report/`; the page the link opens is
+`site/report`. Both pack with `site/report/words/words-1.txt`: a TV with an old version goes on writing with the list it was
+built with, so a list that was released never changes. Better words are a new file with a new number, beside the old one.
 
 ## The release key
 

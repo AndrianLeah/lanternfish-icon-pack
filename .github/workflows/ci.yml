@@ -1,4 +1,4 @@
-# Tests every push and pull request: the Python tools, then the app's tests and its release build.
+# Tests every push and pull request: the Python tools, the site's pages, then the app's tests and its release build.
 name: CI
 
 on:
@@ -19,6 +19,11 @@ jobs:
           python-version: "3.13"
       - name: Test the tools
         run: python -I -m unittest discover -s tools
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Test the pages
+        run: node --test "site/tests/*.test.mjs"
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

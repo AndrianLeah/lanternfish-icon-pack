@@ -1,5 +1,5 @@
-# A version tag vX.Y.Z: test, build the APK signed with the release key, and publish it as a GitHub release whose
-# notes are the tag's message. The pack's Updates section reads that release. See RELEASING.md.
+# A version tag vX.Y.Z: test, build the APK signed with the release key, and publish it, with the mapping that reads its crash
+# reports, as a GitHub release whose notes are the tag's message. The pack's Updates section reads that release. See RELEASING.md.
 name: Release
 
 on:
@@ -50,6 +50,8 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           ./gradlew :app:assembleRelease -Ppack.version="$VERSION" --console=plain
           cp app/build/outputs/apk/release/app-release.apk lanternfish-icon-pack.apk
+          # What gives a crash report of this release its places back (tools/read_report.py).
+          gzip -9 -c app/build/outputs/mapping/release/mapping.txt > lanternfish-icon-pack-mapping.txt.gz
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Forget the key
         if: always()
@@ -62,4 +64,6 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" lanternfish-icon-pack.apk --title "Lanternfish Icon Pack $VERSION" --notes-file notes.md
+        run: |
+          gh release create "$GITHUB_REF_NAME" lanternfish-icon-pack.apk lanternfish-icon-pack-mapping.txt.gz \
+            --title "Lanternfish Icon Pack $VERSION" --notes-file notes.md

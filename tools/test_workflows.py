@@ -26,6 +26,18 @@ class ReleaseWorkflow(unittest.TestCase):
         self.assertEqual(names.index("Build") + 1, forget)
         self.assertRegex(blocks[forget], r"if: always\(\)")
 
+    def test_a_release_has_one_apk_and_the_mapping_of_its_build(self):
+        blocks = {re.search(r"name: (.+)", b).group(1).strip(): b for b in step_blocks("release.yml") if "- name: " in b}
+        self.assertIn("mapping/release/mapping.txt > lanternfish-icon-pack-mapping.txt.gz", blocks["Build"])
+        published = re.search(r'gh release create "\$GITHUB_REF_NAME" (.+?) (?:--|\\)', blocks["Publish"]).group(1).split()
+        self.assertEqual(["lanternfish-icon-pack.apk", "lanternfish-icon-pack-mapping.txt.gz"], published)
+
+
+class SiteTests(unittest.TestCase):
+    def test_the_pages_are_tested_before_they_go_out(self):
+        for name in ("ci.yml", "pages.yml"):
+            self.assertTrue(any('node --test "site/tests/*.test.mjs"' in b for b in step_blocks(name)), name)
+
 
 if __name__ == "__main__":
     unittest.main()

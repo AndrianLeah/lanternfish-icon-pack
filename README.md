@@ -25,6 +25,10 @@ Open the pack on the TV, go to **To draw**, check up to 10 apps and press **Requ
 
 The pack goes online only to check GitHub for a new version and to download it; it sees your apps only through their launcher entries.
 
+## Something wrong?
+
+After a crash the pack shows a QR code when you open it again: scan it with your phone, read the report there and choose whether to send it. For anything else, use **About** › **Report a problem**. Nothing is sent by itself, and a report never names your apps.
+
 ## About
 
 Each icon is the app's own icon in one colour; an app that has none gets one drawn after its icon, by [one set of rules](ICON-GUIDELINES.md). Logos remain the trademarks of their owners and are used only to show which app each icon is for; if you own one and want its icon taken out, [open an issue](https://github.com/AndrianLeah/lanternfish-icon-pack/issues/new) and it will be removed. To build the pack or add an icon, see [CONTRIBUTING.md](CONTRIBUTING.md).
