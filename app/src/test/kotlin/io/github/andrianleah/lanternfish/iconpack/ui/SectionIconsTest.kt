@@ -59,6 +59,7 @@ class SectionIconsTest {
         "france_tv" to "france.tv",
         "fubo" to "Fubo",
         "geforce_now" to "GeForce NOW",
+        "halation" to "Halation",
         "hbo_max" to "HBO Max",
         "hulu" to "Hulu",
         "iheartradio" to "iHeart",

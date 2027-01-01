@@ -71,6 +71,7 @@ class PackIndexTest {
             "france.tv",
             "Fubo",
             "GeForce NOW",
+            "Halation",
             "HBO Max",
             "Hulu",
             "iHeart",

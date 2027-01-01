@@ -153,6 +153,7 @@ Existing icons that break a rule above. They stay as drawn until the owner decid
 | `xplore` | Minimum line (§6) | The two tree lines are 1.2 cuts, under the 1.4 minimum: at 1.4 they would outweigh the small folders they lead to. Every wall between cuts is still at least 1.4. |
 | `xtra_tv` | Minimums (§6) | Its four parts touch at the corners of the crossing, with no wall or gap there: the two beams keep their edges unbroken, so the eye reads them whole across the negative space. |
 | `cathode` | Kept as drawn (§8) | Andrian's own app. In one colour its mark, three beams cropped by a square, falls into shards, so it is redrawn: a circle crops the beams, each is kept only where it opens out from its side of the play triangle, and the triangle is larger. |
+| `halation` | Kept as drawn (§8) | Andrian's own app. Its one-colour layer has a ring that would be 0.8 wide here and a second ring at 40 % opacity, which one solid ink can't show: the faint ring is left out and the ring is a 1.4 wall on the keyline, round a lamp Ø 8.8. |
 
 ## Appendix: as-built measurements
 

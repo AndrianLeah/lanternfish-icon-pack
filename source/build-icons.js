@@ -317,5 +317,12 @@ icon(104, 'cathode', [fill('M17.511 12 L9.244 16.773 L9.244 7.227 Z ' +
   'M19.011 11.134 L21.703 9.58 A10 10 0 0 0 12.922 2.043 L10.116 5.998 Z ' +
   'M9.244 18.505 L9.244 21.613 A10 10 0 0 0 20.162 17.777 L18.14 13.369 Z')]);
 
+// ---------------------------------------- Halation, added 2027-01-01
+// Halation (Andrian's own app), after its one-colour layer (design/icon/one-colour.svg in its repository): a lamp, the dark
+// round it, and the ring of light that comes back from behind the film. The app draws the ring 10 wide on a lamp of radius
+// 58, which would be 0.8 here, and a second, fainter ring round it at 40 % opacity; the pack has one solid ink, so the faint
+// ring is left out and the ring is a 1.4 wall on the keyline, the lamp keeping its size beside it (58 / 124 of the ring's).
+icon(105, 'halation', [fill(circle(12, 12, 10))], [fill(circle(12, 12, 8.6))], [fill(circle(12, 12, 4.4))]);
+
 vc.run('artboard.setProps', { artboards: names });
 vc.log(names.length + ' icons');

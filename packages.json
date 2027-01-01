@@ -381,6 +381,14 @@
       "io.github.andrianleah.cathode.MainActivity"
     ]
   },
+  "io.github.andrianleah.halation": {
+    "icon": "halation",
+    "name": "Halation",
+    "category": "Video",
+    "components": [
+      "io.github.andrianleah.halation.MainActivity"
+    ]
+  },
   "com.hulu.livingroomplus": {
     "icon": "hulu",
     "name": "Hulu",
